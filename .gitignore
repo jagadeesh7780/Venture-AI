@@ -28,6 +28,8 @@ frontend/dist/
 backend/.env
 frontend/.env
 *.env.local
+*.env.production
+*.env*.local
 
 # Databases & Local Artifacts
 *.sqlite3
