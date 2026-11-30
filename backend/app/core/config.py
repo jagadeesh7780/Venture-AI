@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     LLM_TIMEOUT_SECONDS: int = 90
 
     # Google Maps API Key
-    GOOGLE_MAPS_API_KEY: str = "AIzaSyDDpPni56kABZhzzfeskfEJ4Fhse_bZ3gE"
+    GOOGLE_MAPS_API_KEY: str = "AIzaSyB7WeM-2nzYNsaJyy2b7V3INp22NCzx2dc"
 
     # CORS Configuration (stored as string to prevent pydantic-settings JSON decode errors)
     CORS_ORIGINS: str = "*"

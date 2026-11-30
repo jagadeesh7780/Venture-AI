@@ -27,6 +27,6 @@ services:
       - key: MONGODB_DB_NAME
         value: venture_ai_db
       - key: GOOGLE_MAPS_API_KEY
-        value: AIzaSyDDpPni56kABZhzzfeskfEJ4Fhse_bZ3gE
+        value: AIzaSyB7WeM-2nzYNsaJyy2b7V3INp22NCzx2dc
       - key: CORS_ORIGINS
         value: "*"

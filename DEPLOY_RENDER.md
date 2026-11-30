@@ -53,7 +53,7 @@ ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=1440
 MONGODB_URI=mongodb+srv://kodurujagadeeshbabu77_db_user:85ZAFXvfOm7b5CeB@cluster0.wwuikwr.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
 MONGODB_DB_NAME=venture_ai_db
-GOOGLE_MAPS_API_KEY=AIzaSyDDpPni56kABZhzzfeskfEJ4Fhse_bZ3gE
+GOOGLE_MAPS_API_KEY=AIzaSyB7WeM-2nzYNsaJyy2b7V3INp22NCzx2dc
 CORS_ORIGINS=*
 ```
 
