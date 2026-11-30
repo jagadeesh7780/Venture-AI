@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import Notification from '../components/Notification';
 import {
@@ -7,26 +7,32 @@ import {
   EyeOff,
   Loader2,
   CheckCircle2,
-  Sparkles,
 } from 'lucide-react';
 
 export const LoginPage = () => {
-  const { login, register, resetPassword } = useAuth();
+  const { login, register } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Active Tab: 'login' | 'signup' | 'forgot'
+  // Active Tab: 'login' | 'signup'
   const initialTab = searchParams.get('tab') === 'signup' ? 'signup' : 'login';
   const [activeTab, setActiveTab] = useState(initialTab);
 
-  // Form State
-  const [formData, setFormData] = useState({
-    username: '',
+  // Distinct Form States for Login vs Sign Up
+  const [loginData, setLoginData] = useState({
     email: '',
     password: '',
   });
 
+  const [signupData, setSignupData] = useState({
+    fullName: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+  });
+
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [successMsg, setSuccessMsg] = useState(null);
@@ -34,7 +40,7 @@ export const LoginPage = () => {
 
   useEffect(() => {
     const tab = searchParams.get('tab');
-    if (tab === 'signup' || tab === 'forgot' || tab === 'login') {
+    if (tab === 'signup' || tab === 'login') {
       setActiveTab(tab);
     }
   }, [searchParams]);
@@ -45,86 +51,93 @@ export const LoginPage = () => {
     setError(null);
     setSuccessMsg(null);
     setAuthStage('');
+    setShowPassword(false);
+    setShowConfirmPassword(false);
   };
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleLoginChange = (e) => {
+    setLoginData({ ...loginData, [e.target.name]: e.target.value });
     if (error) setError(null);
   };
 
-  // Submit Handler (Login or Sign Up)
+  const handleSignupChange = (e) => {
+    setSignupData({ ...signupData, [e.target.name]: e.target.value });
+    if (error) setError(null);
+  };
+
+  const formatAuthError = (err, fallbackMsg) => {
+    if (err?.response?.data?.detail) {
+      return typeof err.response.data.detail === 'string'
+        ? err.response.data.detail
+        : fallbackMsg;
+    }
+    if (err?.code === 'ECONNABORTED' || err?.message?.toLowerCase().includes('timeout')) {
+      return 'Server is waking up. Please wait a few seconds and click Login again.';
+    }
+    if (err?.code === 'ERR_NETWORK' || err?.message === 'Network Error') {
+      return 'Unable to connect to the authentication server right now. Please try again in a few seconds.';
+    }
+    return err?.message || fallbackMsg;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
 
-    const emailToUse = formData.email.trim() || (formData.username.includes('@') ? formData.username.trim() : `${formData.username.trim()}@company.com`);
-    const nameToUse = formData.username.trim() || emailToUse.split('@')[0];
-
-    if (!formData.password) {
-      setError('Please enter your password.');
-      return;
-    }
-
     if (activeTab === 'login') {
-      if (!formData.username.trim() && !formData.email.trim()) {
-        setError('Please enter your username or email address.');
+      const cleanEmail = loginData.email.trim();
+      if (!cleanEmail) {
+        setError('Please enter your registered email address.');
+        return;
+      }
+      if (!loginData.password) {
+        setError('Please enter your password.');
         return;
       }
 
       setLoading(true);
-      setAuthStage('Authenticating credentials...');
+      setAuthStage('Verifying your credentials...');
 
       try {
-        await new Promise((r) => setTimeout(r, 300));
-        await login(emailToUse, formData.password);
-        
-        setAuthStage('Authentication successful! Loading business report creator...');
-        await new Promise((r) => setTimeout(r, 300));
-
-        // Direct user immediately to the Main Page for creating business report
+        await login(cleanEmail, loginData.password);
+        setAuthStage('Welcome back! Opening your workspace...');
         navigate('/create-business');
       } catch (err) {
-        setError(
-          err?.response?.data?.detail ||
-          err?.message ||
-          'Authentication failed. Please verify credentials or sign up.'
-        );
+        setError(formatAuthError(err, 'Invalid email or password.'));
       } finally {
         setLoading(false);
         setAuthStage('');
       }
-    } else if (activeTab === 'signup') {
-      if (!formData.username.trim()) {
-        setError('Please enter a username.');
+    } else {
+      const cleanName = signupData.fullName.trim();
+      const cleanEmail = signupData.email.trim();
+
+      if (cleanName.length < 2) {
+        setError('Please enter your full name (at least 2 characters).');
         return;
       }
-      if (!formData.email.trim()) {
-        setError('Please enter an email address.');
+      if (!cleanEmail) {
+        setError('Please enter a valid email address.');
         return;
       }
-      if (formData.password.length < 6) {
+      if (signupData.password.length < 6) {
         setError('Password must be at least 6 characters long.');
+        return;
+      }
+      if (signupData.password !== signupData.confirmPassword) {
+        setError('Passwords do not match. Please confirm your password.');
         return;
       }
 
       setLoading(true);
-      setAuthStage('Creating your enterprise profile...');
+      setAuthStage('Creating your Venture AI account...');
 
       try {
-        await new Promise((r) => setTimeout(r, 300));
-        await register(nameToUse, formData.email.trim(), formData.password);
-
-        setAuthStage('Account ready! Loading business report creator...');
-        await new Promise((r) => setTimeout(r, 300));
-
-        // Direct user immediately to the Main Page for creating business report
+        await register(cleanName, cleanEmail, signupData.password);
+        setAuthStage('Account created! Opening your workspace...');
         navigate('/create-business');
       } catch (err) {
-        setError(
-          err?.response?.data?.detail ||
-          err?.message ||
-          'Registration could not be completed. Please try another email.'
-        );
+        setError(formatAuthError(err, 'Registration could not be completed. Please try another email.'));
       } finally {
         setLoading(false);
         setAuthStage('');
@@ -134,10 +147,36 @@ export const LoginPage = () => {
 
   return (
     <div className="w-full max-w-[440px] sm:max-w-[480px]">
-      {/* CYAN / TURQUOISE CARD (Exact Match to 2nd Reference Image) */}
+      {/* CYAN / TURQUOISE CARD */}
       <div className="bg-[#00F2DE] rounded-[36px] sm:rounded-[44px] p-8 sm:p-10 shadow-[0_20px_60px_-15px_rgba(0,242,222,0.4)] relative">
+        {/* Segmented Mode Switcher */}
+        <div className="flex bg-[#0B2545]/10 p-1 rounded-full mb-6">
+          <button
+            type="button"
+            onClick={() => switchTab('login')}
+            className={`flex-1 py-2 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
+              activeTab === 'login'
+                ? 'bg-[#0B2545] text-white shadow-md'
+                : 'text-[#0B2545] hover:bg-white/40'
+            }`}
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            onClick={() => switchTab('signup')}
+            className={`flex-1 py-2 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
+              activeTab === 'signup'
+                ? 'bg-[#0B2545] text-white shadow-md'
+                : 'text-[#0B2545] hover:bg-white/40'
+            }`}
+          >
+            Sign Up
+          </button>
+        </div>
+
         {/* Title */}
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] tracking-tight text-center leading-tight mb-8">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] tracking-tight text-center leading-tight mb-6">
           {activeTab === 'login' ? 'LOGIN TO YOUR' : 'CREATE YOUR'}{' '}
           <span className="block">ACCOUNT</span>
         </h1>
@@ -163,69 +202,150 @@ export const LoginPage = () => {
           </div>
         )}
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Username Field */}
-          <div>
-            <label className="block text-sm sm:text-base font-semibold text-[#0B2545] mb-2 pl-1">
-              Username :
-            </label>
-            <input
-              type="text"
-              name="username"
-              required={activeTab === 'signup'}
-              value={formData.username}
-              onChange={handleChange}
-              placeholder="e.g. alexander"
-              className="w-full bg-[#F0F4F8] text-[#0B2545] font-medium placeholder-slate-400 rounded-full px-6 py-3 sm:py-3.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.04)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 transition-all text-sm sm:text-base"
-            />
-          </div>
+        {/* Distinct Form per Tab */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {activeTab === 'login' ? (
+            <>
+              {/* LOGIN FIELD 1: Email Address */}
+              <div>
+                <label className="block text-sm sm:text-base font-semibold text-[#0B2545] mb-1.5 pl-1">
+                  Email Address :
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  value={loginData.email}
+                  onChange={handleLoginChange}
+                  placeholder="name@company.com"
+                  className="w-full bg-[#F0F4F8] text-[#0B2545] font-medium placeholder-slate-400 rounded-full px-6 py-3 sm:py-3.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.04)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 transition-all text-sm sm:text-base"
+                />
+              </div>
 
-          {/* Email Address Field */}
-          <div>
-            <label className="block text-sm sm:text-base font-semibold text-[#0B2545] mb-2 pl-1">
-              Email Address :
-            </label>
-            <input
-              type="email"
-              name="email"
-              required={activeTab === 'signup'}
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="e.g. name@company.com"
-              className="w-full bg-[#F0F4F8] text-[#0B2545] font-medium placeholder-slate-400 rounded-full px-6 py-3 sm:py-3.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.04)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 transition-all text-sm sm:text-base"
-            />
-          </div>
+              {/* LOGIN FIELD 2: Password */}
+              <div>
+                <label className="block text-sm sm:text-base font-semibold text-[#0B2545] mb-1.5 pl-1">
+                  Password :
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    name="password"
+                    required
+                    autoComplete="current-password"
+                    value={loginData.password}
+                    onChange={handleLoginChange}
+                    placeholder="Enter your password"
+                    className="w-full bg-[#F0F4F8] text-[#0B2545] font-medium placeholder-slate-400 rounded-full pl-6 pr-12 py-3 sm:py-3.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.04)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 transition-all text-sm sm:text-base"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0B2545] transition-colors p-1"
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* SIGNUP FIELD 1: Full Name */}
+              <div>
+                <label className="block text-sm font-semibold text-[#0B2545] mb-1.5 pl-1">
+                  Full Name :
+                </label>
+                <input
+                  type="text"
+                  name="fullName"
+                  required
+                  autoComplete="name"
+                  value={signupData.fullName}
+                  onChange={handleSignupChange}
+                  placeholder="e.g. Jagadeesh Babu"
+                  className="w-full bg-[#F0F4F8] text-[#0B2545] font-medium placeholder-slate-400 rounded-full px-6 py-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.04)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 transition-all text-sm"
+                />
+              </div>
 
-          {/* Password Field */}
-          <div>
-            <label className="block text-sm sm:text-base font-semibold text-[#0B2545] mb-2 pl-1">
-              Password :
-            </label>
-            <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                name="password"
-                required
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="••••••••"
-                className="w-full bg-[#F0F4F8] text-[#0B2545] font-medium placeholder-slate-400 rounded-full pl-6 pr-12 py-3 sm:py-3.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.04)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 transition-all text-sm sm:text-base"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0B2545] transition-colors p-1"
-                tabIndex={-1}
-              >
-                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-              </button>
-            </div>
-          </div>
+              {/* SIGNUP FIELD 2: Email Address */}
+              <div>
+                <label className="block text-sm font-semibold text-[#0B2545] mb-1.5 pl-1">
+                  Email Address :
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  value={signupData.email}
+                  onChange={handleSignupChange}
+                  placeholder="name@company.com"
+                  className="w-full bg-[#F0F4F8] text-[#0B2545] font-medium placeholder-slate-400 rounded-full px-6 py-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.04)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 transition-all text-sm"
+                />
+              </div>
 
-          {/* Bottom Row: Toggle link and prominent white pill LOGIN Button (Exact Image 2) */}
+              {/* SIGNUP FIELD 3: Password */}
+              <div>
+                <label className="block text-sm font-semibold text-[#0B2545] mb-1.5 pl-1">
+                  Create Password :
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    name="password"
+                    required
+                    minLength={6}
+                    autoComplete="new-password"
+                    value={signupData.password}
+                    onChange={handleSignupChange}
+                    placeholder="Minimum 6 characters"
+                    className="w-full bg-[#F0F4F8] text-[#0B2545] font-medium placeholder-slate-400 rounded-full pl-6 pr-12 py-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.04)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 transition-all text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0B2545] transition-colors p-1"
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
+              </div>
+
+              {/* SIGNUP FIELD 4: Confirm Password */}
+              <div>
+                <label className="block text-sm font-semibold text-[#0B2545] mb-1.5 pl-1">
+                  Confirm Password :
+                </label>
+                <div className="relative">
+                  <input
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    name="confirmPassword"
+                    required
+                    minLength={6}
+                    autoComplete="new-password"
+                    value={signupData.confirmPassword}
+                    onChange={handleSignupChange}
+                    placeholder="Re-enter your password"
+                    className="w-full bg-[#F0F4F8] text-[#0B2545] font-medium placeholder-slate-400 rounded-full pl-6 pr-12 py-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.04)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 transition-all text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0B2545] transition-colors p-1"
+                    tabIndex={-1}
+                  >
+                    {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Bottom Row: Toggle link and prominent white pill Button */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            {/* Account Toggle Text */}
             <div className="text-xs sm:text-sm text-[#0B2545] font-medium text-center sm:text-left">
               {activeTab === 'login' ? (
                 <>
@@ -252,7 +372,6 @@ export const LoginPage = () => {
               )}
             </div>
 
-            {/* White Pill Button */}
             <button
               type="submit"
               disabled={loading}
@@ -261,7 +380,7 @@ export const LoginPage = () => {
               {loading ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin text-[#0B2545]" />
-                  <span>Loading...</span>
+                  <span>Wait...</span>
                 </>
               ) : (
                 <span>{activeTab === 'login' ? 'LOGIN' : 'SIGN UP'}</span>

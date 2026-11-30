@@ -24,8 +24,8 @@ def get_mongo_client() -> Optional[MongoClient]:
                     if uri:
                         client = MongoClient(
                             uri,
-                            maxPoolSize=200,
-                            minPoolSize=10,
+                            maxPoolSize=100,
+                            minPoolSize=2,
                             maxIdleTimeMS=45000,
                             serverSelectionTimeoutMS=5000,
                             connectTimeoutMS=5000,

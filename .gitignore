@@ -32,6 +32,9 @@ frontend/.env
 # Databases & Local Artifacts
 *.sqlite3
 *.db
+*.db-shm
+*.db-wal
+*.db-journal
 backend/aibusiness.db
 backend/chroma_db/
 chroma_db/

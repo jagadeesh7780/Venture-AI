@@ -26,8 +26,7 @@ export const DashboardLayout = () => {
             to={item.to}
             end={item.exact}
             className={({ isActive }) =>
-              `px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
-                isActive ? 'bg-[#1D4ED8] text-white' : 'text-slate-300 hover:text-white'
+              `px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${isActive ? 'bg-[#1D4ED8] text-white' : 'text-slate-300 hover:text-white'
               }`
             }
           >

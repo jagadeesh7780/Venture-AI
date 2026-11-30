@@ -1,26 +1,34 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
 import AuthLayout from './layouts/AuthLayout';
 import DashboardLayout from './layouts/DashboardLayout';
 import LoginPage from './pages/LoginPage';
-import SignUpPage from './pages/SignUpPage';
-import DashboardPage from './pages/DashboardPage';
-import CreateBusiness from './pages/CreateBusiness';
-import MyBusinesses from './pages/MyBusinesses';
-import EditBusiness from './pages/EditBusiness';
-import AIAnalysisPage from './pages/AIAnalysisPage';
-import DigitalTwinPage from './pages/DigitalTwinPage';
-import ReportsPage from './pages/ReportsPage';
-import ReportsHubPage from './pages/ReportsHubPage';
-import OperationsHubPage from './pages/OperationsHubPage';
-import SettingsPage from './pages/SettingsPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicRoute from './components/PublicRoute';
 
+const SignUpPage = lazy(() => import('./pages/SignUpPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const CreateBusiness = lazy(() => import('./pages/CreateBusiness'));
+const MyBusinesses = lazy(() => import('./pages/MyBusinesses'));
+const EditBusiness = lazy(() => import('./pages/EditBusiness'));
+const AIAnalysisPage = lazy(() => import('./pages/AIAnalysisPage'));
+const DigitalTwinPage = lazy(() => import('./pages/DigitalTwinPage'));
+const ReportsPage = lazy(() => import('./pages/ReportsPage'));
+const ReportsHubPage = lazy(() => import('./pages/ReportsHubPage'));
+const OperationsHubPage = lazy(() => import('./pages/OperationsHubPage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+
+const PageLoader = () => (
+  <div className="flex items-center justify-center min-h-[60vh]">
+    <div className="w-10 h-10 rounded-full border-4 border-blue-200 border-t-[#1D4ED8] animate-spin" />
+  </div>
+);
+
 export const App = () => {
   return (
-    <Routes>
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
       {/* Public Landing / Home Page (First page of the project) */}
       <Route path="/" element={<LandingPage />} />
       <Route path="/home" element={<LandingPage />} />
@@ -62,7 +70,8 @@ export const App = () => {
 
       {/* Catch-all redirect */}
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 };
 

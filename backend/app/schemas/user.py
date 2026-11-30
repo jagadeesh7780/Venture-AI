@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Optional
 from pydantic import BaseModel, EmailStr, Field, field_validator, ConfigDict
 
 
@@ -59,7 +60,7 @@ class UserResponse(BaseModel):
     id: int
     full_name: str
     email: EmailStr
-    created_at: datetime
+    created_at: Optional[datetime] = None
 
     model_config = ConfigDict(from_attributes=True)
 

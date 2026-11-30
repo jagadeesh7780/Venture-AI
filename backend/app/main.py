@@ -110,6 +110,24 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    """
+    Ensures unhandled exceptions return a clean JSON response with CORS headers
+    so clients receive actionable errors rather than opaque browser Network Errors.
+    """
+    print(f"[Unhandled Error] {request.method} {request.url.path}: {exc}")
+    headers = {}
+    origin = request.headers.get("origin")
+    if origin:
+        headers["Access-Control-Allow-Origin"] = "*" if "*" in _cors_origins else origin
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "A temporary server error occurred. Please try again."},
+        headers=headers,
+    )
+
 # Mount API Routers
 app.include_router(api_router, prefix=settings.API_V1_STR)
 

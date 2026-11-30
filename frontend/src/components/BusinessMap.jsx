@@ -1,4 +1,4 @@
-﻿import React, { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -64,15 +64,15 @@ export default function BusinessMap({
   dataSource = 'Location Intelligence',
 }) {
   const [mapType, setMapType] = React.useState('google');
-  const primaryIcon = createCustomIcon('#1D4ED8', 'HQ');
+  const primaryIcon = createCustomIcon('#F97316', 'HQ');
 
   return (
     <div className="relative w-full h-[450px] rounded-2xl overflow-hidden border border-slate-800 bg-[#0B1120] shadow-2xl">
       {/* Top Floating Stats Overlay */}
-      <div className="absolute top-3 left-3 z-[1000] bg-[#10172A]/95 backdrop-blur-md px-4 py-2 rounded-xl border border-blue-600/30 shadow-xl flex items-center gap-4">
+      <div className="absolute top-3 left-3 z-[1000] bg-[#10172A]/95 backdrop-blur-md px-4 py-2 rounded-xl border border-orange-500/30 shadow-xl flex items-center gap-4">
         <div>
           <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Location Score</div>
-          <div className="text-lg font-black text-blue-500">{locationScore}/100</div>
+          <div className="text-lg font-black text-orange-400">{locationScore}/100</div>
         </div>
         <div className="h-6 w-px bg-slate-700" />
         <div>
@@ -82,7 +82,7 @@ export default function BusinessMap({
         <div className="h-6 w-px bg-slate-700" />
         <div>
           <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Source</div>
-          <div className="text-xs text-blue-300 font-semibold truncate max-w-[150px]">{dataSource}</div>
+          <div className="text-xs text-orange-300 font-semibold truncate max-w-[150px]">{dataSource}</div>
         </div>
       </div>
 
@@ -91,33 +91,30 @@ export default function BusinessMap({
         <button
           type="button"
           onClick={() => setMapType('google')}
-          className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
-            mapType === 'google'
-              ? 'bg-blue-600 text-white shadow'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800'
-          }`}
+          className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${mapType === 'google'
+            ? 'bg-orange-500 text-white shadow'
+            : 'text-slate-400 hover:text-white hover:bg-slate-800'
+            }`}
         >
           Google Roads
         </button>
         <button
           type="button"
           onClick={() => setMapType('satellite')}
-          className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
-            mapType === 'satellite'
-              ? 'bg-blue-600 text-white shadow'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800'
-          }`}
+          className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${mapType === 'satellite'
+            ? 'bg-orange-500 text-white shadow'
+            : 'text-slate-400 hover:text-white hover:bg-slate-800'
+            }`}
         >
           Satellite
         </button>
         <button
           type="button"
           onClick={() => setMapType('osm')}
-          className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
-            mapType === 'osm'
-              ? 'bg-blue-600 text-white shadow'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800'
-          }`}
+          className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${mapType === 'osm'
+            ? 'bg-orange-500 text-white shadow'
+            : 'text-slate-400 hover:text-white hover:bg-slate-800'
+            }`}
         >
           Street Map
         </button>
@@ -164,8 +161,8 @@ export default function BusinessMap({
           center={center}
           radius={800}
           pathOptions={{
-            color: '#1D4ED8',
-            fillColor: '#1D4ED8',
+            color: '#F97316',
+            fillColor: '#F97316',
             fillOpacity: 0.15,
             weight: 2,
             dashArray: '5, 5',
@@ -177,7 +174,7 @@ export default function BusinessMap({
           <Popup className="custom-leaflet-popup">
             <div className="p-1 min-w-[200px]">
               <div className="flex items-center justify-between mb-1">
-                <span className="px-1.5 py-0.5 text-[10px] font-bold rounded bg-blue-600/20 text-blue-700 border border-blue-600/30">
+                <span className="px-1.5 py-0.5 text-[10px] font-bold rounded bg-orange-500/20 text-orange-600 border border-orange-500/30">
                   PRIMARY VENTURE
                 </span>
                 <span className="text-[10px] font-mono text-slate-400">TARGET SITE</span>
@@ -193,7 +190,7 @@ export default function BusinessMap({
           let pinColor = '#06B6D4';
           let pinLabel = 'POI';
           if (m.category === 'Business') {
-            pinColor = '#1D4ED8';
+            pinColor = '#F97316';
             pinLabel = 'HQ';
           } else if (m.category === 'competitor') {
             pinColor = '#EF4444';
@@ -262,7 +259,7 @@ export default function BusinessMap({
       {/* Bottom Map Legend */}
       <div className="absolute bottom-3 right-3 z-[1000] bg-[#10172A]/95 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-700/60 shadow-xl flex items-center gap-3 text-xs">
         <div className="flex items-center gap-1.5 text-white font-semibold">
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-600" /> Business Site
+          <span className="w-2.5 h-2.5 rounded-full bg-orange-500" /> Business Site
         </div>
         <div className="flex items-center gap-1.5 text-slate-300">
           <span className="w-2.5 h-2.5 rounded-full bg-red-500" /> Competitors

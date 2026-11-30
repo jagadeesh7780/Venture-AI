@@ -1,4 +1,5 @@
 import time
+import secrets
 import threading
 from datetime import datetime, timezone
 from typing import Optional, Dict, Tuple
@@ -18,6 +19,22 @@ _USER_CACHE: Dict[int, Tuple[float, Dict]] = {}
 _USER_CACHE_LOCK = threading.Lock()
 _USER_CACHE_TTL_SECONDS = 60.0
 _USER_CACHE_MAX_SIZE = 5000
+
+
+def _generate_unique_user_id() -> int:
+    """Generates a positive 32-bit safe unique user ID across ephemeral containers."""
+    return int((time.time() - 1700000000) * 10) + secrets.randbelow(10)
+
+
+def _parse_created_at(raw_val) -> datetime:
+    if isinstance(raw_val, datetime):
+        return raw_val
+    if isinstance(raw_val, str) and raw_val:
+        try:
+            return datetime.fromisoformat(raw_val.replace("Z", "+00:00"))
+        except Exception:
+            pass
+    return datetime.now(timezone.utc)
 
 
 def _cache_get_user(user_id: int) -> Optional[User]:
@@ -76,10 +93,11 @@ def get_user_by_email(db: Session, email: str) -> Optional[User]:
     mongo_user = mongo_get_user_by_email(clean_email)
     if mongo_user:
         return User(
-            id=mongo_user.get("id", 1),
+            id=int(mongo_user.get("id") or _generate_unique_user_id()),
             full_name=mongo_user.get("full_name", clean_email.split("@")[0]),
             email=clean_email,
             password_hash=mongo_user.get("password_hash", ""),
+            created_at=_parse_created_at(mongo_user.get("created_at")),
         )
     return None
 
@@ -103,10 +121,11 @@ def get_user_by_id(db: Session, user_id: int) -> Optional[User]:
     mongo_user = mongo_get_user_by_id(user_id)
     if mongo_user:
         user = User(
-            id=mongo_user.get("id", user_id),
+            id=int(mongo_user.get("id") or user_id),
             full_name=mongo_user.get("full_name", "User"),
             email=mongo_user.get("email", "user@ventureai.in"),
             password_hash=mongo_user.get("password_hash", ""),
+            created_at=_parse_created_at(mongo_user.get("created_at")),
         )
         _cache_put_user(user)
         return user
@@ -126,11 +145,15 @@ def register_user(db: Session, user_in: UserCreate) -> User:
         )
 
     hashed_pwd = hash_password(user_in.password)
+    assigned_id = _generate_unique_user_id()
+    now_utc = datetime.now(timezone.utc)
 
     new_user = User(
+        id=assigned_id,
         full_name=user_in.full_name.strip(),
         email=clean_email,
         password_hash=hashed_pwd,
+        created_at=now_utc,
     )
 
     try:
@@ -140,8 +163,8 @@ def register_user(db: Session, user_in: UserCreate) -> User:
     except Exception as e:
         db.rollback()
         print(f"[SQL Note during register]: {e}")
-        new_user.id = int(time.time() * 1000)
-        new_user.created_at = datetime.now(timezone.utc)
+        new_user.id = assigned_id
+        new_user.created_at = now_utc
 
     mongo_create_user(
         full_name=new_user.full_name,
