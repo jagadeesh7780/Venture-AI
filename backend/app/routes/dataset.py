@@ -30,10 +30,28 @@ class DescriptionRequest(BaseModel):
     budget: Optional[float] = Field(default=0.0, description="Planned investment capital in INR")
 
 
+class SuggestBusinessRequest(BaseModel):
+    category: str = Field(..., description="Business category or industry")
+    budget: Optional[float] = Field(default=0.0, description="Planned investment capital in INR")
+
+
+@router.post("/suggest-business")
+def suggest_business_endpoint(req: SuggestBusinessRequest):
+    """
+    Dynamically suggests relevant business names and an executive business description
+    based on the selected category and investment budget.
+    """
+    from app.services.ai_prediction_service import ai_prediction_service
+    return ai_prediction_service.suggest_business(
+        category=req.category or "Boutique & Fashion",
+        budget=req.budget or 0.0,
+    )
+
+
 @router.post("/generate-description")
 def generate_description_endpoint(req: DescriptionRequest):
     """
-    Dynamically generates an executive, professional venture description based on
+    Dynamically generates an executive, professional business description based on
     user category, business name, and budget.
     """
     from app.services.ai_prediction_service import ai_prediction_service

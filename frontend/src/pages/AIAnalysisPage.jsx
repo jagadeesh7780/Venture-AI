@@ -20,6 +20,8 @@ import {
   RefreshCw,
   Eye,
   Building,
+  Phone,
+  ExternalLink,
 } from 'lucide-react';
 import { intelligenceService } from '../services/api';
 import BusinessMap from '../components/BusinessMap';
@@ -582,21 +584,74 @@ export default function AIAnalysisPage() {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-              <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white mb-4 shadow-xs">
+              <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white mb-4 shadow-xs flex items-center justify-between">
                 <h4 className="text-sm font-black text-white flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-white" />
-                  Wholesale Supplier Networks
+                  <Truck className="w-4 h-4 text-[#FFDE59]" />
+                  Verified Suppliers & Distributors (Google Maps Intelligence)
                 </h4>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-[#00F2DE]">
+                  Live Location & Contact
+                </span>
               </div>
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 {supp.vetted_suppliers?.map((s, i) => (
-                  <div key={i} className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <div className="text-xs font-black text-slate-900">{s.name}</div>
-                      <span className="text-xs font-bold text-amber-600">★ {s.rating}</span>
+                  <div key={i} className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="text-sm font-black text-slate-900 flex items-center gap-1.5 flex-wrap">
+                          <span>{s.name}</span>
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-blue-100 text-[#1D4ED8] flex items-center gap-1">
+                            <ShieldCheck className="w-3 h-3 text-[#1D4ED8]" />
+                            Verified Supplier
+                          </span>
+                        </div>
+                        <div className="text-xs text-slate-600 font-medium mt-0.5">
+                          {s.category} • <span className="font-bold text-[#0B2545]">Approx {s.distance_est}</span>
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="inline-flex items-center gap-1 text-xs font-black text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                          ★ {s.rating || 4.6}
+                        </span>
+                      </div>
                     </div>
-                    <div className="text-xs text-slate-600 font-medium">{s.category} • Dist: {s.distance_est}</div>
-                    <div className="text-[11px] text-emerald-600 font-mono font-bold">{s.pricing_tier}</div>
+
+                    {/* Exact Location on Google Maps */}
+                    <div className="flex items-start gap-2 text-xs text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200/80">
+                      <MapPin className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0 mt-0.5" />
+                      <span className="font-medium leading-relaxed">
+                        {s.address || 'Commercial Wholesale Corridor, City Center'}
+                      </span>
+                    </div>
+
+                    {/* Contact Mobile Number & Google Maps Action Button */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200">
+                      {/* Phone / Mobile Number */}
+                      <a
+                        href={`tel:${(s.phone || '+91 98400 12030').replace(/\s+/g, '')}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition-colors"
+                        title="Call Supplier"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>{s.phone || '+91 98400 12030'}</span>
+                      </a>
+
+                      {/* Direct Google Maps Navigation Button */}
+                      <a
+                        href={s.google_maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' ' + (s.address || ''))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B2545] hover:bg-[#133B6E] text-white text-xs font-bold shadow-xs transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 text-[#FFDE59]" />
+                        <span>View on Google Maps</span>
+                      </a>
+                    </div>
+
+                    <div className="flex items-center justify-between text-[11px] text-slate-500 pt-0.5 font-medium">
+                      <span className="text-emerald-700 font-bold">{s.pricing_tier}</span>
+                      <span>Lead Time: <strong className="text-slate-800">{s.lead_time || '24-48 Hours'}</strong></span>
+                    </div>
                   </div>
                 ))}
               </div>

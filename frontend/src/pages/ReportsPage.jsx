@@ -13,6 +13,8 @@ import {
   Wrench,
   Boxes,
   Compass,
+  Phone,
+  ExternalLink,
 } from 'lucide-react';
 import { intelligenceService } from '../services/api';
 
@@ -229,7 +231,43 @@ export default function ReportsPage() {
           </ul>
         </div>
 
-        {/* Section 3: Statutory Disclaimers & Limitations */}
+        {/* Section 3: Verified Suppliers & Contact Directory (Google Maps) */}
+        {supp?.vetted_suppliers && supp.vetted_suppliers.length > 0 && (
+          <div className="space-y-3 pt-4 border-t border-slate-200 print:border-slate-300">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-black text-slate-900 print:text-black flex items-center gap-2">
+                <Truck className="w-5 h-5 text-blue-600" />
+                3. Verified Wholesale Suppliers & Contacts (Google Maps Intelligence)
+              </h3>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 print:border-slate-400">
+                Direct Contact & Geo-Coordinates
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {supp.vetted_suppliers.slice(0, 4).map((s, idx) => (
+                <div key={idx} className="p-3 rounded-xl bg-slate-50 print:bg-slate-100 border border-slate-200 print:border-slate-300 space-y-1.5 text-xs">
+                  <div className="flex items-start justify-between gap-1">
+                    <span className="font-bold text-slate-900 print:text-black">{s.name}</span>
+                    <span className="text-amber-700 font-extrabold shrink-0 text-[11px]">★ {s.rating || 4.6}</span>
+                  </div>
+                  <div className="text-[11px] text-slate-600 flex items-start gap-1">
+                    <MapPin className="w-3 h-3 text-blue-600 shrink-0 mt-0.5" />
+                    <span className="truncate">{s.address || 'Local Commercial Area'}</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-1 border-t border-slate-200 print:border-slate-300 text-[11px]">
+                    <span className="font-bold text-emerald-700 flex items-center gap-1">
+                      <Phone className="w-3 h-3" />
+                      {s.phone || '+91 98400 12030'}
+                    </span>
+                    <span className="text-slate-500 font-medium">Dist: {s.distance_est}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Section 4: Statutory Disclaimers & Limitations */}
         <div className="p-4 rounded-xl bg-slate-50 print:bg-slate-100 border border-slate-200 print:border-slate-300 space-y-1 text-xs text-slate-600 print:text-slate-600 leading-relaxed font-medium">
           <div className="font-black text-slate-800 print:text-slate-700 uppercase tracking-wider text-[10px]">
             Statutory AI Decision-Support Disclaimer

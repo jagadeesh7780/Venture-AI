@@ -240,6 +240,16 @@ export default function BusinessMap({
                   {m.address && (
                     <p className="text-[11px] text-slate-600 mt-1 line-clamp-2">{m.address}</p>
                   )}
+                  {m.phone && (
+                    <div className="mt-1">
+                      <a
+                        href={`tel:${m.phone.replace(/\s+/g, '')}`}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:underline"
+                      >
+                        <span>📞 {m.phone}</span>
+                      </a>
+                    </div>
+                  )}
                   {m.distance_meters && (
                     <div className="text-xs text-slate-600 mt-1 flex items-center gap-1 font-medium">
                       <Navigation className="w-3 h-3 text-slate-400" />
