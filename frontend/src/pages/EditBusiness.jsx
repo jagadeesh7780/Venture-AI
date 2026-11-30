@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { businessService } from '../services/api';
 import BusinessInformationForm from '../components/BusinessInformationForm';
@@ -162,7 +162,7 @@ export const EditBusiness = () => {
   if (loading) {
     return (
       <div className="py-24 text-center space-y-4 max-w-xl mx-auto">
-        <Loader2 className="w-10 h-10 text-orange-500 animate-spin mx-auto" />
+        <Loader2 className="w-10 h-10 text-blue-600 animate-spin mx-auto" />
         <h3 className="text-lg font-black text-slate-900">Loading Business Parameters...</h3>
       </div>
     );
@@ -173,24 +173,24 @@ export const EditBusiness = () => {
       {/* Top Navigation */}
       <button
         onClick={() => navigate(`/dashboard/businesses/${id}`)}
-        className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-orange-600 transition-colors cursor-pointer"
+        className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-blue-700 transition-colors cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Business Details</span>
       </button>
 
-      {/* Header Banner (Orange Background with White Text) */}
-      <div className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden text-white">
+      {/* Header Banner */}
+      <div className="bg-gradient-to-r from-[#0B2545] via-[#133B6E] to-[#1D4ED8] rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden text-white">
         <div className="relative z-10 space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-xs font-black shadow-xs">
-            <Edit3 className="w-3.5 h-3.5 text-white" />
-            <span>Update Business Record #{id}</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#FFDE59] text-xs font-black shadow-xs">
+            <Edit3 className="w-3.5 h-3.5" />
+            <span>Update Business Plan #{id}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
             Edit Business Parameters
           </h1>
-          <p className="text-xs sm:text-sm text-orange-100 max-w-2xl leading-relaxed font-medium">
-            Modify venture information, budget constraints, geographic coordinates, or owned equipment inventory.
+          <p className="text-xs sm:text-sm text-blue-100 max-w-2xl leading-relaxed font-medium">
+            Modify your venture details, capital budget, target location, or owned equipment inventory.
           </p>
         </div>
       </div>
@@ -241,7 +241,7 @@ export const EditBusiness = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="px-6 py-2.5 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-orange-500 text-white text-xs font-black rounded-xl shadow-lg shadow-orange-500/25 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+            className="px-6 py-2.5 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] hover:from-[#133B6E] hover:to-[#2563EB] text-white text-xs font-black rounded-xl shadow-lg flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
           >
             {isSubmitting ? (
               <>

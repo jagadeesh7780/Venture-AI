@@ -1,51 +1,63 @@
 import datetime
+import threading
 from typing import Optional, List, Dict, Any
 from pymongo import MongoClient, ASCENDING, DESCENDING
 from pymongo.errors import PyMongoError, DuplicateKeyError
 from app.core.config import settings
 
 _mongo_client: Optional[MongoClient] = None
+_mongo_lock = threading.Lock()
+_indexes_ensured = False
 
 
 def get_mongo_client() -> Optional[MongoClient]:
     """
-    Returns a singleton MongoClient connected to MongoDB Atlas.
+    Returns a thread-safe singleton MongoClient connected to MongoDB Atlas,
+    configured with high-concurrency connection pooling.
     """
-    global _mongo_client
+    global _mongo_client, _indexes_ensured
     if _mongo_client is None:
-        try:
-            uri = settings.MONGODB_URI
-            if uri:
-                _mongo_client = MongoClient(
-                    uri,
-                    serverSelectionTimeoutMS=5000,
-                    connectTimeoutMS=5000,
-                    retryWrites=True,
-                )
-                # Verify connection
-                _mongo_client.admin.command('ping')
-                print("[MongoDB Atlas] Successfully connected to Cluster0!")
-        except Exception as e:
-            print(f"[MongoDB Atlas Warning] Could not connect: {e}")
-            _mongo_client = None
+        with _mongo_lock:
+            if _mongo_client is None:
+                try:
+                    uri = settings.MONGODB_URI
+                    if uri:
+                        client = MongoClient(
+                            uri,
+                            maxPoolSize=200,
+                            minPoolSize=10,
+                            maxIdleTimeMS=45000,
+                            serverSelectionTimeoutMS=5000,
+                            connectTimeoutMS=5000,
+                            socketTimeoutMS=10000,
+                            retryWrites=True,
+                        )
+                        client.admin.command("ping")
+                        _mongo_client = client
+                        if not _indexes_ensured:
+                            try:
+                                db = client[settings.MONGODB_DB_NAME]
+                                db.users.create_index("email", unique=True, sparse=True)
+                                db.users.create_index("id", unique=True, sparse=True)
+                                db.businesses.create_index([("user_email", ASCENDING), ("id", DESCENDING)])
+                                db.businesses.create_index("id", unique=True, sparse=True)
+                                _indexes_ensured = True
+                            except Exception:
+                                pass
+                        print("[MongoDB Atlas] Connected with high-concurrency pool!")
+                except Exception as e:
+                    print(f"[MongoDB Atlas Warning] Could not connect: {e}")
+                    _mongo_client = None
     return _mongo_client
 
 
 def get_mongo_db():
     """
-    Returns the venture_ai_db database instance in MongoDB Atlas.
+    Returns the configured MongoDB Atlas database instance.
     """
     client = get_mongo_client()
     if client is not None:
-        db = client[settings.MONGODB_DB_NAME]
-        # Ensure indexes on first access
-        try:
-            db.users.create_index("email", unique=True, sparse=True)
-            db.businesses.create_index([("user_email", ASCENDING), ("id", DESCENDING)])
-            db.businesses.create_index("id", unique=True, sparse=True)
-        except Exception:
-            pass
-        return db
+        return client[settings.MONGODB_DB_NAME]
     return None
 
 

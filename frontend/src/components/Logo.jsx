@@ -1,6 +1,11 @@
 import React from 'react';
 
-export const Logo = ({ size = 'md', showText = true, subtitle = 'Autonomous Enterprise Engine' }) => {
+export const Logo = ({
+  size = 'md',
+  showText = true,
+  subtitle = 'Business Intelligence Platform',
+  variant = 'dark', // 'dark' for white/light headers, 'light' for dark/navy headers
+}) => {
   const sizeMap = {
     sm: {
       box: 'w-7 h-7',
@@ -29,17 +34,17 @@ export const Logo = ({ size = 'md', showText = true, subtitle = 'Autonomous Ente
   };
 
   const currentSize = sizeMap[size] || sizeMap.md;
+  const isLight = variant === 'light';
 
   return (
     <div className="flex items-center gap-3 select-none">
-      {/* Dynamic Geometric Enterprise AI Icon (Orange & White) */}
+      {/* Geometric Venture AI Cube Icon (Executive Navy + Gold/Teal) */}
       <div
-        className={`${currentSize.box} rounded-2xl bg-gradient-to-tr from-[#EA580C] via-[#F97316] to-[#FED7AA] p-0.5 shadow-lg shadow-orange-500/30 flex items-center justify-center shrink-0 group relative`}
+        className={`${currentSize.box} rounded-2xl bg-gradient-to-tr from-[#0B2545] via-[#1D4ED8] to-[#00F2DE] p-0.5 shadow-lg shadow-blue-900/20 flex items-center justify-center shrink-0 group relative`}
       >
-        <div className="w-full h-full rounded-[14px] bg-[#070B17] flex items-center justify-center relative overflow-hidden">
-          {/* Ambient Glow */}
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-transparent" />
-          
+        <div className="w-full h-full rounded-[14px] bg-[#0B2545] flex items-center justify-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#FFDE59]/20 to-transparent" />
+
           <svg
             width={currentSize.svg}
             height={currentSize.svg}
@@ -51,7 +56,7 @@ export const Logo = ({ size = 'md', showText = true, subtitle = 'Autonomous Ente
             {/* Top Facet */}
             <path
               d="M16 3L27 9.5L16 16L5 9.5L16 3Z"
-              fill="url(#topGrad)"
+              fill="url(#ventureTopGrad)"
               stroke="#FFFFFF"
               strokeWidth="1.2"
               strokeLinejoin="round"
@@ -59,35 +64,35 @@ export const Logo = ({ size = 'md', showText = true, subtitle = 'Autonomous Ente
             {/* Left Facet */}
             <path
               d="M5 11V22.5L16 29V17.5L5 11Z"
-              fill="url(#leftGrad)"
-              stroke="#F97316"
+              fill="url(#ventureLeftGrad)"
+              stroke="#00F2DE"
               strokeWidth="1.2"
               strokeLinejoin="round"
             />
             {/* Right Facet */}
             <path
               d="M27 11V22.5L16 29V17.5L27 11Z"
-              fill="url(#rightGrad)"
-              stroke="#FFFFFF"
+              fill="url(#ventureRightGrad)"
+              stroke="#FFDE59"
               strokeWidth="1.2"
               strokeLinejoin="round"
             />
-            {/* Center Neural Core Node */}
+            {/* Center Core Node */}
             <circle cx="16" cy="16" r="3.5" fill="#FFFFFF" />
-            <circle cx="16" cy="16" r="2" fill="#F97316" />
+            <circle cx="16" cy="16" r="2" fill="#FFDE59" />
 
             <defs>
-              <linearGradient id="topGrad" x1="5" y1="3" x2="27" y2="16" gradientUnits="userSpaceOnUse">
+              <linearGradient id="ventureTopGrad" x1="5" y1="3" x2="27" y2="16" gradientUnits="userSpaceOnUse">
                 <stop stopColor="#FFFFFF" stopOpacity="0.95" />
-                <stop offset="1" stopColor="#FED7AA" stopOpacity="0.8" />
+                <stop offset="1" stopColor="#FFDE59" stopOpacity="0.85" />
               </linearGradient>
-              <linearGradient id="leftGrad" x1="5" y1="11" x2="16" y2="29" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#EA580C" />
-                <stop offset="1" stopColor="#7C2D12" />
+              <linearGradient id="ventureLeftGrad" x1="5" y1="11" x2="16" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#1D4ED8" />
+                <stop offset="1" stopColor="#0B2545" />
               </linearGradient>
-              <linearGradient id="rightGrad" x1="16" y1="17.5" x2="27" y2="29" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#F97316" />
-                <stop offset="1" stopColor="#EA580C" />
+              <linearGradient id="ventureRightGrad" x1="16" y1="17.5" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#00F2DE" />
+                <stop offset="1" stopColor="#0D4C92" />
               </linearGradient>
             </defs>
           </svg>
@@ -97,21 +102,30 @@ export const Logo = ({ size = 'md', showText = true, subtitle = 'Autonomous Ente
       {/* Brand Typography */}
       {showText && (
         <div className="flex flex-col">
-          <div className="flex items-center gap-2 leading-none">
-            <span className={`font-black tracking-wider text-white ${currentSize.text}`}>
+          <div className="flex items-center gap-1.5 leading-none">
+            <span
+              className={`font-black tracking-wider ${
+                isLight ? 'text-white' : 'text-[#0B2545]'
+              } ${currentSize.text}`}
+            >
               VENTURE
             </span>
             <span
-              className={`font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500 ${currentSize.text}`}
+              className={`font-black tracking-wider text-transparent bg-clip-text ${
+                isLight
+                  ? 'bg-gradient-to-r from-[#FFDE59] via-amber-300 to-[#00F2DE]'
+                  : 'bg-gradient-to-r from-[#0D4C92] via-[#1D4ED8] to-[#0891B2]'
+              } ${currentSize.text}`}
             >
               AI
             </span>
-            <span className="hidden sm:inline-block px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-widest bg-orange-500/20 text-orange-400 border border-orange-500/40">
-              PRO
-            </span>
           </div>
           {subtitle && (
-            <span className={`text-slate-400 font-medium tracking-wide mt-0.5 ${currentSize.sub}`}>
+            <span
+              className={`font-semibold tracking-wide mt-0.5 ${
+                isLight ? 'text-white/75' : 'text-slate-500'
+              } ${currentSize.sub}`}
+            >
               {subtitle}
             </span>
           )}

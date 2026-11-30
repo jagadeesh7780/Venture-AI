@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import Logo from '../components/Logo';
 import {
   Sparkles,
   ArrowRight,
@@ -61,48 +62,12 @@ export const LandingPage = () => {
 
   return (
     <div className="min-h-screen bg-[#0D4C92] text-white font-sans selection:bg-[#FFDE59] selection:text-[#0D4C92] flex flex-col overflow-x-hidden">
-      {/* 1. TOP NAVIGATION BAR (Exact Match to 1st Reference Image: Larana, Inc. / Home / About Us / Price / Login / Start for free) */}
+      {/* 1. TOP NAVIGATION BAR (Venture AI Branding & Logo) */}
       <header className="sticky top-0 z-50 bg-[#0D4C92]/95 backdrop-blur-md border-b border-white/10 transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          {/* Brand Logo: Lotus/Flower Leaf Mark + Larana, Inc. */}
-          <Link to="/" className="flex items-center gap-3 cursor-pointer group">
-            {/* Minimalist Stylized Lotus/Leaf Flower SVG */}
-            <div className="text-white group-hover:text-[#FFDE59] transition-colors">
-              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Central Petal */}
-                <path
-                  d="M18 6C18 6 13 14 13 19C13 21.7614 15.2386 24 18 24C20.7614 24 23 21.7614 23 19C23 14 18 6 18 6Z"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {/* Left Petal */}
-                <path
-                  d="M14 18C14 18 6 17 6 22C6 24.5 8.5 26 11 26C14.5 26 17 22 17 22"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                {/* Right Petal */}
-                <path
-                  d="M22 18C22 18 30 17 30 22C30 24.5 27.5 26 25 26C21.5 26 19 22 19 22"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                {/* Stem Base */}
-                <path d="M14 28C16 29 20 29 22 28" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-white leading-none">
-                Larana, Inc.
-              </span>
-              <span className="text-[10px] text-white/70 font-semibold tracking-wider uppercase mt-1">
-                Venture AI Platform
-              </span>
-            </div>
+          {/* Brand Logo: Venture AI */}
+          <Link to="/" className="cursor-pointer group">
+            <Logo size="md" variant="light" subtitle="Business Intelligence Platform" />
           </Link>
 
           {/* Center Navigation Links (Exact 1st Image: Home, About Us, Price, Login) */}
@@ -222,9 +187,14 @@ export const LandingPage = () => {
             
             {/* LEFT COLUMN: Headline & Register CTA */}
             <div className="lg:col-span-6 space-y-6 pt-4 lg:pt-0">
-              {/* Paragraph at top left (matching reference layout) */}
+              {/* Paragraph at top left */}
               <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-lg font-normal">
-                Model, simulate, and launch your enterprise with Google Maps geocoding, RAG regulatory intelligence, deterministic Python financial algorithms, and autonomous digital twins.
+                {activeSlide === 0 &&
+                  'Plan, validate, and launch your business with location intelligence, compliance guidance, accurate financial forecasting, and interactive operations blueprints.'}
+                {activeSlide === 1 &&
+                  'Discover local competitors, customer demand zones, verified equipment lists, and nearby wholesale suppliers tailored to your budget.'}
+                {activeSlide === 2 &&
+                  'Generate investor-ready feasibility reports, 12-month profit projections, and step-by-step licensing roadmaps in minutes.'}
               </p>
 
               {/* Huge Bold Headline (Exact Reference Typography) */}
@@ -295,20 +265,20 @@ export const LandingPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-              <div className="text-3xl font-black text-[#FFDE59]">9 Nodes</div>
-              <div className="text-xs text-white/80 font-semibold mt-1">Multi-Agent Neural Pipeline</div>
+              <div className="text-3xl font-black text-[#FFDE59]">9 Modules</div>
+              <div className="text-xs text-white/80 font-semibold mt-1">Smart Business Analysis</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
               <div className="text-3xl font-black text-[#00F2DE]">100+ MSME</div>
-              <div className="text-xs text-white/80 font-semibold mt-1">Grounded Industry Catalogs</div>
+              <div className="text-xs text-white/80 font-semibold mt-1">Curated Industry Catalogs</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
               <div className="text-3xl font-black text-[#FFDE59]">₹ INR</div>
-              <div className="text-xs text-white/80 font-semibold mt-1">Deterministic Financial Modeling</div>
+              <div className="text-xs text-white/80 font-semibold mt-1">Precision Financial Forecasting</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
               <div className="text-3xl font-black text-[#00F2DE]">100% Verified</div>
-              <div className="text-xs text-white/80 font-semibold mt-1">RAG Regulatory Standards</div>
+              <div className="text-xs text-white/80 font-semibold mt-1">Compliance & Licensing Guides</div>
             </div>
           </div>
         </div>
@@ -322,13 +292,13 @@ export const LandingPage = () => {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFDE59] text-[#0D4C92] text-xs font-black mb-3 shadow-xs">
                 <Building className="w-3.5 h-3.5" />
-                <span>About Larana, Inc. & Venture AI</span>
+                <span>About Venture AI</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                Empowering Founders & MSMEs with Computational Feasibility
+                Empowering Founders & MSMEs with Smart Feasibility Planning
               </h2>
               <p className="text-sm text-white/80 mt-2 max-w-2xl font-medium leading-relaxed">
-                We replace guesswork with a deterministic multi-agent pipeline that analyzes location feasibility, competitor catchment, machinery manifests, and 12-month financial projections in seconds.
+                We replace guesswork with an intelligent business planning suite that analyzes location potential, local competitors, equipment requirements, and 12-month financial projections in seconds.
               </p>
             </div>
             <Link
@@ -346,9 +316,9 @@ export const LandingPage = () => {
               <div className="w-12 h-12 rounded-2xl bg-[#FFDE59] text-[#0D4C92] flex items-center justify-center font-black shadow-md">
                 <Bot className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black text-white">9 Multi-Agent Pipeline</h3>
+              <h3 className="text-lg font-black text-white">9-Step Smart Analysis</h3>
               <p className="text-xs text-white/70 leading-relaxed font-medium">
-                Orchestrated via specialized agents covering concept classification, spatial GIS geocoding, competitor density, equipment matching, and financial simulations.
+                Guided evaluation covering business positioning, location potential, competitor density, equipment matching, and commercial viability.
               </p>
             </div>
 
@@ -356,9 +326,9 @@ export const LandingPage = () => {
               <div className="w-12 h-12 rounded-2xl bg-[#00F2DE] text-[#0B2545] flex items-center justify-center font-black shadow-md">
                 <TrendingUp className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black text-white">Deterministic INR Math</h3>
+              <h3 className="text-lg font-black text-white">Accurate INR Forecasting</h3>
               <p className="text-xs text-white/70 leading-relaxed font-medium">
-                Unlike vague generative summaries, our Python modeling engine computes exact 12-month revenue curves, break-even milestones, gross margins, and CapEx in INR (`₹`).
+                Our financial engine computes realistic 12-month revenue curves, break-even milestones, gross margins, and capital budgets in INR (₹).
               </p>
             </div>
 
@@ -366,9 +336,9 @@ export const LandingPage = () => {
               <div className="w-12 h-12 rounded-2xl bg-[#FFDE59] text-[#0D4C92] flex items-center justify-center font-black shadow-md">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black text-white">MSME & RAG Grounded</h3>
+              <h3 className="text-lg font-black text-white">MSME & Compliance Ready</h3>
               <p className="text-xs text-white/70 leading-relaxed font-medium">
-                Integrates MSME Project Profiles, NSIC Machinery Directory, and ChromaDB vector knowledge for authentic statutory licensing (GST, FSSAI, Trade License) and subsidies.
+                Integrates MSME Project Profiles, Equipment Directories, and verified regulatory guidance for statutory licensing (GST, FSSAI, Trade License) and subsidies.
               </p>
             </div>
           </div>
@@ -387,7 +357,7 @@ export const LandingPage = () => {
               Everything You Need to Plan & Launch Your Venture
             </h2>
             <p className="text-sm text-white/75 font-medium">
-              A comprehensive intelligence deck covering physical operations, spatial footprints, financials, and statutory roadmaps.
+              A comprehensive planning workspace covering physical operations, location footprints, financials, and statutory roadmaps.
             </p>
           </div>
 
@@ -397,12 +367,12 @@ export const LandingPage = () => {
               <div className="w-10 h-10 rounded-xl bg-[#FFDE59]/20 border border-[#FFDE59]/40 flex items-center justify-center text-[#FFDE59] font-bold">
                 <Wrench className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-white">Instant MSME Machinery Manifest</h3>
+              <h3 className="text-base font-black text-white">Instant Equipment Checklist</h3>
               <p className="text-xs text-white/70 leading-relaxed font-medium">
-                Instant access to pre-mapped operational machinery, equipment costs, and NSIC standards for over 100+ commercial industries.
+                Instant access to pre-mapped operational machinery, equipment costs, and industry standards for over 100+ commercial categories.
               </p>
               <div className="text-[11px] font-bold text-[#FFDE59] flex items-center gap-1">
-                <span>MSME Schema Ready</span> • <span>In-House vs Procure</span>
+                <span>MSME Standards Ready</span> • <span>Owned vs Procure</span>
               </div>
             </div>
 
@@ -410,12 +380,12 @@ export const LandingPage = () => {
               <div className="w-10 h-10 rounded-xl bg-[#00F2DE]/20 border border-[#00F2DE]/40 flex items-center justify-center text-[#00F2DE] font-bold">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-white">GIS Catchment & Competitor Map</h3>
+              <h3 className="text-base font-black text-white">Location & Competitor Map</h3>
               <p className="text-xs text-white/70 leading-relaxed font-medium">
-                Interactive spatial maps locating direct competitors, consumer density, transit hubs, and commercial zoning around your exact address.
+                Interactive local maps locating direct competitors, customer density, transit hubs, and commercial zones around your exact address.
               </p>
               <div className="text-[11px] font-bold text-[#00F2DE] flex items-center gap-1">
-                <span>Spatial Markers</span> • <span>Foot Traffic Rating</span>
+                <span>Area Landmarks</span> • <span>Foot Traffic Rating</span>
               </div>
             </div>
 
@@ -423,9 +393,9 @@ export const LandingPage = () => {
               <div className="w-10 h-10 rounded-xl bg-[#FFDE59]/20 border border-[#FFDE59]/40 flex items-center justify-center text-[#FFDE59] font-bold">
                 <TrendingUp className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-white">Deterministic Financial Engine</h3>
+              <h3 className="text-base font-black text-white">Smart Financial Engine</h3>
               <p className="text-xs text-white/70 leading-relaxed font-medium">
-                Accurate 12-month cash flows, break-even timelines, gross/net margins, and scenario modeling (Conservative, Base, Optimistic) in INR (`₹`).
+                Clear 12-month cash flows, break-even timelines, gross/net margins, and scenario modeling (Conservative, Base, Optimistic) in INR (₹).
               </p>
               <div className="text-[11px] font-bold text-[#FFDE59] flex items-center gap-1">
                 <span>100% INR Projections</span> • <span>Payback Curves</span>
@@ -436,12 +406,12 @@ export const LandingPage = () => {
               <div className="w-10 h-10 rounded-xl bg-[#00F2DE]/20 border border-[#00F2DE]/40 flex items-center justify-center text-[#00F2DE] font-bold">
                 <Boxes className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-white">Operations Blueprint Matrix</h3>
+              <h3 className="text-base font-black text-white">Operations Blueprint Studio</h3>
               <p className="text-xs text-white/70 leading-relaxed font-medium">
-                Facility floor plans, equipment zones, power allocations, square footage utilization, and spatial nodes across interior operational floors.
+                Facility floor plans, equipment zones, power allocations, square footage utilization, and workspace layouts across your business site.
               </p>
               <div className="text-[11px] font-bold text-[#00F2DE] flex items-center gap-1">
-                <span>Architectural Layout</span> • <span>Node Telemetry</span>
+                <span>Facility Layout</span> • <span>Equipment Zones</span>
               </div>
             </div>
 
@@ -451,10 +421,10 @@ export const LandingPage = () => {
               </div>
               <h3 className="text-base font-black text-white">Local Sourcing & Vendor Network</h3>
               <p className="text-xs text-white/70 leading-relaxed font-medium">
-                Live discovery of verified industrial dealers, machinery suppliers, and wholesale raw material distributors situated nearby your facility.
+                Discover verified industrial dealers, machinery suppliers, and wholesale raw material distributors situated near your facility.
               </p>
               <div className="text-[11px] font-bold text-[#FFDE59] flex items-center gap-1">
-                <span>Distance Radii</span> • <span>Lead-Time Estimates</span>
+                <span>Nearby Dealers</span> • <span>Delivery Estimates</span>
               </div>
             </div>
 
@@ -462,12 +432,12 @@ export const LandingPage = () => {
               <div className="w-10 h-10 rounded-xl bg-[#00F2DE]/20 border border-[#00F2DE]/40 flex items-center justify-center text-[#00F2DE] font-bold">
                 <FileText className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-white">RAG Compliance & Printable Reports</h3>
+              <h3 className="text-base font-black text-white">Compliance & Printable Reports</h3>
               <p className="text-xs text-white/70 leading-relaxed font-medium">
-                Step-by-step statutory licensing roadmap (Udyam, GST, FSSAI, Pollution Board) and one-click printable executive feasibility reports.
+                Step-by-step statutory licensing roadmap (Udyam, GST, FSSAI, Municipal Permits) and one-click printable executive feasibility reports.
               </p>
               <div className="text-[11px] font-bold text-[#00F2DE] flex items-center gap-1">
-                <span>RAG Verified</span> • <span>Executive PDF Export</span>
+                <span>Verified Guidelines</span> • <span>Executive PDF Export</span>
               </div>
             </div>
           </div>
@@ -486,7 +456,7 @@ export const LandingPage = () => {
               Invest in Feasibility Before Spending Millions
             </h2>
             <p className="text-sm text-white/80 font-medium">
-              Choose the plan that fits your venture stage. All plans include deterministic calculations in INR (`₹`).
+              Choose the plan that fits your venture stage. All plans include clear financial calculations in INR (₹).
             </p>
 
             {/* Monthly / Yearly Billing Toggle */}
@@ -540,15 +510,15 @@ export const LandingPage = () => {
                 <div className="pt-4 border-t border-white/10 space-y-2.5 text-xs text-white/90 font-medium">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00F2DE] shrink-0" />
-                    <span>1 Active Business Digital Twin</span>
+                    <span>1 Active Business Blueprint</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00F2DE] shrink-0" />
-                    <span>Instant MSME Catalog & Machinery Manifest</span>
+                    <span>Instant MSME Catalog & Equipment List</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00F2DE] shrink-0" />
-                    <span>Standard GIS Geocoding Catchment</span>
+                    <span>Location & Foot-Traffic Assessment</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00F2DE] shrink-0" />
@@ -589,11 +559,11 @@ export const LandingPage = () => {
                 <div className="pt-4 border-t border-white/10 space-y-2.5 text-xs text-white font-medium">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#FFDE59] shrink-0" />
-                    <span><strong>5 Active Venture Twins</strong></span>
+                    <span><strong>5 Active Business Plans</strong></span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#FFDE59] shrink-0" />
-                    <span><strong>Full 9 Multi-Agent Intelligence Pipeline</strong></span>
+                    <span><strong>Full 9-Module Business Feasibility Suite</strong></span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#FFDE59] shrink-0" />
@@ -601,7 +571,7 @@ export const LandingPage = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#FFDE59] shrink-0" />
-                    <span>Facility Floor Blueprint & Node Telemetry</span>
+                    <span>Facility Floor Blueprint & Zone Layout</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#FFDE59] shrink-0" />
@@ -638,19 +608,19 @@ export const LandingPage = () => {
                 <div className="pt-4 border-t border-white/10 space-y-2.5 text-xs text-white/90 font-medium">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00F2DE] shrink-0" />
-                    <span><strong>Unlimited Venture Twins</strong></span>
+                    <span><strong>Unlimited Business Plans</strong></span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00F2DE] shrink-0" />
-                    <span>Bespoke Machinery Catalog Grounding</span>
+                    <span>Custom Industry & Equipment Benchmarking</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00F2DE] shrink-0" />
-                    <span>Custom RAG Regulatory & Subsidy Tuning</span>
+                    <span>Custom Regulatory & Subsidy Guidance</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00F2DE] shrink-0" />
-                    <span>Dedicated Solution Architect & SLA</span>
+                    <span>Dedicated Venture Advisor & Priority Support</span>
                   </div>
                 </div>
               </div>
@@ -679,7 +649,7 @@ export const LandingPage = () => {
               Let's Discuss Your Next Venture
             </h2>
             <p className="text-sm text-white/80 font-medium">
-              Have questions regarding custom industry catalogs, API integration, or enterprise deployment? Our engineering team is here to assist.
+              Have questions regarding custom industry catalogs, enterprise onboarding, or team access? Our advisory team is here to assist.
             </p>
           </div>
 
@@ -775,7 +745,7 @@ export const LandingPage = () => {
                   <div className="text-xs font-black uppercase tracking-wider text-[#FFDE59] mb-1">
                     Direct Contact Channels
                   </div>
-                  <h3 className="text-xl font-black text-white">Larana Headquarters</h3>
+                  <h3 className="text-xl font-black text-white">Venture AI Headquarters</h3>
                 </div>
 
                 <div className="space-y-4 text-xs text-white/90 font-medium">
@@ -783,7 +753,7 @@ export const LandingPage = () => {
                     <Phone className="w-5 h-5 text-[#FFDE59] shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold text-white">Phone & Hotline:</div>
-                      <div className="text-white/80 mt-0.5">+123-456-7890 / +91 98400 12030</div>
+                      <div className="text-white/80 mt-0.5">+91 98400 12030</div>
                     </div>
                   </div>
 
@@ -791,7 +761,7 @@ export const LandingPage = () => {
                     <Mail className="w-5 h-5 text-[#FFDE59] shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold text-white">Email Address:</div>
-                      <div className="text-white/80 mt-0.5">hello@reallygreatsite.com / contact@ventureai.in</div>
+                      <div className="text-white/80 mt-0.5">contact@ventureai.in</div>
                     </div>
                   </div>
 
@@ -799,7 +769,7 @@ export const LandingPage = () => {
                     <Compass className="w-5 h-5 text-[#FFDE59] shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold text-white">Headquarters Address:</div>
-                      <div className="text-white/80 mt-0.5">123 Anywhere St., Any City / Tech Corridor</div>
+                      <div className="text-white/80 mt-0.5">Bengaluru & Hyderabad Innovation Corridor, India</div>
                     </div>
                   </div>
                 </div>
@@ -826,16 +796,9 @@ export const LandingPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Col 1: Brand */}
             <div className="space-y-3 md:col-span-1">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-[#FFDE59] text-[#0D4C92] flex items-center justify-center font-black text-xs">
-                  LA
-                </div>
-                <span className="font-black text-lg text-white">
-                  Larana, <span className="text-[#FFDE59]">Inc.</span>
-                </span>
-              </div>
+              <Logo size="md" variant="light" subtitle="Business Intelligence" />
               <p className="text-xs text-white/70 font-medium leading-relaxed">
-                Autonomous Feasibility & Operations Engine powered by 9 multi-agent neural pipelines, GIS geocoding, and MSME frameworks.
+                Business Feasibility & Operations Platform powered by 9 smart planning modules, location intelligence, and MSME frameworks.
               </p>
             </div>
 
@@ -866,9 +829,9 @@ export const LandingPage = () => {
             <div className="space-y-2 text-xs">
               <div className="font-black text-white uppercase tracking-wider">Standards</div>
               <p className="text-white/70 text-[11px] leading-relaxed">
-                Calibrated against MSME Project Profiles, NSIC Machinery Directory & OpenStreetMap GIS protocols.
+                Calibrated against MSME Project Profiles, National Equipment Directories & Regional Commercial Benchmarks.
               </p>
-              <div className="text-[11px] font-mono text-[#FFDE59] font-bold pt-1">
+              <div className="text-[11px] font-semibold text-[#FFDE59] pt-1">
                 Currency: INR (₹) Grounded
               </div>
             </div>
@@ -877,7 +840,7 @@ export const LandingPage = () => {
           {/* Copyright Bar */}
           <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60 font-medium">
             <div>
-              © {new Date().getFullYear()} Larana, Inc. • Venture AI. All rights reserved.
+              © {new Date().getFullYear()} Venture AI. All rights reserved.
             </div>
             <div className="flex items-center gap-4 text-xs text-white/60">
               <span className="hover:text-[#FFDE59] cursor-pointer">Privacy Policy</span>

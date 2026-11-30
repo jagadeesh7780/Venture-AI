@@ -1,23 +1,30 @@
 import json
-from typing import List, Union
+import os
+import secrets
+from pathlib import Path
+from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_BACKEND_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
     """
     Application Settings loaded from environment variables or .env file.
+    Secrets (JWT_SECRET, MONGODB_URI, GOOGLE_MAPS_API_KEY) must be supplied via
+    environment variables or a gitignored .env file — never hardcoded in source.
     """
     PROJECT_NAME: str = "VENTURE AI"
     API_V1_STR: str = "/api"
     ENVIRONMENT: str = "development"
 
-    # JWT & Security Configuration
-    JWT_SECRET: str = "09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7"
+    # JWT & Security Configuration (loaded from .env / environment)
+    JWT_SECRET: str = ""
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
 
-    # MongoDB Atlas Configuration
-    MONGODB_URI: str = "mongodb+srv://kodurujagadeeshbabu77_db_user:85ZAFXvfOm7b5CeB@cluster0.wwuikwr.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+    # MongoDB Atlas Configuration (loaded from .env / environment)
+    MONGODB_URI: str = ""
     MONGODB_DB_NAME: str = "venture_ai_db"
 
     # PostgreSQL Database Credentials (Optional / Fallback)
@@ -35,11 +42,16 @@ class Settings(BaseSettings):
     OLLAMA_MODEL: str = "llama3"
     LLM_TIMEOUT_SECONDS: int = 90
 
-    # Google Maps API Key
-    GOOGLE_MAPS_API_KEY: str = "AIzaSyB7WeM-2nzYNsaJyy2b7V3INp22NCzx2dc"
+    # Google Maps API Key (loaded from .env / environment)
+    GOOGLE_MAPS_API_KEY: str = ""
 
     # CORS Configuration (stored as string to prevent pydantic-settings JSON decode errors)
     CORS_ORIGINS: str = "*"
+
+    def model_post_init(self, __context) -> None:
+        if not self.JWT_SECRET:
+            # Generate a cryptographically strong ephemeral secret if none was provided
+            self.JWT_SECRET = os.environ.get("JWT_SECRET") or secrets.token_hex(32)
 
     @property
     def cors_origins_list(self) -> List[str]:
@@ -74,7 +86,7 @@ class Settings(BaseSettings):
 
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=str(_BACKEND_ENV_PATH),
         env_file_encoding="utf-8",
         extra="ignore"
     )

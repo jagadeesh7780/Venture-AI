@@ -4,7 +4,7 @@ services:
     runtime: python
     rootDir: backend
     buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 2 --backlog 2048 --timeout-keep-alive 30
     healthCheckPath: /
     autoDeploy: true
     envVars:
@@ -23,10 +23,10 @@ services:
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: 1440
       - key: MONGODB_URI
-        value: mongodb+srv://kodurujagadeeshbabu77_db_user:85ZAFXvfOm7b5CeB@cluster0.wwuikwr.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+        sync: false
       - key: MONGODB_DB_NAME
         value: venture_ai_db
       - key: GOOGLE_MAPS_API_KEY
-        value: AIzaSyB7WeM-2nzYNsaJyy2b7V3INp22NCzx2dc
+        sync: false
       - key: CORS_ORIGINS
         value: "*"

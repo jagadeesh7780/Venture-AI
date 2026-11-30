@@ -1,11 +1,24 @@
+import time
+import threading
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+import anyio
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
 from app.core.config import settings
 from app.db.session import engine, Base
 from app.db.mongo import get_mongo_db
 from app.routes import api_router
 import app.models  # noqa: F401
+
+# Sliding-window rate limiter for auth endpoints (per IP) to defend against brute-force
+# while allowing high concurrency across distinct users.
+_AUTH_RATE_WINDOW_SEC = 60.0
+_AUTH_MAX_REQUESTS_PER_IP = 60
+_auth_rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+_auth_rate_lock = threading.Lock()
 
 
 @asynccontextmanager
@@ -13,9 +26,17 @@ async def lifespan(app: FastAPI):
     """
     Application Lifespan:
     Executes startup and shutdown tasks.
-    1. MongoDB Atlas cloud cluster verification.
-    2. Optional PostgreSQL schema verification (if configured).
+    1. Expands FastAPI worker threadpool for 1000+ concurrent user traffic.
+    2. Initializes MongoDB Atlas connection pool & indexes once at startup.
+    3. Verifies SQL schema if configured.
     """
+    # Expand default AnyIO threadpool tokens from 40 to 128 for high concurrency
+    try:
+        limiter = anyio.to_thread.current_default_thread_limiter()
+        limiter.total_tokens = 128
+    except Exception:
+        pass
+
     # 1. MongoDB Atlas Connection Verification (Primary)
     try:
         mongo_db = get_mongo_db()
@@ -26,33 +47,65 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         print(f"[MongoDB Atlas Warning]: {e}")
 
-    # 2. Optional PostgreSQL Schema Verification (only if Postgres is explicitly configured)
-    if settings.DATABASE_URL or settings.POSTGRES_HOST not in ("localhost", "127.0.0.1"):
-        try:
-            Base.metadata.create_all(bind=engine)
-            print("[PostgreSQL] Tables verified/created successfully.")
-        except Exception as e:
-            print(f"[PostgreSQL Notice] PostgreSQL optional storage not reachable: {e}")
-    else:
-        print("[Database] MongoDB Atlas active as primary cloud database.")
+    # 2. SQL Schema Verification (runs once at startup)
+    try:
+        Base.metadata.create_all(bind=engine)
+        print("[Database] Relational schema verified/ready.")
+    except Exception as e:
+        print(f"[Database Notice] Optional SQL storage not reachable: {e}")
 
     yield
 
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
-    description="Backend API for VENTURE AI (Argon2/JWT Authentication, MongoDB Atlas & PostgreSQL Storage).",
-    version="1.0.0",
+    description="Backend API for VENTURE AI (Argon2id/JWT Authentication, MongoDB Atlas & SQL Storage).",
+    version="1.1.0",
     docs_url="/docs",
     redoc_url="/redoc",
     lifespan=lifespan,
 )
 
+# GZip compression for fast response delivery across concurrent clients
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+
+@app.middleware("http")
+async def security_and_rate_limit_middleware(request: Request, call_next):
+    # Rate-limit burst protection on auth endpoints
+    path = request.url.path
+    if path in ("/api/auth/login", "/api/auth/register"):
+        client_ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (
+            request.client.host if request.client else "unknown"
+        )
+        now = time.monotonic()
+        with _auth_rate_lock:
+            bucket = _auth_rate_buckets[client_ip]
+            while bucket and (now - bucket[0]) > _AUTH_RATE_WINDOW_SEC:
+                bucket.popleft()
+            if len(bucket) >= _AUTH_MAX_REQUESTS_PER_IP:
+                return JSONResponse(
+                    status_code=429,
+                    content={"detail": "Too many authentication attempts. Please wait a moment and try again."},
+                )
+            bucket.append(now)
+
+    response = await call_next(request)
+    # Harden HTTP security headers
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    return response
+
+
 # Configure Cross-Origin Resource Sharing (CORS) for React Frontend
+_cors_origins = settings.cors_origins_list
+_allow_credentials = "*" not in _cors_origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins_list,
-    allow_credentials=True,
+    allow_origins=_cors_origins,
+    allow_credentials=_allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )

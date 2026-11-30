@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Wrench,
   CheckCircle2,
@@ -151,34 +151,34 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Step Header with Orange Background & White Text */}
-      <div className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 rounded-2xl p-5 text-white shadow-md">
+      {/* Header Banner */}
+      <div className="bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-2xl p-5 text-white shadow-md">
         <h3 className="text-lg font-black text-white flex items-center gap-2">
-          <Wrench className="w-5 h-5 text-white" />
-          Step 3: Machinery & Equipment Readiness
+          <Wrench className="w-5 h-5 text-[#FFDE59]" />
+          Machinery & Equipment Readiness
         </h3>
-        <p className="text-xs text-orange-100 font-medium mt-1">
-          Review operational machinery derived from MSME Project Profiles, NSIC Machinery Directory & Industry Standards.
+        <p className="text-xs text-blue-100 font-medium mt-1">
+          Review recommended equipment derived from MSME Project Profiles & Commercial Industry Standards.
         </p>
       </div>
 
       {/* Main MSME Enterprise Equipment Intelligence Card */}
       <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-        {/* Card Header Banner in Orange */}
-        <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white shadow-xs">
+        {/* Card Header Banner */}
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-gradient-to-r from-[#0B2545] to-[#133B6E] rounded-xl text-white shadow-xs">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-white" />
+            <Sparkles className="w-4 h-4 text-[#FFDE59]" />
             <span className="text-xs font-black text-white uppercase tracking-wider">
-              MSME & Commercial Portal Machinery Manifest
+              Commercial Equipment Checklist
             </span>
           </div>
           <div className="flex items-center gap-2">
             {matchingLoading && (
-              <span className="text-[10px] text-white/90 animate-pulse font-semibold">Syncing location providers...</span>
+              <span className="text-[10px] text-white/90 animate-pulse font-semibold">Finding local suppliers...</span>
             )}
-            <span className="text-[10px] font-mono text-orange-700 bg-white font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
-              <ShieldCheck className="w-3 h-3 text-orange-600" />
-              MSME & NSIC Standard Grounded
+            <span className="text-[10px] text-[#0B2545] bg-[#FFDE59] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
+              <ShieldCheck className="w-3 h-3 text-[#0B2545]" />
+              MSME Standard Verified
             </span>
           </div>
         </div>
@@ -195,13 +195,13 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-500 text-white shadow-xs">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-600 text-white shadow-xs">
                 {formData.category || datasetMatch?.matched_business?.category || 'Commercial Industry'}
               </span>
             </div>
           </div>
           <div className="text-[11px] text-slate-700 font-mono bg-white px-2.5 py-1.5 rounded border border-slate-200 flex items-center gap-1.5">
-            <Info className="w-3.5 h-3.5 shrink-0 text-orange-500" />
+            <Info className="w-3.5 h-3.5 shrink-0 text-blue-600" />
             <span>Standard: <strong>{datasetMatch?.matched_business?.standard_framework || 'MSME Ministry Scheme Norms'}</strong></span>
           </div>
         </div>
@@ -219,9 +219,9 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
             <div className="text-[10px] text-emerald-600 font-semibold">Available</div>
           </div>
           <div>
-            <div className="text-[10px] text-orange-600 uppercase font-bold">To Procure</div>
-            <div className="text-sm sm:text-base font-black text-orange-600 mt-0.5">{missingCount} Units</div>
-            <div className="text-[10px] text-orange-600 font-mono font-semibold">₹{missingCost.toLocaleString('en-IN')}</div>
+            <div className="text-[10px] text-blue-700 uppercase font-bold">To Procure</div>
+            <div className="text-sm sm:text-base font-black text-blue-700 mt-0.5">{missingCount} Units</div>
+            <div className="text-[10px] text-blue-700 font-mono font-semibold">₹{missingCost.toLocaleString('en-IN')}</div>
           </div>
         </div>
 
@@ -242,8 +242,8 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
                 onClick={() => setFilterMode(f.id)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer border ${
                   filterMode === f.id
-                    ? 'bg-orange-500 text-white border-orange-600 shadow-xs'
-                    : 'bg-white text-slate-600 border-slate-200 hover:text-orange-600 hover:border-orange-300'
+                    ? 'bg-blue-600 text-white border-blue-700 shadow-xs'
+                    : 'bg-white text-slate-600 border-slate-200 hover:text-blue-700 hover:border-blue-300'
                 }`}
               >
                 {f.label}
@@ -275,15 +275,15 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
                 onClick={() => handleToggleItem(eqName)}
                 className={`flex flex-col justify-between p-3.5 rounded-xl text-left text-xs transition-all border cursor-pointer ${
                   isAvailable
-                    ? 'bg-orange-50 border-orange-500 text-slate-900 shadow-sm ring-1 ring-orange-400'
-                    : 'bg-white border-slate-200 text-slate-700 hover:border-orange-300 hover:bg-orange-50/40'
+                    ? 'bg-blue-50 border-blue-600 text-slate-900 shadow-sm ring-1 ring-blue-500'
+                    : 'bg-white border-slate-200 text-slate-700 hover:border-blue-300 hover:bg-blue-50/40'
                 }`}
               >
                 <div className="flex items-start gap-2.5 w-full">
                   <div
                     className={`w-4 h-4 mt-0.5 rounded flex items-center justify-center border shrink-0 transition-all ${
                       isAvailable
-                        ? 'bg-orange-500 border-orange-600 text-white font-black text-[10px]'
+                        ? 'bg-blue-600 border-blue-700 text-white font-black text-[10px]'
                         : 'border-slate-300 bg-white text-transparent'
                     }`}
                   >
@@ -292,7 +292,7 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
                   <div className="flex-1 min-w-0">
                     <div className="font-extrabold text-slate-900 text-xs leading-snug">{eqName}</div>
                     <div className="text-[11px] text-slate-600 line-clamp-2 mt-1 leading-relaxed">{purpose}</div>
-                    <div className="text-[10px] text-orange-600 font-mono mt-1 font-semibold truncate">
+                    <div className="text-[10px] text-blue-700 font-mono mt-1 font-semibold truncate">
                       ⚙️ {standard}
                     </div>
                   </div>
@@ -306,14 +306,14 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
                       className={`px-1.5 py-0.5 rounded font-bold ${
                         isMandatory
                           ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                          : 'bg-orange-100 text-orange-800 border border-orange-300'
+                          : 'bg-blue-100 text-blue-800 border border-blue-300'
                       }`}
                     >
                       {isMandatory ? 'Mandatory' : 'Operational'}
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-orange-600 font-extrabold">₹{cost.toLocaleString('en-IN')}</span>
+                    <span className="font-mono text-blue-700 font-extrabold">₹{cost.toLocaleString('en-IN')}</span>
                     <span
                       className={`px-1.5 py-0.5 rounded text-[9px] font-black ${
                         isAvailable
@@ -334,7 +334,7 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
       {/* 3 Status Radio Options */}
       <div className="space-y-3">
         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-          Equipment Readiness Status <span className="text-orange-500">*</span>
+          Equipment Readiness Status <span className="text-blue-600">*</span>
         </label>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {statusOptions.map((opt) => {
@@ -345,14 +345,14 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
                 onClick={() => onStatusChange(opt.value)}
                 className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-orange-50 border-orange-500 shadow-sm ring-2 ring-orange-500/50'
-                    : 'bg-white border-slate-200 hover:border-orange-300 hover:bg-orange-50/20'
+                    ? 'bg-blue-50 border-blue-600 shadow-sm ring-2 ring-blue-600/50'
+                    : 'bg-white border-slate-200 hover:border-blue-300 hover:bg-blue-50/20'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-extrabold text-sm text-slate-900">{opt.title}</span>
                   {isSelected ? (
-                    <CheckCircle2 className="w-5 h-5 text-orange-500 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
                   ) : (
                     <Circle className="w-5 h-5 text-slate-400 shrink-0" />
                   )}
@@ -374,12 +374,12 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
         <div className="space-y-4 pt-4 border-t border-slate-200 animate-in fade-in slide-in-from-top-3 duration-300">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <PackageCheck className="w-4 h-4 text-orange-500" />
+              <PackageCheck className="w-4 h-4 text-blue-600" />
               <label className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                Confirmed In-House Hardware <span className="text-orange-500">*</span>
+                Confirmed In-House Hardware <span className="text-blue-600">*</span>
               </label>
             </div>
-            <span className="text-xs font-bold text-white bg-orange-500 px-3 py-1 rounded-full shadow-xs">
+            <span className="text-xs font-bold text-white bg-blue-600 px-3 py-1 rounded-full shadow-xs">
               {currentOwned.length} Items Selected
             </span>
           </div>
@@ -392,7 +392,7 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
                 value={customItem}
                 onChange={(e) => setCustomItem(e.target.value)}
                 placeholder="Add bespoke equipment, machine, or proprietary tooling..."
-                className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();
@@ -404,7 +404,7 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
                 type="button"
                 onClick={handleAddCustom}
                 disabled={!customItem.trim()}
-                className="px-4 py-2.5 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-orange-500 disabled:opacity-40 text-white font-black text-xs rounded-xl flex items-center gap-1.5 transition-all shrink-0 cursor-pointer shadow-md shadow-orange-500/20"
+                className="px-4 py-2.5 bg-gradient-to-r from-[#0B2545] via-[#133B6E] to-[#1D4ED8] hover:from-blue-700 hover:to-blue-600 disabled:opacity-40 text-white font-black text-xs rounded-xl flex items-center gap-1.5 transition-all shrink-0 cursor-pointer shadow-md shadow-blue-900/20"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Item</span>
@@ -422,7 +422,7 @@ export const EquipmentSelector = ({ formData, onStatusChange, onEquipmentListCha
                 {currentOwned.map((item) => (
                   <span
                     key={item}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-orange-50 border border-orange-300 text-xs font-bold text-orange-900 shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-50 border border-blue-300 text-xs font-bold text-blue-900 shadow-xs"
                   >
                     <span>{item}</span>
                     <button

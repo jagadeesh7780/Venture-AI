@@ -36,17 +36,17 @@ export const FormNavigation = ({
           type="button"
           onClick={onSubmit}
           disabled={isSubmitting || loading}
-          className="px-6 py-2.5 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-orange-500 text-white text-xs font-black rounded-xl shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+          className="px-6 py-2.5 bg-gradient-to-r from-[#0B2545] via-[#133B6E] to-[#1D4ED8] hover:from-[#133B6E] hover:to-[#2563EB] text-white text-xs font-black rounded-xl shadow-lg shadow-blue-900/25 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
         >
           {isSubmitting || loading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-white" />
-              <span>Saving Business & Launching...</span>
+              <Loader2 className="w-4 h-4 animate-spin text-[#FFDE59]" />
+              <span>Saving Business & Generating Plan...</span>
             </>
           ) : (
             <>
-              <CheckCircle2 className="w-4 h-4 text-white" />
-              <span>Save & Launch Business Twin</span>
+              <CheckCircle2 className="w-4 h-4 text-[#FFDE59]" />
+              <span>Save & Launch Feasibility Plan</span>
             </>
           )}
         </button>
@@ -55,10 +55,10 @@ export const FormNavigation = ({
           type="button"
           onClick={onNext}
           disabled={loading}
-          className="px-6 py-2.5 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-orange-500 text-white text-xs font-black rounded-xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 flex items-center gap-2 transition-all cursor-pointer"
+          className="px-6 py-2.5 bg-gradient-to-r from-[#0B2545] via-[#133B6E] to-[#1D4ED8] hover:from-[#133B6E] hover:to-[#2563EB] text-white text-xs font-black rounded-xl shadow-lg shadow-blue-900/20 flex items-center gap-2 transition-all cursor-pointer"
         >
-          <span>Continue to Step {currentStep + 1}</span>
-          <ArrowRight className="w-4 h-4" />
+          <span>Continue</span>
+          <ArrowRight className="w-4 h-4 text-[#FFDE59]" />
         </button>
       )}
     </div>

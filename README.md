@@ -1,7 +1,7 @@
-# VENTURE AI — Autonomous Enterprise Planning & Execution Engine
+# VENTURE AI — Business Feasibility & Operations Platform
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-venture--ai--beta.vercel.app-00F2DE?style=for-the-badge&logo=vercel&logoColor=black)](https://venture-ai-beta.vercel.app/)
-![Platform](https://img.shields.io/badge/Platform-Larana%20%7C%20VENTURE%20AI-0D4C92?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-VENTURE%20AI-0D4C92?style=for-the-badge)
 ![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi)
 ![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite-61DAFB?style=for-the-badge&logo=react)
 ![TailwindCSS](https://img.shields.io/badge/Styling-TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css)

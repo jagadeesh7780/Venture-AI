@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from app.db.session import get_db
@@ -16,7 +16,7 @@ router = APIRouter(
     tags=["Authentication"],
 )
 
-# HTTPBearer security scheme reads "Authorization: Bearer <token>" header (auto_error=False for maximum client resilience)
+# HTTPBearer security scheme reads "Authorization: Bearer <token>" header
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
@@ -25,26 +25,16 @@ def get_current_active_user(
     db: Session = Depends(get_db),
 ) -> User:
     """
-    Dependency that extracts and validates the Bearer JWT token from request headers
+    Dependency that strictly extracts and validates the Bearer JWT token from request headers
     and retrieves the corresponding User from the database.
-    If no token is supplied or Chrome DB session is active, defaults to the primary system user.
     """
-    if credentials and credentials.credentials:
-        return get_current_user_from_token(token=credentials.credentials, db=db)
-    
-    # Fallback to existing primary user or create default
-    user = db.query(User).first()
-    if user:
-        return user
-    new_user = User(
-        email="founder@ventureai.com",
-        full_name="Founder User",
-        password_hash="demo_hash",
-    )
-    db.add(new_user)
-    db.commit()
-    db.refresh(new_user)
-    return new_user
+    if not credentials or not credentials.credentials:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication credentials were not provided.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return get_current_user_from_token(token=credentials.credentials, db=db)
 
 
 @router.post(

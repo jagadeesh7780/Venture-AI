@@ -5,12 +5,13 @@ from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, InvalidHashError
 from app.core.config import settings
 
-# Initialize Argon2 password hasher
-# Argon2 is the winner of the Password Hashing Competition (PHC) and is memory-hard.
+# Initialize Argon2id password hasher (OWASP recommended 19 MiB profile).
+# Allows hundreds of concurrent logins on cloud instances without OOM,
+# while still verifying legacy hashes seamlessly via embedded hash parameters.
 password_hasher = PasswordHasher(
     time_cost=2,        # Number of iterations
-    memory_cost=102400, # 100 MiB memory usage
-    parallelism=8,      # Number of parallel threads
+    memory_cost=19456,  # 19 MiB memory usage (OWASP 2024 Argon2id standard)
+    parallelism=1,      # Avoids cross-thread contention under high concurrency
     hash_len=32,
     salt_len=16
 )

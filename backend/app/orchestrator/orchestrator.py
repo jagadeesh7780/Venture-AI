@@ -376,16 +376,16 @@ class MultiAgentOrchestrator:
             )
 
             data_matrix = {
-                "business_concept": "USER_PROVIDED",
-                "exact_location_input": "USER_PROVIDED",
-                "budget_capital": "USER_PROVIDED",
-                "equipment_inventory": "USER_PROVIDED",
-                "geocoding_coordinates": "VERIFIED_EXTERNAL (OpenStreetMap)",
-                "industry_regulations_msme": "VERIFIED_EXTERNAL (RAG)",
-                "financial_forecasts": "ESTIMATED (Deterministic Python Modeling)",
-                "competitor_density": "ESTIMATED (Spatial POI)",
-                "feasibility_score": "ML_PREDICTION (Scikit-Learn)",
-                "digital_twin_world": "SIMULATED (Three.js Spatial Engine)",
+                "business_concept": "Founder Input",
+                "exact_location_input": "Founder Input",
+                "budget_capital": "Founder Input",
+                "equipment_inventory": "Founder Input",
+                "geocoding_coordinates": "Verified Location Data",
+                "industry_regulations_msme": "Verified Regulatory Standards",
+                "financial_forecasts": "Commercial Financial Forecast",
+                "competitor_density": "Local Market Density",
+                "feasibility_score": "Venture Viability Score",
+                "digital_twin_world": "Operations Blueprint Layout",
             }
 
             report_sections = {

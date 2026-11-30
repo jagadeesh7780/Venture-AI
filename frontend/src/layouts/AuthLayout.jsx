@@ -1,11 +1,12 @@
 import React from 'react';
 import { Outlet, Link } from 'react-router-dom';
-import { Phone, Mail, Globe, Home, TrendingUp } from 'lucide-react';
+import { Phone, Mail, Globe, Home } from 'lucide-react';
+import Logo from '../components/Logo';
 
 export const AuthLayout = () => {
   return (
     <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden bg-[#0A1118] text-white">
-      {/* Background Image: Office Team Collaborating with Dark Gradient Overlay (Exact 2nd Image) */}
+      {/* Background Image: Office Team Collaborating with Dark Gradient Overlay */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0 transform scale-100 filter brightness-65 contrast-105"
         style={{
@@ -15,7 +16,7 @@ export const AuthLayout = () => {
       {/* Subtle Dark / Deep Navy Tint Overlay for High Contrast */}
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-900/60 to-slate-950/70 z-0 backdrop-blur-[1px]" />
 
-      {/* TOP HEADER BAR (Exact 2nd Image: Home, About Us, Help, Logo on top right) */}
+      {/* TOP HEADER BAR */}
       <header className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-10 pt-6 sm:pt-8 flex items-center justify-between">
         {/* Left Navigation Links */}
         <nav className="flex items-center gap-6 sm:gap-10 text-sm sm:text-base font-semibold text-white/90">
@@ -30,19 +31,9 @@ export const AuthLayout = () => {
           </Link>
         </nav>
 
-        {/* Right Brand Logo: Ingoude Company / Venture AI with Growth Bar Graphic */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <span className="text-base sm:text-lg font-extrabold tracking-tight text-white group-hover:text-[#00F2DE] transition-colors">
-            Ingoude Company
-          </span>
-          <div className="w-8 h-8 rounded-lg bg-white/15 backdrop-blur-xs border border-white/30 flex items-center justify-center text-white">
-            {/* Minimal Growth Chart Icon matching the reference */}
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 3v18h18" />
-              <path d="M7 16l4-4 4 4 5-6" />
-              <path d="M16 10h4v4" />
-            </svg>
-          </div>
+        {/* Right Brand Logo: Venture AI */}
+        <Link to="/" className="group">
+          <Logo size="md" variant="light" subtitle="Business Intelligence" />
         </Link>
       </header>
 
@@ -51,7 +42,7 @@ export const AuthLayout = () => {
         <Outlet />
       </main>
 
-      {/* BOTTOM CONTACT INFO STRIP (Exact 2nd Image Layout with Circular Badges) */}
+      {/* BOTTOM CONTACT INFO STRIP */}
       <footer className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-10 pb-6 sm:pb-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-white/90 pt-4 border-t border-white/15">
           {/* Phone */}
@@ -61,7 +52,7 @@ export const AuthLayout = () => {
             </div>
             <div>
               <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70">Phone</div>
-              <div className="text-xs sm:text-sm font-semibold text-white tracking-wide">+123-456-7890</div>
+              <div className="text-xs sm:text-sm font-semibold text-white tracking-wide">+91 98400 12030</div>
             </div>
           </div>
 
@@ -72,8 +63,8 @@ export const AuthLayout = () => {
             </div>
             <div>
               <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70">E-Mail</div>
-              <div className="text-xs sm:text-sm font-semibold text-white tracking-wide truncate max-w-[160px]">
-                hello@reallygreatsite.com
+              <div className="text-xs sm:text-sm font-semibold text-white tracking-wide truncate max-w-[180px]">
+                contact@ventureai.in
               </div>
             </div>
           </div>
@@ -85,8 +76,8 @@ export const AuthLayout = () => {
             </div>
             <div>
               <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70">Website</div>
-              <div className="text-xs sm:text-sm font-semibold text-white tracking-wide truncate max-w-[160px]">
-                www.reallygreatsite.com
+              <div className="text-xs sm:text-sm font-semibold text-white tracking-wide truncate max-w-[180px]">
+                venture-ai-beta.vercel.app
               </div>
             </div>
           </div>
@@ -97,9 +88,9 @@ export const AuthLayout = () => {
               <Home className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70">Address</div>
+              <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70">Headquarters</div>
               <div className="text-xs sm:text-sm font-semibold text-white tracking-wide">
-                123 Anywhere St., Any City
+                Bengaluru & Hyderabad, India
               </div>
             </div>
           </div>

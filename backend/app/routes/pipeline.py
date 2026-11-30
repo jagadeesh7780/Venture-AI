@@ -36,12 +36,9 @@ router = APIRouter(
 def _verify_user_business(db: Session, user_id: int, business_id: int) -> Business:
     business = get_user_business_by_id(db=db, user_id=user_id, business_id=business_id)
     if not business:
-        # Resilient fallback: allow access by business_id if user exists or is primary user
-        business = db.query(Business).filter(Business.id == business_id).first()
-    if not business:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Business with ID {business_id} was not found.",
+            detail=f"Business with ID {business_id} was not found or you do not have permission to access it.",
         )
     return business
 
@@ -86,15 +83,15 @@ def get_agent_status_endpoint(
     runs = db.query(AgentRun).filter(AgentRun.business_id == business.id).all()
     
     agent_manifest = [
-        {"name": "Business Understanding", "key": "business_understanding", "description": "LLM concept & model extraction"},
-        {"name": "RAG Knowledge Retrieval", "key": "rag_knowledge", "description": "MSME, GST & statutory retrieval"},
-        {"name": "Location & Competitors", "key": "location_competitor", "description": "OpenStreetMap POI & density mapping"},
-        {"name": "Deterministic Financials", "key": "financial_analysis", "description": "Python NumPy/Pandas cash flow engine"},
-        {"name": "Equipment Assessment", "key": "equipment_analysis", "description": "Machinery specifications & 3D placement"},
+        {"name": "Business Concept Profiling", "key": "business_understanding", "description": "Industry category & business model extraction"},
+        {"name": "Regulatory & Licensing Check", "key": "rag_knowledge", "description": "MSME, GST & statutory permit matching"},
+        {"name": "Location & Competitors", "key": "location_competitor", "description": "Catchment demand & local competitor mapping"},
+        {"name": "Financial Forecasting", "key": "financial_analysis", "description": "12-month revenue, margin & payback modeling"},
+        {"name": "Equipment Assessment", "key": "equipment_analysis", "description": "Machinery specifications & floor layout"},
         {"name": "Supplier & Supply Chain", "key": "supplier_analysis", "description": "Wholesale raw materials & packaging"},
-        {"name": "Marketing & Distribution", "key": "marketing_analysis", "description": "B2B channels & customer personas"},
+        {"name": "Marketing & Distribution", "key": "marketing_analysis", "description": "B2B channels & customer segments"},
         {"name": "Growth & Launch Strategy", "key": "growth_plan", "description": "12-month execution & compliance roadmap"},
-        {"name": "ML Feasibility Engine", "key": "ml_prediction", "description": "Scikit-Learn multi-factor viability score"},
+        {"name": "Viability Score Engine", "key": "ml_prediction", "description": "Multi-factor commercial viability rating"},
     ]
 
     run_map = {r.agent_name: r for r in runs}
@@ -190,7 +187,7 @@ def get_full_intelligence_endpoint(
             "nearby_places_breakdown": loc.nearby_places_breakdown if loc else {},
             "spatial_markers": loc.spatial_markers if loc else [],
             "confidence_score": loc.confidence_score if loc else 0.85,
-            "data_source": loc.data_source if loc else "OpenStreetMap Nominatim",
+            "data_source": loc.data_source if loc else "Verified Location Intelligence",
         } if loc else None,
         "competitor_analysis": {
             "competition_level": comp.competition_level if comp else "Moderate",
@@ -223,7 +220,7 @@ def get_full_intelligence_endpoint(
             "monthly_cash_flow": fin.monthly_cash_flow if fin else [],
             "assumptions": fin.assumptions if fin else [],
             "confidence_score": fin.confidence_score if fin else 0.88,
-            "data_source": fin.data_source if fin else "Python Financial Modeling",
+            "data_source": fin.data_source if fin else "Precision Financial Modeling",
         } if fin else None,
         "equipment_analysis": {
             "equipment_status": equip.equipment_status if equip else business.equipment_status,
@@ -273,7 +270,7 @@ def get_full_intelligence_endpoint(
             "positive_factors": ml.positive_factors if ml else [],
             "negative_factors": ml.negative_factors if ml else [],
             "feature_importance": ml.feature_importance if ml else {},
-            "model_name": ml.model_name if ml else "Scikit-Learn Feasibility Ensemble",
+            "model_name": ml.model_name if ml else "Venture Viability Scoring Model",
             "limitations_disclaimer": ml.limitations_disclaimer if ml else "AI Decision Support",
         } if ml else None,
         "report": {

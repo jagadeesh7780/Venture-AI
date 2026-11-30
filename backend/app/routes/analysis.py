@@ -45,11 +45,9 @@ def analyze_business_endpoint(
         business_id=business_id,
     )
     if not business:
-        business = db.query(Business).filter(Business.id == business_id).first()
-    if not business:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Business with ID {business_id} was not found.",
+            detail=f"Business with ID {business_id} was not found or you do not have permission to view it.",
         )
 
     # 2. Invoke Business Understanding Agent
@@ -104,11 +102,9 @@ def get_business_analysis_endpoint(
         business_id=business_id,
     )
     if not business:
-        business = db.query(Business).filter(Business.id == business_id).first()
-    if not business:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Business with ID {business_id} was not found.",
+            detail=f"Business with ID {business_id} was not found or you do not have permission to view it.",
         )
 
     # Retrieve existing analysis

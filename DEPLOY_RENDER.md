@@ -48,12 +48,12 @@ PYTHON_VERSION=3.11.9
 ENVIRONMENT=production
 PROJECT_NAME=VENTURE AI
 API_V1_STR=/api
-JWT_SECRET=85ZAFXvfOm7b5CeB_venture_jwt_secret_key_2026
+JWT_SECRET=<your-strong-jwt-secret>
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=1440
-MONGODB_URI=mongodb+srv://kodurujagadeeshbabu77_db_user:85ZAFXvfOm7b5CeB@cluster0.wwuikwr.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+MONGODB_URI=<your-mongodb-atlas-connection-string>
 MONGODB_DB_NAME=venture_ai_db
-GOOGLE_MAPS_API_KEY=AIzaSyB7WeM-2nzYNsaJyy2b7V3INp22NCzx2dc
+GOOGLE_MAPS_API_KEY=<your-google-maps-api-key>
 CORS_ORIGINS=*
 ```
 

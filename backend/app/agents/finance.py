@@ -174,7 +174,7 @@ class FinancialAnalysisAgent:
                 "parameter": "Target Break-Even Horizon",
                 "value": f"{payback_months} months",
                 "unit": "Months to Net CapEx Recovery",
-                "source": "Python Discounted Cash Flow Calculation (DETERMINISTIC)",
+                "source": "Discounted Cash Flow Projection",
                 "confidence": 0.90,
             },
         ]
@@ -199,7 +199,7 @@ class FinancialAnalysisAgent:
             "monthly_cash_flow": monthly_cash_flow,
             "assumptions": assumptions,
             "confidence_score": 0.89,
-            "data_source": "Deterministic Python Financial Modeling / Industry Standard Benchmarks",
+            "data_source": "Commercial Financial Modeling & Industry Benchmarks",
         }
 
 

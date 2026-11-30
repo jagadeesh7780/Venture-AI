@@ -12,6 +12,8 @@ import EditBusiness from './pages/EditBusiness';
 import AIAnalysisPage from './pages/AIAnalysisPage';
 import DigitalTwinPage from './pages/DigitalTwinPage';
 import ReportsPage from './pages/ReportsPage';
+import ReportsHubPage from './pages/ReportsHubPage';
+import OperationsHubPage from './pages/OperationsHubPage';
 import SettingsPage from './pages/SettingsPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicRoute from './components/PublicRoute';
@@ -42,8 +44,8 @@ export const App = () => {
           <Route path="/dashboard/businesses/:id/analysis" element={<AIAnalysisPage />} />
           <Route path="/dashboard/businesses/:id/digital-twin" element={<DigitalTwinPage />} />
           <Route path="/dashboard/businesses/:id/report" element={<ReportsPage />} />
-          <Route path="/dashboard/reports" element={<MyBusinesses />} />
-          <Route path="/dashboard/world" element={<MyBusinesses />} />
+          <Route path="/dashboard/reports" element={<ReportsHubPage />} />
+          <Route path="/dashboard/world" element={<OperationsHubPage />} />
           <Route path="/dashboard/settings" element={<SettingsPage />} />
 
           {/* Direct Route Aliases for ease of navigation */}

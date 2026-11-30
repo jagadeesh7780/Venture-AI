@@ -176,7 +176,7 @@ export const CreateBusiness = () => {
       const detailMsg =
         err?.response?.data?.detail ||
         err?.message ||
-        'Failed to save business. Please verify connection to FastAPI backend.';
+        'Failed to save business. Please try again.';
 
       setNotification({
         type: 'error',
@@ -189,20 +189,20 @@ export const CreateBusiness = () => {
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
-      {/* Top Header Banner (Orange Background with White Text) */}
-      <div className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden text-white">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+      {/* Top Header Banner */}
+      <div className="bg-gradient-to-r from-[#0B2545] via-[#133B6E] to-[#1D4ED8] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden text-white">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#00F2DE]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-bold shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-white" />
-              <span>Step 2: Business Initialization Wizard</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[#FFDE59] text-xs font-bold shadow-xs">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Business Initialization Wizard</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
               Create New Business Venture
             </h1>
-            <p className="text-xs sm:text-sm text-orange-50 max-w-2xl leading-relaxed font-medium">
-              Capture your commercial parameters, exact geographic coordinates, landmark footprint, and equipment status into database.
+            <p className="text-xs sm:text-sm text-blue-100 max-w-2xl leading-relaxed font-medium">
+              Enter your business concept, capital budget, target location, and equipment readiness to generate a complete feasibility plan.
             </p>
           </div>
         </div>
@@ -266,31 +266,31 @@ export const CreateBusiness = () => {
 
         {/* Right Column (5 Spans): Site Intelligence & Feasibility Context */}
         <div className="lg:col-span-5 space-y-6">
-          {/* Site Intelligence Matrix Card */}
+          {/* Site Intelligence Summary Card */}
           <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
-            <div className="bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-2xl p-3.5 flex items-center justify-between shadow-xs">
+            <div className="bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] text-white rounded-2xl p-3.5 flex items-center justify-between shadow-xs">
               <div className="flex items-center gap-2">
-                <Compass className="w-4 h-4 text-white" />
-                <h3 className="font-extrabold text-white text-sm">Site Intelligence & Telemetry</h3>
+                <Compass className="w-4 h-4 text-[#FFDE59]" />
+                <h3 className="font-extrabold text-white text-sm">Venture Summary Preview</h3>
               </div>
-              <span className="text-[10px] text-white bg-white/20 border border-white/30 px-2 py-0.5 rounded-full flex items-center gap-1 font-mono font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
-                Live Matrix Active
+              <span className="text-[10px] text-white bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full flex items-center gap-1 font-bold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00F2DE] animate-pulse" />
+                Live Preview
               </span>
             </div>
 
-            {/* Visual Schematic Box */}
-            <div className="w-full rounded-2xl p-5 border border-slate-100 bg-orange-50/40 shadow-xs space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-orange-200/60">
+            {/* Visual Summary Box */}
+            <div className="w-full rounded-2xl p-5 border border-slate-200 bg-slate-50/70 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-slate-500">Target Enterprise</div>
-                  <div className="text-base font-black text-slate-900 truncate max-w-[200px]">
+                  <div className="text-[10px] uppercase font-bold text-slate-500">Target Business</div>
+                  <div className="text-base font-black text-[#0B2545] truncate max-w-[200px]">
                     {formData.business_name || 'New Business Venture'}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[10px] uppercase font-bold text-slate-500">Budget Scope</div>
-                  <div className="text-base font-black text-orange-600">
+                  <div className="text-[10px] uppercase font-bold text-slate-500">Capital Budget</div>
+                  <div className="text-base font-black text-[#1D4ED8]">
                     {formData.budget ? `₹${Number(formData.budget).toLocaleString('en-IN')}` : '₹0'}
                   </div>
                 </div>
@@ -299,28 +299,28 @@ export const CreateBusiness = () => {
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-500 flex items-center gap-1.5 font-medium">
-                    <MapPin className="w-3.5 h-3.5 text-orange-500" /> Geographic Location
+                    <MapPin className="w-3.5 h-3.5 text-[#1D4ED8]" /> Business Location
                   </span>
-                  <span className="text-slate-900 font-bold truncate max-w-[170px]">
+                  <span className="text-[#0B2545] font-bold truncate max-w-[170px]">
                     {formData.exact_location || 'Location not specified'}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-500 flex items-center gap-1.5 font-medium">
-                    <Cpu className="w-3.5 h-3.5 text-orange-500" /> Target Industry
+                    <Cpu className="w-3.5 h-3.5 text-[#1D4ED8]" /> Industry Category
                   </span>
-                  <span className="text-slate-900 font-bold">
+                  <span className="text-[#0B2545] font-bold">
                     {formData.category || 'Boutique & Fashion'}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-500 flex items-center gap-1.5 font-medium">
-                    <TrendingUp className="w-3.5 h-3.5 text-emerald-600" /> Feasibility Engine
+                    <TrendingUp className="w-3.5 h-3.5 text-emerald-600" /> Feasibility Suite
                   </span>
                   <span className="text-emerald-600 font-extrabold">
-                    Autonomous Ready
+                    Ready to Evaluate
                   </span>
                 </div>
               </div>
@@ -329,22 +329,22 @@ export const CreateBusiness = () => {
 
           {/* Verification Guard Card */}
           <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-3">
-            <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm">
-              <ShieldCheck className="w-4 h-4 text-orange-500" />
-              <span>Step 2 Persistence Architecture</span>
+            <div className="flex items-center gap-2 text-[#0B2545] font-extrabold text-sm">
+              <ShieldCheck className="w-4 h-4 text-[#1D4ED8]" />
+              <span>Account Privacy & Planning Guard</span>
             </div>
             <ul className="text-xs text-slate-600 space-y-2.5 leading-relaxed font-medium">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                <span>Strict owner isolation: business record will link to your authenticated User ID.</span>
+                <span>Private workspace: your business record is strictly linked to your personal account.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-orange-500 shrink-0 mt-0.5" />
-                <span>Exact location & nearby landmarks stored as distinct geographic fields.</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0 mt-0.5" />
+                <span>Exact location & nearby landmarks are captured separately for accurate market mapping.</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
-                <span>Status marked as <code>ready_for_analysis</code> for Step 3 AI Agent.</span>
+                <span>Automatically prepares your 9-module feasibility report upon submission.</span>
               </li>
             </ul>
           </div>

@@ -1,7 +1,8 @@
+import os
 import urllib.request
 import json
 
-key = 'AIzaSyAtc6KyR6cnnSjvf4o_zcNfzcWZF0ob0Vo'
+key = os.environ.get('GOOGLE_MAPS_API_KEY', '')
 url = 'https://places.googleapis.com/v1/places:searchText'
 headers = {
     'Content-Type': 'application/json',

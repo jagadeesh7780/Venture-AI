@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   Sparkles,
@@ -72,9 +72,9 @@ export default function AIAnalysisPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-        <div className="w-16 h-16 rounded-full border-4 border-orange-200 border-t-orange-500 animate-spin mb-4" />
-        <h3 className="text-xl font-black text-slate-900">Aggregating Multi-Agent Intelligence...</h3>
-        <p className="text-sm text-slate-500 font-medium mt-1">Executing GIS geocoding, RAG knowledge retrieval, and financial modeling</p>
+        <div className="w-16 h-16 rounded-full border-4 border-blue-200 border-t-[#1D4ED8] animate-spin mb-4" />
+        <h3 className="text-xl font-black text-[#0B2545]">Compiling Business Intelligence...</h3>
+        <p className="text-sm text-slate-500 font-medium mt-1">Preparing location insights, compliance checks, and 12-month financial projections</p>
       </div>
     );
   }
@@ -87,7 +87,7 @@ export default function AIAnalysisPage() {
         <p className="text-sm text-slate-600 mb-6 font-medium">{error}</p>
         <button
           onClick={fetchIntelligence}
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold transition-all cursor-pointer shadow-md shadow-orange-500/20"
+          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] hover:from-blue-700 hover:to-amber-600 text-white text-sm font-bold transition-all cursor-pointer shadow-md shadow-blue-900/20"
         >
           Retry Analysis
         </button>
@@ -109,35 +109,35 @@ export default function AIAnalysisPage() {
   } = data;
 
   const tabs = [
-    { id: 'overview', label: 'Overview & Agents', icon: Bot },
+    { id: 'overview', label: 'Overview & Modules', icon: Bot },
     { id: 'location', label: 'Location & Map', icon: MapPin },
     { id: 'competitors', label: 'Competitors', icon: ShieldCheck },
     { id: 'financials', label: 'Financial Engine', icon: TrendingUp },
     { id: 'equipment', label: 'Equipment & Operations', icon: Wrench },
     { id: 'suppliers', label: 'Suppliers & Raw Materials', icon: Truck },
-    { id: 'marketing', label: 'Marketing & B2B', icon: Megaphone },
+    { id: 'marketing', label: 'Marketing & Sales', icon: Megaphone },
     { id: 'growth', label: 'Growth & Compliance', icon: Rocket },
-    { id: 'ml', label: 'ML Viability Score', icon: BrainCircuit },
+    { id: 'ml', label: 'Viability Score', icon: BrainCircuit },
   ];
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
-      {/* Top Banner & Action Header (Orange Background with White Text) */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 p-6 md:p-8 shadow-md text-white">
+      {/* Top Banner & Action Header */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0B2545] via-[#133B6E] to-[#1D4ED8] p-6 md:p-8 shadow-md text-white">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="px-2.5 py-1 text-xs font-black rounded-md bg-white/20 text-white border border-white/30 uppercase tracking-wide">
                 {bu?.business_category || 'Commercial Venture'}
               </span>
-              <span className="px-2.5 py-1 text-xs font-bold rounded-md bg-white text-orange-700 shadow-xs">
-                Feasibility: <strong className="text-orange-600">{ml?.overall_feasibility_score || 75}/100</strong>
+              <span className="px-2.5 py-1 text-xs font-bold rounded-md bg-white text-blue-800 shadow-xs">
+                Feasibility: <strong className="text-blue-700">{ml?.overall_feasibility_score || 75}/100</strong>
               </span>
             </div>
             <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">
               {business.business_name}
             </h1>
-            <p className="text-sm text-orange-50 mt-1 max-w-2xl leading-relaxed font-medium">
+            <p className="text-sm text-blue-50 mt-1 max-w-2xl leading-relaxed font-medium">
               {business.description}
             </p>
           </div>
@@ -147,9 +147,9 @@ export default function AIAnalysisPage() {
             <button
               onClick={handleRunOrchestrator}
               disabled={orchestrating}
-              className="px-4 py-2.5 rounded-xl bg-white hover:bg-orange-50 disabled:opacity-50 text-orange-600 text-xs font-black flex items-center gap-2 shadow-sm transition-all cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-blue-50 disabled:opacity-50 text-blue-700 text-xs font-black flex items-center gap-2 shadow-sm transition-all cursor-pointer"
             >
-              <RefreshCw className={`w-4 h-4 text-orange-600 ${orchestrating ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-4 h-4 text-blue-700 ${orchestrating ? 'animate-spin' : ''}`} />
               {orchestrating ? 'Re-running Agents...' : 'Re-Run All Agents'}
             </button>
 
@@ -157,7 +157,7 @@ export default function AIAnalysisPage() {
               to={`/businesses/${business.id}/digital-twin`}
               className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all"
             >
-              <Boxes className="w-4 h-4 text-orange-400" />
+              <Boxes className="w-4 h-4 text-blue-500" />
               Operations Blueprint
             </Link>
 
@@ -174,23 +174,23 @@ export default function AIAnalysisPage() {
         {/* Quick KPI Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/20">
           <div>
-            <div className="text-[11px] font-bold text-orange-100 uppercase">CapEx Investment</div>
+            <div className="text-[11px] font-bold text-blue-100 uppercase">CapEx Investment</div>
             <div className="text-lg font-black text-white mt-0.5">₹{Number(business.budget).toLocaleString('en-IN')}</div>
           </div>
           <div>
-            <div className="text-[11px] font-bold text-orange-100 uppercase">Monthly Revenue Est.</div>
+            <div className="text-[11px] font-bold text-blue-100 uppercase">Monthly Revenue Est.</div>
             <div className="text-lg font-black text-white mt-0.5">
               ₹{(fin?.monthly_revenue_estimate || 0).toLocaleString('en-IN')}
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-bold text-orange-100 uppercase">Net Monthly Profit</div>
+            <div className="text-[11px] font-bold text-blue-100 uppercase">Net Monthly Profit</div>
             <div className="text-lg font-black text-emerald-200 mt-0.5">
               ₹{(fin?.net_profit_estimate || 0).toLocaleString('en-IN')}
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-bold text-orange-100 uppercase">Payback Horizon</div>
+            <div className="text-[11px] font-bold text-blue-100 uppercase">Payback Horizon</div>
             <div className="text-lg font-black text-white mt-0.5">
               {fin?.payback_period_months || 16} Months
             </div>
@@ -209,11 +209,11 @@ export default function AIAnalysisPage() {
               onClick={() => setActiveTab(t.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-md shadow-orange-500/20'
-                  : 'bg-white text-slate-700 hover:text-orange-600 border border-slate-200 hover:border-orange-300 shadow-xs'
+                  ? 'bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] text-white shadow-md shadow-blue-900/20'
+                  : 'bg-white text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 shadow-xs'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-orange-500'}`} />
+              <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-blue-600'}`} />
               {t.label}
             </button>
           );
@@ -226,12 +226,12 @@ export default function AIAnalysisPage() {
           {/* Agent Pipeline Real-Time Dashboard */}
           <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
             {/* Header Banner */}
-            <div className="p-4 bg-gradient-to-r from-orange-500 to-amber-500 rounded-2xl text-white mb-6 shadow-xs">
+            <div className="p-4 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-2xl text-white mb-6 shadow-xs">
               <h3 className="text-base font-black text-white flex items-center gap-2">
                 <Bot className="w-5 h-5 text-white" />
                 Multi-Agent Pipeline Intelligence Status
               </h3>
-              <p className="text-xs text-orange-100 font-medium mt-0.5">Real-time status and telemetry for each specialized AI agent</p>
+              <p className="text-xs text-blue-100 font-medium mt-0.5">Real-time status and telemetry for each specialized AI agent</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -247,7 +247,7 @@ export default function AIAnalysisPage() {
                       <div className="text-[11px] text-slate-600 mt-0.5 font-medium">{agent.description}</div>
                       {agent.duration_ms > 0 && (
                         <div className="text-[10px] text-slate-500 font-mono mt-2 flex items-center gap-1 font-semibold">
-                          <Clock className="w-3 h-3 text-orange-500" /> {agent.duration_ms}ms
+                          <Clock className="w-3 h-3 text-blue-600" /> {agent.duration_ms}ms
                         </div>
                       )}
                     </div>
@@ -274,7 +274,7 @@ export default function AIAnalysisPage() {
           {bu && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-                <div className="p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white shadow-xs">
+                <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white shadow-xs">
                   <h3 className="text-sm font-black text-white flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-white" />
                     Target Customers & Value Proposition
@@ -284,7 +284,7 @@ export default function AIAnalysisPage() {
                   <div className="text-xs text-slate-700 font-bold mb-2">Target Customer Segments:</div>
                   <div className="flex flex-wrap gap-2">
                     {bu.target_customers?.map((c, i) => (
-                      <span key={i} className="px-3 py-1 text-xs rounded-lg bg-orange-50 text-orange-900 border border-orange-200 font-bold shadow-xs">
+                      <span key={i} className="px-3 py-1 text-xs rounded-lg bg-blue-50 text-blue-900 border border-blue-200 font-bold shadow-xs">
                         {c}
                       </span>
                     ))}
@@ -301,7 +301,7 @@ export default function AIAnalysisPage() {
               </div>
 
               <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-                <div className="p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white shadow-xs">
+                <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white shadow-xs">
                   <h3 className="text-sm font-black text-white flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-white" />
                     Operational Requirements & Risks
@@ -348,7 +348,7 @@ export default function AIAnalysisPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {Object.entries(loc.nearby_places_breakdown || {}).map(([k, v], idx) => (
               <div key={idx} className="bg-white border border-slate-200 p-4 rounded-2xl text-center shadow-sm">
-                <div className="text-2xl font-black text-orange-600">{v}</div>
+                <div className="text-2xl font-black text-blue-700">{v}</div>
                 <div className="text-xs text-slate-600 font-bold capitalize mt-1">
                   {k.replace(/_/g, ' ')}
                 </div>
@@ -379,9 +379,9 @@ export default function AIAnalysisPage() {
 
           {/* Competitor List Table */}
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-            <div className="p-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white flex items-center justify-between">
+            <div className="p-4 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] text-white flex items-center justify-between">
               <h4 className="text-sm font-black text-white">Direct & Indirect Competitor Directory</h4>
-              <span className="text-xs text-orange-100 font-mono font-bold">VERIFIED / ESTIMATED</span>
+              <span className="text-xs text-blue-100 font-mono font-bold">VERIFIED / ESTIMATED</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
@@ -396,14 +396,14 @@ export default function AIAnalysisPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-800">
                   {[...(comp.direct_competitors || []), ...(comp.indirect_competitors || [])].map((c, i) => (
-                    <tr key={i} className="hover:bg-orange-50/40 transition-colors">
+                    <tr key={i} className="hover:bg-blue-50/40 transition-colors">
                       <td className="p-3 font-bold text-slate-900">{c.name}</td>
                       <td className="p-3">
                         <span className={`px-2 py-0.5 text-[10px] font-bold rounded ${c.type?.includes('Direct') ? 'bg-red-100 text-red-800' : 'bg-slate-100 text-slate-700'}`}>
                           {c.type}
                         </span>
                       </td>
-                      <td className="p-3 font-mono text-orange-600 font-bold">~{c.distance_meters}m</td>
+                      <td className="p-3 font-mono text-blue-700 font-bold">~{c.distance_meters}m</td>
                       <td className="p-3 font-medium">{c.price_tier}</td>
                       <td className="p-3 text-slate-600 font-medium">{c.weaknesses}</td>
                     </tr>
@@ -431,7 +431,7 @@ export default function AIAnalysisPage() {
             </div>
             <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
               <div className="text-xs text-slate-500 uppercase font-bold">Missing Machinery Cost</div>
-              <div className="text-xl font-black text-orange-600 mt-1">₹{(equip.estimated_total_cost || 0).toLocaleString('en-IN')}</div>
+              <div className="text-xl font-black text-blue-700 mt-1">₹{(equip.estimated_total_cost || 0).toLocaleString('en-IN')}</div>
               <div className="text-xs text-slate-500 mt-1 font-medium">{equip.missing_equipment?.length || 0} items to acquire</div>
             </div>
             <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
@@ -443,12 +443,12 @@ export default function AIAnalysisPage() {
 
           {/* Equipment Table */}
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-            <div className="p-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white flex items-center justify-between">
+            <div className="p-4 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] text-white flex items-center justify-between">
               <div>
                 <h4 className="text-sm font-black text-white">Required Equipment & Operational Purposes</h4>
-                <p className="text-xs text-orange-100 mt-0.5 font-medium">Comprehensive manifest derived from curated dataset</p>
+                <p className="text-xs text-blue-100 mt-0.5 font-medium">Comprehensive manifest derived from curated dataset</p>
               </div>
-              <span className="text-[10px] font-mono text-orange-700 bg-white font-bold px-2.5 py-1 rounded-full shadow-xs">
+              <span className="text-[10px] font-mono text-blue-800 bg-white font-bold px-2.5 py-1 rounded-full shadow-xs">
                 DATASET GROUNDED
               </span>
             </div>
@@ -466,7 +466,7 @@ export default function AIAnalysisPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-800">
                   {equip.required_equipment?.map((eq, i) => (
-                    <tr key={i} className="hover:bg-orange-50/40 transition-colors">
+                    <tr key={i} className="hover:bg-blue-50/40 transition-colors">
                       <td className="p-3 font-bold text-slate-900">{eq.name}</td>
                       <td className="p-3 text-slate-700 font-medium max-w-xs">{eq.purpose || eq.description || 'Core operations'}</td>
                       <td className="p-3 text-slate-600">
@@ -475,9 +475,9 @@ export default function AIAnalysisPage() {
                         </span>
                       </td>
                       <td className="p-3 font-mono font-bold">{eq.quantity || 1}</td>
-                      <td className="p-3 font-mono text-orange-600 font-bold">₹{Number(eq.unit_price_estimate || eq.unit_price || 10000).toLocaleString('en-IN')}</td>
+                      <td className="p-3 font-mono text-blue-700 font-bold">₹{Number(eq.unit_price_estimate || eq.unit_price || 10000).toLocaleString('en-IN')}</td>
                       <td className="p-3">
-                        <span className={`px-2 py-0.5 text-[10px] font-black rounded ${eq.is_owned ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-100 text-orange-800'}`}>
+                        <span className={`px-2 py-0.5 text-[10px] font-black rounded ${eq.is_owned ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}`}>
                           {eq.is_owned ? 'IN-HOUSE' : 'TO PROCURE'}
                         </span>
                       </td>
@@ -491,13 +491,13 @@ export default function AIAnalysisPage() {
           {/* Nearby Equipment Providers */}
           {(equip.potential_sellers?.length > 0 || equip.nearby_providers?.length > 0) && (
             <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-              <div className="p-4 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white flex flex-wrap items-center justify-between gap-2 shadow-xs">
+              <div className="p-4 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white flex flex-wrap items-center justify-between gap-2 shadow-xs">
                 <div>
                   <h4 className="text-sm font-black text-white flex items-center gap-2">
                     <Truck className="w-4 h-4 text-white" />
                     Nearby Equipment Providers & Sourcing Hubs
                   </h4>
-                  <p className="text-xs text-orange-100 mt-0.5 font-medium">
+                  <p className="text-xs text-blue-100 mt-0.5 font-medium">
                     Authorized commercial machinery dealers and showrooms located in your business area
                   </p>
                 </div>
@@ -508,14 +508,14 @@ export default function AIAnalysisPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {(equip.potential_sellers || equip.nearby_providers)?.map((dealer, i) => (
-                  <div key={i} className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-orange-300 transition-all space-y-3">
+                  <div key={i} className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <h5 className="text-xs font-black text-slate-900">{dealer.seller_name || dealer.name || dealer.provider_name}</h5>
-                        <div className="text-[11px] text-orange-600 font-bold mt-0.5">{dealer.seller_type || dealer.dealer_type}</div>
+                        <div className="text-[11px] text-blue-700 font-bold mt-0.5">{dealer.seller_type || dealer.dealer_type}</div>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
                           {dealer.distance_km || '2.0 km'}
                         </span>
                         {dealer.rating && (
@@ -535,7 +535,7 @@ export default function AIAnalysisPage() {
                         <div className="text-[10px] uppercase font-bold text-slate-500 mb-1">Supplies Missing Equipment:</div>
                         <div className="flex flex-wrap gap-1">
                           {dealer.supplies_missing_items.map((item, idx) => (
-                            <span key={idx} className="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-900 border border-orange-200">
+                            <span key={idx} className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-900 border border-blue-200">
                               {item}
                             </span>
                           ))}
@@ -560,7 +560,7 @@ export default function AIAnalysisPage() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-              <div className="p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white mb-4 shadow-xs">
+              <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white mb-4 shadow-xs">
                 <h4 className="text-sm font-black text-white flex items-center gap-2">
                   <Boxes className="w-4 h-4 text-white" />
                   Raw Materials & Procurement Rhythm
@@ -573,7 +573,7 @@ export default function AIAnalysisPage() {
                       <div className="text-xs font-black text-slate-900">{rm.item}</div>
                       <div className="text-[11px] text-slate-500 font-medium">Frequency: {rm.procurement_frequency}</div>
                     </div>
-                    <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-orange-100 text-orange-800">
+                    <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-blue-100 text-blue-800">
                       {rm.cost_impact} Impact
                     </span>
                   </div>
@@ -582,7 +582,7 @@ export default function AIAnalysisPage() {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-              <div className="p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white mb-4 shadow-xs">
+              <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white mb-4 shadow-xs">
                 <h4 className="text-sm font-black text-white flex items-center gap-2">
                   <Truck className="w-4 h-4 text-white" />
                   Wholesale Supplier Networks
@@ -611,7 +611,7 @@ export default function AIAnalysisPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
               <div className="text-xs text-slate-500 uppercase font-bold">Marketing Opportunity</div>
-              <div className="text-3xl font-black text-orange-600 mt-1">{mkt.marketing_opportunity_score}/100</div>
+              <div className="text-3xl font-black text-blue-700 mt-1">{mkt.marketing_opportunity_score}/100</div>
               <div className="text-xs text-slate-500 mt-1 font-medium">Omnichannel Potential</div>
             </div>
             <div className="bg-white border border-slate-200 p-5 rounded-2xl md:col-span-2 shadow-sm">
@@ -619,7 +619,7 @@ export default function AIAnalysisPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {mkt.distribution_channels?.map((dc, i) => (
                   <div key={i} className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-center">
-                    <div className="text-lg font-black text-orange-600">{dc.revenue_share_target}</div>
+                    <div className="text-lg font-black text-blue-700">{dc.revenue_share_target}</div>
                     <div className="text-[11px] text-slate-700 font-bold truncate">{dc.channel}</div>
                   </div>
                 ))}
@@ -628,7 +628,7 @@ export default function AIAnalysisPage() {
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-            <div className="p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white mb-4 shadow-xs">
+            <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white mb-4 shadow-xs">
               <h4 className="text-sm font-black text-white flex items-center gap-2">
                 <Building className="w-4 h-4 text-white" />
                 High-Velocity B2B & Institutional Targets
@@ -639,7 +639,7 @@ export default function AIAnalysisPage() {
                 <div key={i} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="text-xs font-black text-slate-900">{b2b.target_name}</div>
-                    <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-orange-100 text-orange-800">
+                    <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-blue-100 text-blue-800">
                       {b2b.entity_type}
                     </span>
                   </div>
@@ -658,10 +658,10 @@ export default function AIAnalysisPage() {
       {activeTab === 'growth' && growth && (
         <div className="space-y-6">
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-            <div className="p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white mb-4 shadow-xs">
+            <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white mb-4 shadow-xs">
               <h4 className="text-sm font-black text-white flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-white" />
-                Mandatory Licensing & Regulatory Compliance (RAG Grounded)
+                <ShieldCheck className="w-4 h-4 text-[#FFDE59]" />
+                Mandatory Licensing & Regulatory Compliance
               </h4>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -670,7 +670,7 @@ export default function AIAnalysisPage() {
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
                     <div className="text-xs font-black text-slate-900">{rc.compliance_name}</div>
-                    <div className="text-[11px] text-orange-600 font-mono font-bold">{rc.authority} • {rc.importance}</div>
+                    <div className="text-[11px] text-blue-700 font-mono font-bold">{rc.authority} • {rc.importance}</div>
                     <p className="text-xs text-slate-600 mt-1 font-medium">{rc.details}</p>
                   </div>
                 </div>
@@ -679,7 +679,7 @@ export default function AIAnalysisPage() {
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-            <div className="p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white shadow-xs">
+            <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white shadow-xs">
               <h4 className="text-sm font-black text-white flex items-center gap-2">
                 <Rocket className="w-4 h-4 text-white" />
                 12-Month Phased Launch Timeline
@@ -688,7 +688,7 @@ export default function AIAnalysisPage() {
             <div className="space-y-4">
               {Object.entries(growth.timeline_phases || {}).map(([k, v], i) => (
                 <div key={i} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                  <div className="text-xs font-black text-orange-600 uppercase tracking-wide">
+                  <div className="text-xs font-black text-blue-700 uppercase tracking-wide">
                     {v.phase_name}
                   </div>
                   <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside font-medium">
@@ -707,18 +707,18 @@ export default function AIAnalysisPage() {
       {activeTab === 'ml' && ml && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 p-6 rounded-3xl text-center flex flex-col items-center justify-center shadow-md text-white">
-              <div className="text-xs font-black uppercase text-orange-100 tracking-wider">Composite ML Feasibility</div>
+            <div className="bg-gradient-to-br from-[#0B2545] via-[#133B6E] to-[#1D4ED8] p-6 rounded-3xl text-center flex flex-col items-center justify-center shadow-md text-white">
+              <div className="text-xs font-black uppercase text-blue-100 tracking-wider">Composite Viability Score</div>
               <div className="text-5xl font-black text-white my-3">
                 {ml.overall_feasibility_score}
-                <span className="text-lg text-orange-200 font-normal">/100</span>
+                <span className="text-lg text-blue-200 font-normal">/100</span>
               </div>
               <div className="text-xs text-white font-black bg-white/20 px-3 py-1 rounded-full">Success Probability: {ml.success_probability}%</div>
-              <div className="text-xs text-orange-100 mt-2 font-mono font-bold">{ml.risk_level}</div>
+              <div className="text-xs text-blue-100 mt-2 font-mono font-bold">{ml.risk_level}</div>
             </div>
 
             <div className="bg-white border border-slate-200 p-6 rounded-3xl md:col-span-2 space-y-4 shadow-sm">
-              <div className="p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white shadow-xs">
+              <div className="p-3 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] rounded-xl text-white shadow-xs">
                 <h4 className="text-sm font-black text-white">Factor Attribution & Drivers</h4>
               </div>
               <div>

@@ -74,7 +74,7 @@ export const BusinessFormModal = ({ isOpen, onClose, onCreated }) => {
       };
 
       const result = await businessService.createBusiness(payload);
-      setSuccess(`Business "${result.name}" saved to PostgreSQL successfully!`);
+      setSuccess(`Business "${result.name}" saved to your portfolio!`);
 
       if (onCreated) {
         onCreated(result);
@@ -88,7 +88,7 @@ export const BusinessFormModal = ({ isOpen, onClose, onCreated }) => {
       const serverMessage =
         err?.response?.data?.detail ||
         err?.message ||
-        'Failed to save business. Ensure PostgreSQL backend is running.';
+        'Failed to save business. Please try again.';
       setError(serverMessage);
     } finally {
       setLoading(false);
@@ -106,7 +106,7 @@ export const BusinessFormModal = ({ isOpen, onClose, onCreated }) => {
             </div>
             <div>
               <h2 className="text-base font-bold text-white">Create New Business Feasibility Entry</h2>
-              <p className="text-xs text-slate-400">Step 1: Capture business information into PostgreSQL</p>
+              <p className="text-xs text-slate-400">Capture your business information and capital budget</p>
             </div>
           </div>
           <button
@@ -270,7 +270,7 @@ export const BusinessFormModal = ({ isOpen, onClose, onCreated }) => {
               {loading ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Saving to PostgreSQL...</span>
+                  <span>Saving Business...</span>
                 </>
               ) : (
                 <>
