@@ -276,12 +276,12 @@ export const LandingPage = () => {
               <div className="absolute -top-4 right-4 sm:right-12 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#FFDE59] z-0 shadow-lg animate-pulse" />
 
               {/* Main Yellow Circle Background Container */}
-              <div className="relative w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] lg:w-[500px] lg:h-[500px] rounded-full bg-[#FFDE59] flex items-end justify-center overflow-hidden shadow-2xl">
+              <div className="relative w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] lg:w-[500px] lg:h-[500px] rounded-full bg-[#FFDE59] ring-4 ring-[#FFDE59] flex items-end justify-center overflow-hidden shadow-2xl">
                 {/* Hero Businessman Portrait */}
                 <img
                   src="/assets/hero_businessman.jpg"
-                  alt="Confident businessman smiling with tablet"
-                  className="w-full h-full object-cover object-top filter contrast-105"
+                  alt="Founder working on laptop"
+                  className="w-full h-full object-cover object-[52%_top] filter contrast-105"
                 />
               </div>
             </div>
