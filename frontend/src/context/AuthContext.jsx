@@ -3,6 +3,7 @@ import { authService } from '../services/api';
 import {
   initChromeDB,
   saveUserToChromeDB,
+  getUserFromChromeDB,
   saveSessionToChromeDB,
   getActiveSessionFromChromeDB,
   clearSessionFromChromeDB,
@@ -97,15 +98,21 @@ export const AuthProvider = ({ children }) => {
       console.warn('[Auth] Cloud server unavailable or sleeping. Activating resilient local session...', backendErr);
 
       // Check if user was previously saved in browser's persistent ChromeDB
-      const chromeUser = await getUserFromChromeDB(cleanEmail).catch(() => null);
-      if (chromeUser) {
-        authenticatedUser = {
-          id: chromeUser.id || 1,
-          email: chromeUser.email,
-          full_name: chromeUser.full_name || cleanEmail.split('@')[0],
-          created_at: chromeUser.created_at || new Date().toISOString(),
-        };
-      } else {
+      try {
+        const chromeUser = await getUserFromChromeDB(cleanEmail);
+        if (chromeUser) {
+          authenticatedUser = {
+            id: chromeUser.id || 1,
+            email: chromeUser.email,
+            full_name: chromeUser.full_name || cleanEmail.split('@')[0],
+            created_at: chromeUser.created_at || new Date().toISOString(),
+          };
+        }
+      } catch (chromeErr) {
+        console.warn('[Auth] IndexedDB lookup note:', chromeErr);
+      }
+
+      if (!authenticatedUser) {
         // Derive user profile from email so the user can enter immediately
         const formattedName = cleanEmail
           .split('@')[0]
