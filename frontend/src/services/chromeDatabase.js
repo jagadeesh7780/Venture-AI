@@ -191,7 +191,7 @@ export const authenticateWithMCPModel = async (email, role = 'business_analyst')
     protocol_version: '2024-11-05',
     capabilities: {
       digital_twin_models: true,
-      rag_intelligence: true,
+      industry_knowledge_intelligence: true,
       financial_simulations: true,
       context_mesh: true,
     },

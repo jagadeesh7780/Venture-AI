@@ -339,9 +339,9 @@ export const intelligenceService = {
 };
 
 // ==========================================
-// RAG Knowledge Retrieval Services
+// Regulatory & Industry Knowledge Intelligence Services
 // ==========================================
-export const ragService = {
+export const regulatoryService = {
   search: async (query, category = null, topK = 4) => {
     const response = await api.get('/api/rag/search', {
       params: { query, category, top_k: topK },
@@ -357,6 +357,8 @@ export const ragService = {
     return response.data;
   },
 };
+
+export const ragService = regulatoryService;
 
 // ==========================================
 // Dataset Matching & Equipment Services

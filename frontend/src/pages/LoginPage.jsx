@@ -100,8 +100,9 @@ export const LoginPage = () => {
 
       try {
         await login(cleanEmail, loginData.password);
-        setAuthStage('Welcome back! Opening your workspace...');
-        navigate('/create-business');
+        setAuthStage('Welcome back! Opening your executive workspace...');
+        const destination = searchParams.get('redirect') || '/dashboard';
+        setTimeout(() => navigate(destination), 300);
       } catch (err) {
         setError(formatAuthError(err, 'Invalid email or password.'));
       } finally {
@@ -134,8 +135,9 @@ export const LoginPage = () => {
 
       try {
         await register(cleanName, cleanEmail, signupData.password);
-        setAuthStage('Account created! Opening your workspace...');
-        navigate('/create-business');
+        setAuthStage('Account created! Opening your executive workspace...');
+        const destination = searchParams.get('redirect') || '/dashboard';
+        setTimeout(() => navigate(destination), 300);
       } catch (err) {
         setError(formatAuthError(err, 'Registration could not be completed. Please try another email.'));
       } finally {
