@@ -23,6 +23,7 @@ from app.services.location_resolver import (
     get_city_competitors,
     get_city_suppliers,
     get_city_equipment_dealers,
+    get_category_insights,
 )
 from app.orchestrator.orchestrator import get_orchestrator
 from app.agents.location_competitor import get_location_competitor_agent
@@ -163,42 +164,19 @@ def get_full_intelligence_endpoint(
     budget_val = float(business.budget or 500000.0)
     city_info = resolve_city_info(business.exact_location or "Vijayawada, Andhra Pradesh")
     loc_city = city_info["city"]
+    cat_insights = get_category_insights(category, loc_city)
     resolved_lat = loc.latitude if (loc and loc.latitude) else city_info["lat"]
     resolved_lng = loc.longitude if (loc and loc.longitude) else city_info["lng"]
     direct_comp_fallback, indirect_comp_fallback = get_city_competitors(loc_city, category, resolved_lat, resolved_lng)
     supplier_fallback = get_city_suppliers(loc_city, category, resolved_lat, resolved_lng)
     equip_dealer_fallback = get_city_equipment_dealers(loc_city, category, resolved_lat, resolved_lng)
 
-    bu_target_customers = bu.target_customers if (bu and bu.target_customers) else [
-        f"Urban working professionals and executives in {loc_city}",
-        "High-net-worth customers seeking bespoke, personalized quality",
-        "Commercial corporate clients and institutional buyers",
-        "Youth demographic and college students seeking seasonal trends",
-    ]
-    bu_products = bu.products_or_services if (bu and bu.products_or_services) else [
-        f"Core {category} Retail & Specialized Service Delivery",
-        "Custom Bespoke Orders & Premium Consultations",
-        "Corporate Retainers & Institutional Wholesale Supply",
-        "Fast-turnaround Express Service & After-Sales Support",
-    ]
-    bu_op_reqs = bu.operational_requirements if (bu and bu.operational_requirements) else [
-        f"Prime commercial space (400-800 sq ft) in high-traffic {loc_city} corridor",
-        "Skilled operational technicians and specialized machinery operators",
-        "Vendor supply agreements with vetted wholesale suppliers",
-        "Statutory registrations: Udyam MSME, GST, and Trade License",
-    ]
-    bu_risks = bu.potential_risks if (bu and bu.potential_risks) else [
-        "Local market competition and initial brand awareness ramp-up",
-        "Seasonal demand fluctuations during non-peak commercial quarters",
-        "Supply chain lead-time delays on specialized raw materials",
-    ]
+    bu_target_customers = bu.target_customers if (bu and bu.target_customers) else cat_insights["target_customers"]
+    bu_products = bu.products_or_services if (bu and bu.products_or_services) else cat_insights["products_or_services"]
+    bu_op_reqs = bu.operational_requirements if (bu and bu.operational_requirements) else cat_insights["operational_requirements"]
+    bu_risks = bu.potential_risks if (bu and bu.potential_risks) else cat_insights["potential_risks"]
 
-    comp_diff = comp.differentiation_strategies if (comp and comp.differentiation_strategies) else [
-        f"Digitized 48-hour express fulfillment service with direct doorstep delivery across {loc_city}",
-        "Bespoke client consultation suite with personalized fitting previews",
-        "Direct wholesale procurement enabling a 25-30% pricing advantage over competitors",
-        "Automated CRM loyalty program with tailored recurring customer benefits",
-    ]
+    comp_diff = comp.differentiation_strategies if (comp and comp.differentiation_strategies) else cat_insights["differentiation_strategies"]
 
     # Deterministic Financial Modeling fallbacks
     fin_cash_flow = fin.monthly_cash_flow if (fin and fin.monthly_cash_flow) else []

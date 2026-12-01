@@ -23,7 +23,7 @@ import {
   Phone,
   ExternalLink,
 } from 'lucide-react';
-import { intelligenceService, resolveLocationCoordinates } from '../services/api';
+import { intelligenceService, resolveLocationCoordinates, getCategoryInsightsFrontend } from '../services/api';
 import BusinessMap from '../components/BusinessMap';
 import FinancialVisualizer from '../components/FinancialVisualizer';
 
@@ -114,66 +114,46 @@ export default function AIAnalysisPage() {
   const categoryName = bu?.business_category || business?.category || 'Boutique & Fashion';
   const resolvedLoc = resolveLocationCoordinates(business?.exact_location, categoryName, business?.business_name);
   const locCity = resolvedLoc.city;
+  const catInsights = getCategoryInsightsFrontend(categoryName, locCity);
 
   // Overview Data
   const targetCustomers = (bu?.target_customers && bu.target_customers.length > 0)
     ? bu.target_customers
-    : [
-        'Urban working professionals & corporate executives seeking bespoke formalwear',
-        'Bridal & festive fashion shoppers requiring premium custom tailoring',
-        'High-net-worth individuals interested in contemporary silhouettes & designer wear',
-        'College students & young adults seeking trendy seasonal collections',
-      ];
+    : catInsights.target_customers;
 
   const productsAndServices = (bu?.products_or_services && bu.products_or_services.length > 0)
     ? bu.products_or_services
     : (bu?.revenue_streams && bu.revenue_streams.length > 0)
     ? bu.revenue_streams
-    : [
-        'Bespoke Custom Tailoring & Designer Alterations',
-        'Bridal Wear, Lehenga & Festive Couture Collection',
-        'Contemporary Western Silhouettes & Daily Pret Wear',
-        'Fabric Curation, Styling Consultations & Express Fittings',
-      ];
+    : catInsights.products_or_services;
 
   const operationalPrereqs = (bu?.operational_requirements && bu.operational_requirements.length > 0)
     ? bu.operational_requirements
     : (bu?.required_resources && bu.required_resources.length > 0)
     ? bu.required_resources
-    : [
-        'Commercial retail space with 400-800 sq ft floor and fitting rooms',
-        'Skilled master tailors, pattern cutters, and seamstresses',
-        'Inventory procurement agreements with verified textile and fabric mills',
-        'Statutory registrations: Udyam MSME, Trade License, and GST compliance',
-      ];
+    : catInsights.operational_requirements;
 
   const potentialRisks = (bu?.potential_risks && bu.potential_risks.length > 0)
     ? bu.potential_risks
-    : [
-        'Seasonal demand fluctuations around wedding and festive periods',
-        'Lead time delays in procuring specialized fabrics and embroidery materials',
-        'Competition from established regional retail chains and boutique outlets',
-        'Initial inventory holding costs before brand awareness scales',
-      ];
+    : catInsights.potential_risks;
 
   // Competitor Data
   const competitionLevel = comp?.competition_level || comp?.competitive_intensity?.split(' ')[0] || 'Moderate';
   const competitiveDensityScore = comp?.competitive_density_score || comp?.density_index || 74;
   const differentiationStrategies = (comp?.differentiation_strategies && comp.differentiation_strategies.length > 0)
     ? comp.differentiation_strategies
-    : [
-        'Digitized 48-hour express alteration service with doorstep delivery',
-        'Bespoke bridal styling consultation suite with personalized fitting previews',
-        'Direct fabric sourcing from wholesale mills enabling 25-30% competitive margin advantage',
-        'Personalized client loyalty program with complimentary seasonal fitting adjustments',
-      ];
+    : catInsights.differentiation_strategies;
 
   const competitorList = [...(comp?.direct_competitors || []), ...(comp?.indirect_competitors || [])].map((c, i) => ({
-    name: c.name || `Competitor Studio ${i + 1}`,
-    type: c.type || (i < 2 ? 'Direct Competitor' : 'Indirect / Alternative'),
-    distance_meters: c.distance_meters || (500 + i * 450),
+    name: c.name || `Competitor ${i + 1}`,
+    type: c.type || (i < 3 ? 'Direct Competitor' : 'Indirect / Alternative'),
+    distance_meters: c.distance_meters ?? (500 + i * 450),
     price_tier: c.price_tier || (i % 2 === 0 ? 'Mid-tier' : 'Premium'),
-    weaknesses: c.weaknesses || c.weakness || c.identified_weakness || 'Traditional catalogue with slower turnaround times',
+    rating: c.estimated_rating || c.rating || null,
+    reviews: c.reviews || null,
+    address: c.address || `${locCity}`,
+    google_maps_url: c.google_maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name || ''} ${c.address || locCity}`)}`,
+    weaknesses: c.weaknesses || c.weakness || c.identified_weakness || catInsights.direct_weaknesses[i % catInsights.direct_weaknesses.length],
   }));
 
   // Equipment Data
@@ -535,15 +515,19 @@ export default function AIAnalysisPage() {
 
           {/* Competitor List Table */}
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-            <div className="p-4 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] text-white flex items-center justify-between">
-              <h4 className="text-sm font-black text-white">Direct & Indirect Competitor Directory</h4>
-              <span className="text-xs text-blue-100 font-mono font-bold">VERIFIED / ESTIMATED</span>
+            <div className="p-4 bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] text-white flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-sm font-black text-white">
+                Direct & Indirect Competitor Directory ({competitorList.length} Nearby in {locCity})
+              </h4>
+              <span className="text-xs text-blue-100 font-mono font-bold uppercase">
+                {comp?.data_source?.includes('Google Places') ? 'GOOGLE MAPS VERIFIED' : (comp?.data_source || 'GOOGLE MAPS / SPATIAL')}
+              </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
                   <tr>
-                    <th className="p-3">Competitor Entity</th>
+                    <th className="p-3">Competitor Entity & Location</th>
                     <th className="p-3">Classification</th>
                     <th className="p-3">Distance</th>
                     <th className="p-3">Price Tier</th>
@@ -553,14 +537,37 @@ export default function AIAnalysisPage() {
                 <tbody className="divide-y divide-slate-100 text-slate-800">
                   {competitorList.map((c, i) => (
                     <tr key={i} className="hover:bg-blue-50/40 transition-colors">
-                      <td className="p-3 font-bold text-slate-900">{c.name}</td>
+                      <td className="p-3">
+                        <div className="font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+                          <span>{c.name}</span>
+                          {c.rating && (
+                            <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">
+                              ★ {c.rating}{c.reviews ? ` (${c.reviews})` : ''}
+                            </span>
+                          )}
+                        </div>
+                        {c.address && (
+                          <div className="text-[11px] text-slate-500 font-medium mt-0.5 line-clamp-1">{c.address}</div>
+                        )}
+                        <a
+                          href={c.google_maps_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-700 hover:underline mt-1"
+                        >
+                          <ExternalLink className="w-3 h-3" />
+                          View on Google Maps
+                        </a>
+                      </td>
                       <td className="p-3">
                         <span className={`px-2 py-0.5 text-[10px] font-bold rounded ${c.type?.includes('Direct') ? 'bg-red-100 text-red-800' : 'bg-slate-100 text-slate-700'}`}>
                           {c.type}
                         </span>
                       </td>
-                      <td className="p-3 font-mono text-blue-700 font-bold">~{c.distance_meters}m</td>
-                      <td className="p-3 font-medium">{c.price_tier}</td>
+                      <td className="p-3 font-mono text-blue-700 font-bold whitespace-nowrap">
+                        {c.distance_meters >= 1000 ? `${(c.distance_meters / 1000).toFixed(1)} km` : `${c.distance_meters} m`}
+                      </td>
+                      <td className="p-3 font-medium whitespace-nowrap">{c.price_tier}</td>
                       <td className="p-3 text-slate-600 font-medium">{c.weaknesses}</td>
                     </tr>
                   ))}

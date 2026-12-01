@@ -1,8 +1,9 @@
 from typing import List, Optional
+from types import SimpleNamespace
 from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
 from app.services.dataset_service import get_dataset_service
-from app.services.location_resolver import resolve_city_info
+from app.services.location_resolver import resolve_city_info, get_category_insights
 
 router = APIRouter(prefix="/dataset", tags=["Dataset Matching & Equipment"])
 
@@ -167,4 +168,88 @@ def get_dataset_equipment(business_id: str):
         "business_id": business_id,
         "total_equipment": len(equip),
         "equipment": equip
+    }
+
+
+class LiveSpatialIntelligenceRequest(BaseModel):
+    business_name: str = Field(..., description="Venture name")
+    category: str = Field(default="Commercial", description="Industry category")
+    description: Optional[str] = Field(default="", description="Business description")
+    exact_location: str = Field(..., description="City, area, or street address")
+    nearby_places: Optional[str] = Field(default="", description="Nearby landmarks")
+    budget: Optional[float] = Field(default=500000.0, description="Capital budget in INR")
+    equipment_status: Optional[str] = Field(default="none", description="all | some | none")
+    equipment_owned: Optional[List[str]] = Field(default=[], description="Owned equipment items")
+
+
+@router.post("/live-spatial-intelligence")
+def get_live_spatial_intelligence(req: LiveSpatialIntelligenceRequest):
+    """
+    Stateless live Google Maps Places & Multi-Agent Spatial Intelligence endpoint.
+    Returns all real nearby competitors (up to 20-30+ verified businesses with exact
+    Google Maps addresses, ratings, reviews, and Haversine distances), verified suppliers,
+    equipment dealers, and category-specific operational insights for any location.
+    """
+    from app.agents.location_competitor import get_location_competitor_agent
+    from app.agents.supplier import get_supplier_analysis_agent
+    from app.agents.equipment import get_equipment_analysis_agent
+
+    city_info = resolve_city_info(req.exact_location)
+    cat_insights = get_category_insights(req.category, city_info["city"])
+
+    mock_biz = SimpleNamespace(
+        id=0,
+        business_name=req.business_name,
+        category=req.category,
+        description=req.description or f"{req.category} venture in {req.exact_location}",
+        budget=req.budget or 500000.0,
+        exact_location=req.exact_location,
+        nearby_places=req.nearby_places or "",
+        equipment_status=req.equipment_status or "none",
+        equipment_owned=req.equipment_owned or [],
+        latitude=None,
+        longitude=None,
+    )
+
+    loc_agent = get_location_competitor_agent()
+    spatial = loc_agent.analyze(business=mock_biz, business_category=req.category)
+    loc_data = spatial["location_analysis"]
+    comp_data = spatial["competitor_analysis"]
+
+    center_lat = loc_data.get("latitude", city_info["lat"])
+    center_lng = loc_data.get("longitude", city_info["lng"])
+    mock_biz.latitude = center_lat
+    mock_biz.longitude = center_lng
+
+    supp_agent = get_supplier_analysis_agent()
+    supp_data = supp_agent.analyze(
+        business=mock_biz,
+        business_category=req.category,
+        center_lat=center_lat,
+        center_lng=center_lng,
+    )
+
+    equip_agent = get_equipment_analysis_agent()
+    equip_data = equip_agent.analyze(
+        business=mock_biz,
+        business_category=req.category,
+        center_lat=center_lat,
+        center_lng=center_lng,
+    )
+
+    return {
+        "success": True,
+        "city": city_info["city"],
+        "location_analysis": loc_data,
+        "competitor_analysis": comp_data,
+        "supplier_analysis": supp_data,
+        "equipment_analysis": equip_data,
+        "business_understanding": {
+            "business_category": req.category,
+            "business_subcategory": f"{req.category} Operations",
+            "target_customers": cat_insights["target_customers"],
+            "products_or_services": cat_insights["products_or_services"],
+            "operational_requirements": cat_insights["operational_requirements"],
+            "potential_risks": cat_insights["potential_risks"],
+        },
     }

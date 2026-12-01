@@ -125,8 +125,315 @@ def resolve_city_info(raw_location: str) -> Dict[str, Any]:
     }
 
 
+def get_category_insights(category: str, city_name: str = "Local") -> Dict[str, Any]:
+    """
+    Returns deeply tailored Google Places search terms, differentiation strategies,
+    competitor weaknesses, target customers, offerings, operational requirements,
+    and risks for any business category — avoiding cross-category copy leaks.
+    """
+    c = (category or "Commercial").lower()
+
+    if any(k in c for k in ["gym", "fitness", "yoga", "crossfit", "workout", "athletic", "arena", "health club"]):
+        return {
+            "search_terms": ["Gym", "Fitness Center", "CrossFit Fitness Studio"],
+            "differentiation_strategies": [
+                f"24/7 app-controlled biometric gym access & real-time crowd occupancy tracker for {city_name} professionals",
+                "Certified strength & transformation coaching with personalized biometric body-composition tracking",
+                "Dedicated functional HIIT turf, Olympic lifting racks, and recovery zone (ice bath / mobility studio)",
+                f"Corporate wellness memberships and group fitness classes tailored for {city_name} workplaces",
+            ],
+            "direct_weaknesses": [
+                "Overcrowded free-weight floor during peak 6–9 AM and 6–9 PM windows with long rack wait times",
+                "Aging cardio machines without interactive telemetry or regular preventive calibration",
+                "Limited certified personal training accountability and generic copy-paste workout sheets",
+                "Suboptimal locker room hygiene, ventilation, and limited dedicated functional turf space",
+                "Rigid annual-only lock-in contracts driving high member churn and poor Google review sentiment",
+            ],
+            "indirect_weaknesses": [
+                "Outdoor or basic neighborhood clubs lacking climate control, heavy squat racks, and coaching guidance",
+                "Luxury hotel fitness clubs priced 2–3x above neighborhood fitness expectations",
+            ],
+            "target_customers": [
+                f"Working professionals and IT/corporate executives in {city_name} seeking before/after-work strength training",
+                f"Fitness-conscious college students and young adults in {city_name} looking for modern equipment & group HIIT",
+                "Body-transformation and weight-management clients requiring guided personal training & nutrition plans",
+                "Athletes and sports enthusiasts needing Olympic lifting platforms and functional conditioning",
+            ],
+            "products_or_services": [
+                "Monthly, Quarterly & Annual All-Access Strength & Cardio Memberships",
+                "1-on-1 Certified Personal Training & Body Transformation Programs",
+                "Group HIIT, Functional Conditioning, Zumba & Mobility Studio Classes",
+                "InBody Composition Assessment, Supplement Bar & Corporate Wellness Plans",
+            ],
+            "operational_requirements": [
+                f"3,000–6,000 sq ft commercial floor in {city_name} with reinforced rubber flooring & high ceiling clearance",
+                "Commercial power-backup, heavy-duty HVAC ventilation, and separate shower/locker facilities",
+                "Certified fitness trainers (ACE/ACSM/REPs), front-desk membership CRM, and biometric turnstiles",
+                "Statutory compliance: Trade License, Udyam MSME, GST, Fire Safety NOC, and music/liability coverage",
+            ],
+            "potential_risks": [
+                "High initial CapEx outlay on commercial cardio & pin-loaded strength equipment",
+                "Member retention drop-offs after 60–90 days without active trainer engagement",
+                "Electricity/HVAC peak cooling expenses and equipment preventive maintenance cycles",
+            ],
+        }
+
+    if any(k in c for k in ["cafe", "coffee", "bakery", "restaurant", "food", "bistro", "kitchen", "tea", "juice"]):
+        return {
+            "search_terms": ["Cafe", "Coffee Shop", "Bakery & Bistro"] if ("cafe" in c or "coffee" in c or "bakery" in c) else ["Restaurant", "Family Dining", "Bistro"],
+            "differentiation_strategies": [
+                f"Specialty single-origin brews, freshly baked in-house pairings, and Wi-Fi work pods for {city_name} youth",
+                "Direct table QR ordering + sub-15-minute express takeaway & Swiggy/Zomato cloud-kitchen fulfillment",
+                f"Signature regional menu fusion crafted with fresh daily local ingredients from {city_name} markets",
+                "WhatsApp loyalty rewards, combo meal subscriptions, and weekend acoustic community events",
+            ],
+            "direct_weaknesses": [
+                "Inconsistent beverage/food preparation quality across evening and weekend rush shifts",
+                "Slow table turnaround time and high third-party aggregator commission leakage without direct orders",
+                "Limited dedicated laptop-friendly seating and inconsistent air-conditioning or parking access",
+                "Generic menu items with minimal seasonal rotation or high-margin specialty beverage pairings",
+            ],
+            "indirect_weaknesses": [
+                "Quick-service street kiosks lacking hygienic seating, ambiance, and consistent recipe standards",
+                "Large national chains with high price points and standardized menus lacking local hospitality",
+            ],
+            "target_customers": [
+                f"College students, remote workers, and creators in {city_name} seeking cozy Wi-Fi cafe seating",
+                "Families and young couples dining out for weekend casual meals and specialty desserts",
+                f"Office executives in {city_name} ordering daily quick lunches, coffee, and corporate snack boxes",
+                "Online food delivery consumers ordering via Swiggy, Zomato, and direct WhatsApp menus",
+            ],
+            "products_or_services": [
+                "Specialty Coffee Beverages, Artisanal Teas & Signature Cold Brews",
+                "Freshly Baked Pastries, Gourmet Sandwiches & All-Day Cafe Plates",
+                "Takeaway Express Combos, Party Platters & Corporate Snack Boxes",
+                "Direct Online Delivery & Loyalty Subscription Passes",
+            ],
+            "operational_requirements": [
+                f"800–1,800 sq ft ground-floor commercial outlet in high-footfall {city_name} zone with kitchen exhaust",
+                "Trained baristas, line chefs, FSSAI food-safety trained kitchen staff, and POS billing integration",
+                "Cold-chain dairy & fresh ingredient storage with daily local wholesale replenishment",
+                "Statutory compliance: FSSAI Food License, Trade License, Fire NOC, GST, and Hygiene Audit",
+            ],
+            "potential_risks": [
+                "Perishable ingredient spoilage without strict daily FIFO inventory controls",
+                "Third-party food delivery aggregator commission compression on margins",
+                "High rental cost sensitivity in prime high-street dining corridors",
+            ],
+        }
+
+    if any(k in c for k in ["salon", "beauty", "spa", "parlour", "parlor", "grooming", "hair", "makeup"]):
+        return {
+            "search_terms": ["Beauty Salon", "Hair Salon", "Unisex Salon & Spa"],
+            "differentiation_strategies": [
+                f"Online 1-click slot booking, zero-wait chair allocation, and transparent fixed rate cards across {city_name}",
+                "Hospital-grade tool sterilization protocols & dermatologically tested international hair/skin brands",
+                "Bridal studio packages, Keratin/botox hair therapy, and personalized skin diagnostics",
+                f"Recurring monthly grooming memberships & loyalty credits for {city_name} residents",
+            ],
+            "direct_weaknesses": [
+                "Long unscheduled weekend wait times without proper digital appointment slot management",
+                "Opaque service add-on upselling that erodes customer trust and repeat bookings",
+                "Inconsistent senior stylist retention and uneven sterilization hygiene between clients",
+                "Dated interior lighting and lack of private bridal/VIP treatment cabins",
+            ],
+            "indirect_weaknesses": [
+                "Low-cost barbershops lacking premium skin, hair chemistry, and spa treatment expertise",
+                "At-home freelance stylists unable to replicate salon-grade steam, laser, or wash-station comfort",
+            ],
+            "target_customers": [
+                f"Working women & men in {city_name} seeking reliable monthly grooming, hair styling, and facials",
+                "Brides, grooms, and wedding families booking full-service event makeup & pre-bridal packages",
+                "Youth & college demographic following trendy hair color, keratin, and skincare treatments",
+            ],
+            "products_or_services": [
+                "Precision Haircuts, Color, Keratin, Smoothening & Scalp Spa",
+                "Clinical Facials, Hydra-Dermabrasion & Skin Brightening Therapies",
+                "Bridal Makeup Studio, Grooming Packages & Nail Art Extensions",
+                "Curated Home-Care Professional Hair & Skin Retail Products",
+            ],
+            "operational_requirements": [
+                f"600–1,400 sq ft well-lit commercial space in {city_name} with dedicated plumbing for shampoo stations",
+                "Certified senior hair stylists, estheticians, and makeup artists on incentivized commission + salary",
+                "Authorized salon-grade cosmetic stockists and disposable hygiene consumables",
+                "Statutory compliance: Municipal Trade License, Udyam MSME, GST, and Biomedical/Waste disposal compliance",
+            ],
+            "potential_risks": [
+                "High dependency on star stylists who may switch salons with loyal clientele",
+                "Strict cosmetic product expiry tracking and upfront inventory holding cost",
+            ],
+        }
+
+    if any(k in c for k in ["clinic", "medical", "diagnostic", "hospital", "dental", "healthcare", "pharmacy", "chemist"]):
+        return {
+            "search_terms": ["Pharmacy Medical Store", "Chemist"] if ("pharmacy" in c or "chemist" in c) else ["Clinic", "Diagnostic Center", "Medical Clinic"],
+            "differentiation_strategies": [
+                f"Same-day digital reports / 30-minute doorstep medicine dispatch across {city_name}",
+                "Zero-wait token booking via WhatsApp with seamless electronic health record (EHR) follow-ups",
+                f"Full cold-chain compliance & 100% genuine batch-verified inventory in {city_name}",
+                "Preventive wellness screening packages & chronic care subscription refills",
+            ],
+            "direct_weaknesses": [
+                "Long unorganized patient waiting queues and manual paper billing delays",
+                "Frequent stockouts on specialty chronic-care medications or delayed lab sample turnarounds",
+                "Poor digital communication on test readiness and prescription refill reminders",
+            ],
+            "indirect_weaknesses": [
+                "Online national aggregators with 24–48 hour delivery delays for urgent acute needs",
+                "Crowded government/general centers lacking personalized consultation privacy",
+            ],
+            "target_customers": [
+                f"Families, senior citizens, and chronic-care patients across {city_name} neighborhoods",
+                "Working professionals seeking fast evening/weekend diagnostic & prescription services",
+                "Nearby doctors, clinics, and nursing homes requiring reliable medical/lab fulfillment",
+            ],
+            "products_or_services": [
+                "Acute & Chronic Prescription Medicines / Outpatient Consultations",
+                "Preventive Health Checkups, Blood Panels & Digital Diagnostics",
+                "Home Sample Collection & Express Doorstep Medicine Delivery",
+            ],
+            "operational_requirements": [
+                f"400–1,200 sq ft accessible ground-floor clinic/retail unit in {city_name} with backup power",
+                "Licensed registered pharmacist / qualified medical practitioners & lab technicians",
+                "2–8°C medical cold-chain refrigerators and Drug Control compliant billing software",
+                "Statutory compliance: State Drug License / Clinical Establishment Registration, BMW Board NOC, GST",
+            ],
+            "potential_risks": [
+                "Strict regulatory inspections on cold-chain temperature logs and Schedule H registers",
+                "Expiry loss management on slow-moving specialty formulations",
+            ],
+        }
+
+    if any(k in c for k in ["supermarket", "grocery", "kirana", "mart", "retail", "store", "dairy"]):
+        return {
+            "search_terms": ["Supermarket", "Grocery Store", "Department Store"],
+            "differentiation_strategies": [
+                f"Clean wide-aisle self-service shopping with 20-minute hyperlocal home delivery in {city_name}",
+                "Farm-fresh daily produce & staples sourced direct from regional mandis with competitive everyday pricing",
+                "Automated barcode POS billing, UPI checkout speed, and monthly household grocery loyalty rebates",
+            ],
+            "direct_weaknesses": [
+                "Cramped aisles, slow single-counter checkout queues, and inconsistent fresh produce stock",
+                "Higher MRP pricing than wholesale clubs with limited WhatsApp home-delivery fulfillment",
+                "Frequent out-of-stock gaps on high-velocity staples and dairy items during weekends",
+            ],
+            "indirect_weaknesses": [
+                "Quick-commerce apps charging surge/handling fees and offering smaller staple pack sizes",
+                "Traditional open kirana counters without transparent price tagging or self-selection",
+            ],
+            "target_customers": [
+                f"Residential apartment families and homemakers within 2km radius in {city_name}",
+                "Working couples buying weekly curated staples, dairy, snacks, and household essentials",
+                "Local hostels, PGs, and small offices ordering bulk monthly pantry provisions",
+            ],
+            "products_or_services": [
+                "Daily Staples, Pulses, Edibles Oils, Dairy & Fresh Produce",
+                "Packaged FMCG Foods, Beverages, Personal & Home Care Essentials",
+                "Monthly Subscription Pantry Baskets & Free Local Home Delivery",
+            ],
+            "operational_requirements": [
+                f"1,000–2,500 sq ft ground-floor commercial store in residential catchment of {city_name}",
+                "Gondola shelving, deep freezers, visi-coolers, barcode POS billing, and 2–3 store associates",
+                "Direct distributor accounts with FMCG stockists and mandi wholesalers",
+                "Statutory compliance: FSSAI Retail License, Weights & Measures (Legal Metrology), GST, Trade License",
+            ],
+            "potential_risks": [
+                "Thin gross margins (14–22%) requiring high inventory turnover and shrinkage control",
+                "Perishable produce & dairy spoilage if cold-chain or replenishment cadence slips",
+            ],
+        }
+
+    if any(k in c for k in ["boutique", "fashion", "tailor", "garment", "apparel", "cloth", "textile", "saree"]):
+        return {
+            "search_terms": ["Boutique", "Women Clothing Store", "Fashion Designer Tailor"],
+            "differentiation_strategies": [
+                f"Digitized 48-hour express alteration service with doorstep trial & delivery across {city_name}",
+                "Bespoke bridal styling consultation suite with personalized fitting previews",
+                "Direct fabric sourcing from wholesale mills enabling 25–30% competitive margin advantage",
+                f"Personalized client loyalty program with complimentary seasonal fitting adjustments in {city_name}",
+            ],
+            "direct_weaknesses": [
+                "Slow custom stitching turnaround time (7–14 days) and missed festive delivery deadlines",
+                "Inconsistent master-tailor fitting precision requiring multiple repeat alteration visits",
+                "Dated ready-to-wear catalogue with limited contemporary customization options",
+                "High retail fabric markups without transparent stitching & embellishment pricing",
+            ],
+            "indirect_weaknesses": [
+                "Mass mall retail chains with rigid off-the-rack sizing and no bespoke fitting service",
+                "Online fast-fashion portals unable to match custom bridal silhouettes or garment quality",
+            ],
+            "target_customers": [
+                f"Urban working professionals & executives in {city_name} seeking bespoke formal & ethnic wear",
+                "Bridal & festive fashion shoppers requiring premium custom tailoring & embroidery",
+                f"College students & young adults in {city_name} seeking trendy seasonal collections",
+            ],
+            "products_or_services": [
+                "Bespoke Custom Tailoring & Express Designer Alterations",
+                "Bridal Wear, Lehenga & Festive Couture Collection",
+                "Contemporary Western Silhouettes & Daily Pret Wear",
+                "Fabric Curation, Styling Consultations & Doorstep Fittings",
+            ],
+            "operational_requirements": [
+                f"400–800 sq ft commercial boutique space in {city_name} with trial rooms & display lighting",
+                "Skilled master tailors, pattern cutters, embroidery karigars, and styling staff",
+                "Wholesale sourcing agreements with verified textile & trim mills",
+                "Statutory compliance: Udyam MSME, Municipal Trade License, GST registration",
+            ],
+            "potential_risks": [
+                "Seasonal demand spikes around wedding and festive calendars",
+                "Dead-stock fabric inventory holding risk if collection styles shift rapidly",
+            ],
+        }
+
+    # Dynamic General Commercial / Tech / Auto / Laundry fallback
+    clean_cat = category or "Commercial"
+    return {
+        "search_terms": [clean_cat, f"{clean_cat} Center"],
+        "differentiation_strategies": [
+            f"Digital-first appointment & order tracking with transparent upfront pricing across {city_name}",
+            f"Guaranteed turnaround SLA and loyalty warranty tailored for {city_name} customers",
+            f"High-efficiency modern equipment & trained specialists delivering superior {clean_cat} quality",
+            f"Dedicated B2B & corporate retainer plans for institutions across {city_name}",
+        ],
+        "direct_weaknesses": [
+            "Long service turnaround delays and lack of real-time digital status updates",
+            "Inconsistent pricing transparency and legacy manual customer support",
+            "Outdated workshop tooling limiting peak-hour throughput and quality consistency",
+            "Weak online Google Maps visibility and minimal post-service warranty follow-up",
+        ],
+        "indirect_weaknesses": [
+            "Unorganized local operators lacking standardized warranties, GST invoicing, and safety protocols",
+            "National aggregators charging higher convenience markups with slower personal support",
+        ],
+        "target_customers": [
+            f"Urban households and working professionals in {city_name} seeking reliable {clean_cat} services",
+            f"Local SMEs, offices, and commercial establishments in {city_name} needing recurring retainers",
+            "Quality-conscious walk-in customers discovering top-rated providers via Google Maps",
+        ],
+        "products_or_services": [
+            f"Core {clean_cat} Retail & Specialized Service Packages",
+            "Express Same-Day Priority Fulfillment & Doorstep Pickup/Drop",
+            "Annual Maintenance / Subscription Plans & Corporate B2B Contracts",
+        ],
+        "operational_requirements": [
+            f"Prime accessible commercial facility in {city_name} with dedicated service bays & power backup",
+            "Trained technical operators, digital POS/CRM billing, and calibrated machinery",
+            "Verified wholesale vendor partnerships ensuring zero parts/consumable stockouts",
+            "Statutory compliance: Udyam MSME, Municipal Trade License, GST, and Fire NOC",
+        ],
+        "potential_risks": [
+            "Customer acquisition ramp-up during initial 60–90 days of local brand launch",
+            "Working capital lock-up if spare-parts or consumable inventory turns slowly",
+        ],
+    }
+
+
 def get_city_competitors(city_name: str, category: str, center_lat: float, center_lng: float) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """Generates direct and indirect competitors specifically grounded in the user's city."""
+    """Generates category-accurate fallback competitors grounded in the user's city (used only if live Google Places & OSM are unreachable)."""
+    insights = get_category_insights(category, city_name)
+    dir_w = insights["direct_weaknesses"]
+    ind_w = insights["indirect_weaknesses"]
+
     direct = [
         {
             "name": f"{city_name} Premier {category} Center",
@@ -135,22 +442,24 @@ def get_city_competitors(city_name: str, category: str, center_lat: float, cente
             "estimated_rating": 4.4,
             "price_tier": "Mid-tier",
             "estimated_market_share": "28%",
-            "weaknesses": "Slow turnaround time (7-10 days) and limited bespoke design alteration options",
-            "strengths": f"Established retail showroom presence and steady walk-in customer base in {city_name}",
+            "weaknesses": dir_w[0],
+            "strengths": f"Established local presence and walk-in visibility in {city_name}",
             "address": f"Main Market Road, {city_name}",
+            "google_maps_url": f"https://www.google.com/maps/search/?api=1&query={urllib.parse.quote(category + ' near Main Market Road ' + city_name)}",
             "lat": round(center_lat + 0.0032, 6),
             "lng": round(center_lng - 0.0028, 6),
         },
         {
-            "name": f"Metro {category} Studio {city_name}",
+            "name": f"Metro {category} Hub {city_name}",
             "type": "Direct Competitor",
             "distance_meters": 1100,
             "estimated_rating": 4.2,
             "price_tier": "Budget",
             "estimated_market_share": "18%",
-            "weaknesses": "Mass-produced catalogue without personalized fitting or premium fabrics",
-            "strengths": "Low price entry point attracting budget-sensitive student segment",
+            "weaknesses": dir_w[1 % len(dir_w)],
+            "strengths": f"Budget entry pricing attracting local commuters in {city_name}",
             "address": f"Commercial Complex, Station Road, {city_name}",
+            "google_maps_url": f"https://www.google.com/maps/search/?api=1&query={urllib.parse.quote(category + ' near Station Road ' + city_name)}",
             "lat": round(center_lat - 0.0036, 6),
             "lng": round(center_lng + 0.0030, 6),
         },
@@ -158,15 +467,16 @@ def get_city_competitors(city_name: str, category: str, center_lat: float, cente
 
     indirect = [
         {
-            "name": f"{city_name} Central Enterprise Mall Hub",
+            "name": f"{city_name} Central Commercial Complex",
             "type": "Indirect / Alternative",
             "distance_meters": 1800,
             "estimated_rating": 4.5,
             "price_tier": "Premium",
             "estimated_market_share": "22%",
-            "weaknesses": "High retail pricing markups with rigid off-the-rack sizing and no customization",
-            "strengths": f"Substantial weekend foot traffic and prominent anchor tenant placement in {city_name}",
-            "address": f"City Center Mall, {city_name}",
+            "weaknesses": ind_w[0],
+            "strengths": f"Substantial weekend foot traffic and anchor location in {city_name}",
+            "address": f"City Center, {city_name}",
+            "google_maps_url": f"https://www.google.com/maps/search/?api=1&query={urllib.parse.quote(category + ' in ' + city_name)}",
             "lat": round(center_lat + 0.0045, 6),
             "lng": round(center_lng + 0.0040, 6),
         }

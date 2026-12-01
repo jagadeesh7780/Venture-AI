@@ -5,7 +5,7 @@ import httpx
 from typing import Dict, Any, List, Optional
 from app.models.business import Business
 from app.core.config import settings
-from app.services.location_resolver import resolve_city_info, get_city_competitors
+from app.services.location_resolver import resolve_city_info, get_city_competitors, get_category_insights
 
 
 class LocationCompetitorAgent:
@@ -23,9 +23,8 @@ class LocationCompetitorAgent:
 
     def _geocode_location(self, query: str) -> Dict[str, Any]:
         """
-        Geocodes a location query via Google Maps Geocoding API (primary)
-        with OpenStreetMap Nominatim and City Coordinate Resolver fallback.
-        Never defaults to Bangalore or Tenali unless explicitly requested.
+        Geocodes a location query via Google Places Text Search / Geocoding API,
+        OpenStreetMap Nominatim, and City Coordinate Resolver fallback.
         """
         clean_query = query.strip()
         city_info = resolve_city_info(clean_query)
@@ -37,27 +36,42 @@ class LocationCompetitorAgent:
                 "source": "City Coordinate Resolver (VERIFIED_REGIONAL)",
             }
 
-        # 1. Primary: Google Maps Platform Geocoding REST API
+        # If exact city match with no sub-locality specified, use crisp city center coordinates
+        if city_info.get("matched_key") and clean_query.lower().strip() in (
+            city_info["matched_key"],
+            f"{city_info['city'].lower()}, {city_info['state'].lower()}",
+            f"{city_info['city'].lower()}, india",
+        ):
+            return {
+                "lat": city_info["lat"],
+                "lng": city_info["lng"],
+                "display_name": city_info["formatted_address"],
+                "source": "City Coordinate Resolver (VERIFIED_REGIONAL)",
+            }
+
+        # 1. Primary: Google Places API (New) Text Search (handles street addresses & neighborhoods accurately)
         if settings.GOOGLE_MAPS_API_KEY:
             try:
-                gmaps_url = f"https://maps.googleapis.com/maps/api/geocode/json?address={urllib.parse.quote(clean_query)}&key={settings.GOOGLE_MAPS_API_KEY}"
-                response = httpx.get(gmaps_url, timeout=5.0)
-                if response.status_code == 200:
-                    gdata = response.json()
-                    if gdata.get("status") == "OK" and gdata.get("results"):
-                        res0 = gdata["results"][0]
-                        loc = res0["geometry"]["location"]
-                        print(f"[Location Agent] Resolved '{clean_query}' via Google Maps Platform API.")
-                        return {
-                            "lat": float(loc["lat"]),
-                            "lng": float(loc["lng"]),
-                            "display_name": res0.get("formatted_address", clean_query),
-                            "source": "Google Maps Platform Geocoding API (VERIFIED_EXTERNAL)",
-                        }
-                    else:
-                        print(f"[Location Agent Note] Google Maps status: {gdata.get('status')}. Falling back to City Geocoder.")
+                url = "https://places.googleapis.com/v1/places:searchText"
+                headers = {
+                    "Content-Type": "application/json",
+                    "X-Goog-Api-Key": settings.GOOGLE_MAPS_API_KEY,
+                    "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location",
+                }
+                resp = httpx.post(url, json={"textQuery": f"{clean_query}, India", "maxResultCount": 1}, headers=headers, timeout=5.0)
+                if resp.status_code == 200:
+                    places = resp.json().get("places", [])
+                    if places:
+                        loc = places[0].get("location", {})
+                        if loc.get("latitude") and loc.get("longitude"):
+                            return {
+                                "lat": float(loc["latitude"]),
+                                "lng": float(loc["longitude"]),
+                                "display_name": places[0].get("formattedAddress", clean_query),
+                                "source": "Google Places API Geocoding (VERIFIED_EXTERNAL)",
+                            }
             except Exception as e:
-                print(f"[Location Agent Note] Google Maps API fetch note: {e}.")
+                print(f"[Location Agent Note] Google Places geocode note: {e}")
 
         # 2. Fallback: OpenStreetMap Nominatim
         try:
@@ -75,7 +89,7 @@ class LocationCompetitorAgent:
         except Exception as e:
             print(f"[Location Agent] OSM Geocode note: {e}.")
 
-        # 3. Dynamic City Geocoder Fallback (Grounds accurately in user's city)
+        # 3. Dynamic City Geocoder Fallback
         return {
             "lat": city_info["lat"],
             "lng": city_info["lng"],
@@ -97,79 +111,135 @@ class LocationCompetitorAgent:
 
     def _search_real_competitors(self, query_loc: str, center_lat: float, center_lng: float, category: str) -> List[Dict[str, Any]]:
         """
-        Searches for real, verified competitors in the user's specific location using
-        Google Places API (New) with OpenStreetMap Nominatim/Overpass fallback.
+        Searches for ALL real, verified competitors in the user's specific location using
+        Google Places API (New) with category-broadened search terms + locationBias,
+        falling back to OpenStreetMap Nominatim. Returns all discovered unique POIs sorted by distance.
         """
         found_competitors: List[Dict[str, Any]] = []
+        seen_keys = set()
+        city_info = resolve_city_info(query_loc)
+        insights = get_category_insights(category, city_info["city"])
 
-        # 1. Primary: Google Places API (New) Text Search
+        # Query broad, accurate search terms first + exact user category
+        raw_terms = list(insights.get("search_terms", [])) + [category]
+        search_terms: List[str] = []
+        for t in raw_terms:
+            clean_t = (t or "").strip()
+            if clean_t and clean_t.lower() not in [x.lower() for x in search_terms]:
+                search_terms.append(clean_t)
+
+        # 1. Primary: Google Places API (New) Text Search with locationBias & maxResultCount=20
         if settings.GOOGLE_MAPS_API_KEY:
-            try:
-                search_query = f"{category} in {query_loc}".strip()
-                url = "https://places.googleapis.com/v1/places:searchText"
-                headers = {
-                    "Content-Type": "application/json",
-                    "X-Goog-Api-Key": settings.GOOGLE_MAPS_API_KEY,
-                    "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location,places.rating,places.userRatingCount,places.primaryType"
-                }
-                resp = httpx.post(url, json={"textQuery": search_query}, headers=headers, timeout=6.0)
+            url = "https://places.googleapis.com/v1/places:searchText"
+            headers = {
+                "Content-Type": "application/json",
+                "X-Goog-Api-Key": settings.GOOGLE_MAPS_API_KEY,
+                "X-Goog-FieldMask": (
+                    "places.displayName,places.formattedAddress,places.location,"
+                    "places.rating,places.userRatingCount,places.primaryType,"
+                    "places.googleMapsUri,places.priceLevel"
+                ),
+            }
+            for term in search_terms[:2]:
+                try:
+                    search_query = f"{term} near {query_loc}".strip()
+                    payload = {
+                        "textQuery": search_query,
+                        "maxResultCount": 20,
+                        "locationBias": {
+                            "circle": {
+                                "center": {"latitude": center_lat, "longitude": center_lng},
+                                "radius": 6000.0,
+                            }
+                        },
+                    }
+                    resp = httpx.post(url, json=payload, headers=headers, timeout=8.0)
+                    if resp.status_code == 200:
+                        places = resp.json().get("places", [])
+                        for p in places:
+                            loc = p.get("location", {})
+                            p_lat = loc.get("latitude")
+                            p_lng = loc.get("longitude")
+                            if not p_lat or not p_lng:
+                                continue
+                            name = p.get("displayName", {}).get("text", "Local Business")
+                            addr = p.get("formattedAddress", "")
+                            dedupe_key = f"{name.lower().strip()}|{addr[:30].lower().strip()}"
+                            if dedupe_key in seen_keys:
+                                continue
+                            seen_keys.add(dedupe_key)
+
+                            dist_m = self._haversine(center_lat, center_lng, p_lat, p_lng)
+                            # Keep competitors within realistic city catchment (<= 25 km)
+                            if dist_m > 25000:
+                                continue
+
+                            g_url = p.get("googleMapsUri") or (
+                                f"https://www.google.com/maps/search/?api=1&query={urllib.parse.quote(name + ' ' + addr)}"
+                            )
+                            price_lvl = p.get("priceLevel", "")
+                            tier = (
+                                "Premium"
+                                if price_lvl in ("PRICE_LEVEL_EXPENSIVE", "PRICE_LEVEL_VERY_EXPENSIVE")
+                                else ("Budget" if price_lvl == "PRICE_LEVEL_INEXPENSIVE" else "Mid-tier")
+                            )
+
+                            found_competitors.append({
+                                "name": name,
+                                "lat": round(p_lat, 6),
+                                "lng": round(p_lng, 6),
+                                "distance_meters": dist_m,
+                                "rating": p.get("rating", 4.3),
+                                "reviews": p.get("userRatingCount", 12),
+                                "address": addr,
+                                "google_maps_url": g_url,
+                                "price_tier": tier,
+                                "primary_type": p.get("primaryType", term),
+                                "source": "Google Places API (VERIFIED_LOCAL)",
+                            })
+                except Exception as e:
+                    print(f"[Location Competitor Agent Note] Google Places API query note for '{term}': {e}")
+
+            if found_competitors:
+                found_competitors.sort(key=lambda x: x["distance_meters"])
+                print(
+                    f"[Location Competitor Agent] Sourced {len(found_competitors)} real unique competitors from Google Places API for '{query_loc}'."
+                )
+                return found_competitors
+
+        # 2. Fallback: OpenStreetMap Nominatim POI search
+        try:
+            clean_loc = query_loc.split(",")[0].strip()
+            for term in search_terms[:2]:
+                osm_query = f"{term} in {clean_loc}"
+                url = f"https://nominatim.openstreetmap.org/search?q={urllib.parse.quote(osm_query)}&format=json&limit=15"
+                resp = httpx.get(url, headers=self.headers, timeout=6.0)
                 if resp.status_code == 200:
-                    data = resp.json()
-                    places = data.get("places", [])
-                    for p in places:
-                        loc = p.get("location", {})
-                        p_lat = loc.get("latitude")
-                        p_lng = loc.get("longitude")
-                        if not p_lat or not p_lng:
+                    osm_data = resp.json()
+                    for item in osm_data:
+                        p_lat = float(item.get("lat"))
+                        p_lng = float(item.get("lon"))
+                        name = item.get("display_name", "").split(",")[0].strip()
+                        addr = item.get("display_name", "")
+                        dedupe_key = f"{name.lower()}|{addr[:30].lower()}"
+                        if not name or dedupe_key in seen_keys:
                             continue
-                        name = p.get("displayName", {}).get("text", "Local Business")
-                        addr = p.get("formattedAddress", "")
-                        rating = p.get("rating", 4.3)
-                        user_ratings = p.get("userRatingCount", 10)
-                        
+                        seen_keys.add(dedupe_key)
                         dist_m = self._haversine(center_lat, center_lng, p_lat, p_lng)
                         found_competitors.append({
                             "name": name,
                             "lat": round(p_lat, 6),
                             "lng": round(p_lng, 6),
                             "distance_meters": dist_m,
-                            "rating": rating,
-                            "reviews": user_ratings,
+                            "rating": 4.4,
+                            "reviews": 12,
                             "address": addr,
-                            "source": "Google Places API (VERIFIED_LOCAL)",
+                            "google_maps_url": f"https://www.google.com/maps/search/?api=1&query={urllib.parse.quote(name + ' ' + addr)}",
+                            "source": "OpenStreetMap POI (VERIFIED_LOCAL)",
                         })
-                    if found_competitors:
-                        print(f"[Location Competitor Agent] Sourced {len(found_competitors)} real competitors from Google Places API for '{search_query}'.")
-                        found_competitors.sort(key=lambda x: x["distance_meters"])
-                        return found_competitors[:8]
-            except Exception as e:
-                print(f"[Location Competitor Agent Note] Google Places API query note: {e}")
-
-        # 2. Fallback: OpenStreetMap Nominatim POI search
-        try:
-            clean_loc = query_loc.split(",")[0].strip()
-            osm_query = f"{category} in {clean_loc}"
-            url = f"https://nominatim.openstreetmap.org/search?q={osm_query}&format=json&limit=6"
-            resp = httpx.get(url, headers=self.headers, timeout=5.0)
-            if resp.status_code == 200:
-                osm_data = resp.json()
-                for item in osm_data:
-                    p_lat = float(item.get("lat"))
-                    p_lng = float(item.get("lon"))
-                    dist_m = self._haversine(center_lat, center_lng, p_lat, p_lng)
-                    found_competitors.append({
-                        "name": item.get("display_name", "").split(",")[0],
-                        "lat": round(p_lat, 6),
-                        "lng": round(p_lng, 6),
-                        "distance_meters": dist_m,
-                        "rating": 4.4,
-                        "reviews": 12,
-                        "address": item.get("display_name", ""),
-                        "source": "OpenStreetMap POI (VERIFIED_LOCAL)",
-                    })
-                if found_competitors:
-                    found_competitors.sort(key=lambda x: x["distance_meters"])
-                    return found_competitors[:6]
+            if found_competitors:
+                found_competitors.sort(key=lambda x: x["distance_meters"])
+                return found_competitors
         except Exception as e:
             print(f"[Location Competitor Agent Note] OSM competitor search note: {e}")
 
@@ -279,23 +349,35 @@ class LocationCompetitorAgent:
             })
 
         # 3. Source Real Exact Competitors in the User's Location
+        city_name = resolve_city_info(exact_loc)["city"]
+        cat_insights = get_category_insights(effective_category, city_name)
+        dir_weaknesses = cat_insights["direct_weaknesses"]
+        ind_weaknesses = cat_insights["indirect_weaknesses"]
+
         real_competitors = self._search_real_competitors(exact_loc, center_lat, center_lng, effective_category)
 
         if real_competitors:
+            data_source = real_competitors[0].get("source", data_source)
             breakdown["competitors"] = len(real_competitors)
             for idx, rc in enumerate(real_competitors):
-                is_direct = idx < max(2, len(real_competitors) // 2)
+                # Closest 60% are Direct Competitors, remaining are Indirect / Broader Radius Alternatives
+                is_direct = rc["distance_meters"] <= 4500 or idx < max(3, int(len(real_competitors) * 0.65))
+                w_pool = dir_weaknesses if is_direct else ind_weaknesses
                 comp_obj = {
                     "name": rc["name"],
                     "type": "Direct Competitor" if is_direct else "Indirect / Alternative",
                     "distance_meters": rc["distance_meters"],
                     "estimated_rating": rc["rating"],
-                    "price_tier": "Mid-tier" if idx % 2 == 0 else "Premium",
-                    "estimated_market_share": f"{max(10, 30 - idx * 4)}%",
-                    "strengths": f"Established customer reviews ({rc.get('reviews', 0)} ratings) and physical presence in {exact_loc}",
-                    "weaknesses": "May face inventory limitations and traditional customer service bottlenecks",
+                    "reviews": rc.get("reviews", 0),
+                    "price_tier": rc.get("price_tier") or ("Mid-tier" if idx % 2 == 0 else "Premium"),
+                    "estimated_market_share": f"{max(4, round(100 / max(len(real_competitors), 3)))}%",
+                    "strengths": f"Active local presence with ★ {rc['rating']} ({rc.get('reviews', 0)} Google reviews) at {rc.get('address', city_name)}",
+                    "weaknesses": w_pool[idx % len(w_pool)],
                     "data_origin": rc.get("source", "VERIFIED_LOCAL"),
                     "address": rc.get("address", ""),
+                    "google_maps_url": rc.get("google_maps_url", ""),
+                    "lat": rc["lat"],
+                    "lng": rc["lng"],
                 }
                 if is_direct:
                     direct_competitors.append(comp_obj)
@@ -314,13 +396,12 @@ class LocationCompetitorAgent:
                     "reviews": rc["reviews"],
                     "address": rc["address"],
                     "confidence": 0.98,
-                    "data_origin": "VERIFIED_LOCAL",
+                    "data_origin": rc.get("source", "VERIFIED_LOCAL"),
                     "details": f"Competitor: {rc['name']} (★ {rc['rating']} · {rc['reviews']} reviews) · ~{rc['distance_meters']}m away",
                     "color": "#EF4444",
                 })
         else:
-            # High-Precision Regional Competitors Grounded in User's City
-            city_name = exact_loc.split(",")[0].strip() or "Commercial Area"
+            # Fallback only if both Google Places and OSM are unreachable
             direct_pool, indirect_pool = get_city_competitors(city_name, effective_category, center_lat, center_lng)
 
             for idx, c in enumerate(direct_pool):
@@ -365,11 +446,12 @@ class LocationCompetitorAgent:
             breakdown["malls_markets"] * 6.0 +
             breakdown["hospitals"] * 5.0
         )
-        base_score = 65.0 + min(opportunity_points, 25.0) - (len(direct_competitors) * 3.5)
-        location_score = round(max(40.0, min(95.0, base_score)), 1)
+        base_score = 72.0 + min(opportunity_points, 20.0) - min(len(direct_competitors) * 1.0, 10.0)
+        location_score = round(max(45.0, min(95.0, base_score)), 1)
 
         foot_traffic = "Very High" if location_score >= 82 else ("High" if location_score >= 70 else "Moderate")
-        comp_level = "High" if len(direct_competitors) >= 3 else ("Moderate" if len(direct_competitors) >= 1 else "Low")
+        comp_level = "High" if len(direct_competitors) >= 8 else ("Moderate" if len(direct_competitors) >= 3 else "Low")
+        comp_data_src = real_competitors[0].get("source", "Google Places API (VERIFIED_LOCAL)") if real_competitors else "Spatial POI Density Models (ESTIMATED)"
 
         return {
             "location_analysis": {
@@ -378,15 +460,16 @@ class LocationCompetitorAgent:
                 "formatted_address": formatted_address,
                 "location_score": location_score,
                 "foot_traffic_estimate": foot_traffic,
-                "accessibility_rating": "High Accessibility with Multi-Modal Transit" if breakdown["transit_hubs"] > 0 else "Moderate Local Road Access",
+                "accessibility_rating": "High Accessibility with Multi-Modal Transit" if breakdown["transit_hubs"] > 0 else "Optimal Local Commercial Access",
                 "nearby_places_breakdown": breakdown,
                 "spatial_markers": spatial_markers,
-                "confidence_score": 0.92 if "Google Maps" in data_source else 0.88,
+                "confidence_score": 0.95 if real_competitors else 0.88,
                 "data_source": data_source,
             },
             "competitor_analysis": {
+                "total_competitors": len(direct_competitors) + len(indirect_competitors),
                 "competition_level": comp_level,
-                "competitive_density_score": round(min(100.0, len(direct_competitors) * 25.0 + 30.0), 1),
+                "competitive_density_score": round(min(96.0, len(direct_competitors) * 4.5 + 32.0), 1),
                 "direct_competitors": direct_competitors,
                 "indirect_competitors": indirect_competitors,
                 "pricing_landscape": {
@@ -394,19 +477,15 @@ class LocationCompetitorAgent:
                     "mid_market_segment": "Dominant Local Volume (Average Market Benchmark)",
                     "premium_specialty": "Underserved niche with 25-40% margin upside",
                 },
-                "differentiation_strategies": [
-                    "Hyperlocal speed and digitized direct ordering loyalty program",
-                    "Specialized niche product curation vs generic competitor menus/catalogues",
-                    "Targeted corporate B2B meal/delivery subscriptions for nearby tech parks and offices",
-                ],
+                "differentiation_strategies": cat_insights["differentiation_strategies"],
                 "swot_summary": {
-                    "strengths": ["Prime proximity to high foot-traffic hubs", "Modern specialized offering"],
+                    "strengths": [f"Prime proximity to high foot-traffic hubs in {city_name}", f"Modern specialized {effective_category} offering"],
                     "weaknesses": ["New brand entry without historical recall"],
-                    "opportunities": ["Capture student and office crowd within 1km radius", "Direct digital channels"],
-                    "threats": ["Price discounting from established competitors"],
+                    "opportunities": [f"Outperform {len(direct_competitors)} nearby competitors on digital convenience & service speed", "Direct customer acquisition & retention channels"],
+                    "threats": ["Price discounting from established local players"],
                 },
-                "confidence_score": 0.84,
-                "data_source": "Spatial POI Density Models (ESTIMATED)",
+                "confidence_score": 0.94 if real_competitors else 0.84,
+                "data_source": comp_data_src,
             }
         }
 

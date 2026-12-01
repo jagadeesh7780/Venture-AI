@@ -284,6 +284,281 @@ const CITY_COORDINATES = {
   coimbatore: { lat: 11.0168, lng: 76.9558, state: 'Tamil Nadu', city: 'Coimbatore', roads: ['RS Puram DB Road', 'Cross Cut Road', 'Avinashi Road'] },
 };
 
+export function getCategoryInsightsFrontend(category = 'Commercial', city = 'Local') {
+  const c = (category || 'Commercial').toLowerCase();
+
+  if (/gym|fitness|yoga|crossfit|workout|athletic|arena|health club/.test(c)) {
+    return {
+      differentiation_strategies: [
+        `24/7 biometric app-enabled gym access & live floor occupancy tracking in ${city}`,
+        'Certified strength & body-transformation coaching with InBody progress analytics',
+        'Dedicated functional HIIT turf, Olympic lifting racks, and recovery zone',
+        `Corporate wellness memberships & group conditioning classes for ${city} professionals`,
+      ],
+      direct_weaknesses: [
+        'Overcrowded free-weight floor during peak morning/evening hours with rack wait times',
+        'Aging cardio machines lacking interactive telemetry and preventive servicing',
+        'Generic copy-paste workout sheets with limited certified coach supervision',
+        'Suboptimal ventilation, cramped locker rooms, and no dedicated functional turf',
+      ],
+      indirect_weaknesses: [
+        'Basic neighborhood parks/clubs lacking climate control, heavy squat racks, and coaching',
+        'Luxury hotel clubs priced 2–3x above neighborhood fitness expectations',
+      ],
+      target_customers: [
+        `Working professionals and executives in ${city} seeking pre/post-work strength training`,
+        `College students and young adults in ${city} looking for modern gear & group HIIT`,
+        'Body-transformation clients seeking guided personal training and nutrition plans',
+        'Athletes requiring Olympic lifting platforms and functional conditioning turf',
+      ],
+      products_or_services: [
+        'Monthly, Quarterly & Annual All-Access Strength & Cardio Memberships',
+        '1-on-1 Certified Personal Training & Body Transformation Programs',
+        'Group HIIT, Functional Conditioning, Zumba & Mobility Studio Classes',
+        'InBody Composition Scans, Protein Bar & Corporate Wellness Plans',
+      ],
+      operational_requirements: [
+        `3,000–6,000 sq ft commercial space in ${city} with shock-absorbing rubber flooring`,
+        'Industrial HVAC cooling, heavy-duty power backup, and locker/shower facilities',
+        'Certified strength coaches, front-desk CRM software, and biometric turnstiles',
+        'Statutory registrations: Udyam MSME, Trade License, GST, and Fire Safety NOC',
+      ],
+      potential_risks: [
+        'High upfront CapEx on commercial cardio & selectorized strength machinery',
+        'Member retention churn after 60–90 days without proactive coaching check-ins',
+        'Monthly electricity/HVAC utility loads and preventive cable/motor servicing',
+      ],
+    };
+  }
+
+  if (/cafe|coffee|bakery|restaurant|food|bistro|kitchen|tea|juice/.test(c)) {
+    return {
+      differentiation_strategies: [
+        `Specialty freshly brewed beverages & in-house bakes with Wi-Fi work tables in ${city}`,
+        'Zero-wait QR table ordering + sub-15-minute express takeaway & delivery packing',
+        `Signature local fusion menu crafted fresh daily from ${city} wholesale produce`,
+        'WhatsApp loyalty credits, lunch combo subscriptions, and weekend community nights',
+      ],
+      direct_weaknesses: [
+        'Inconsistent taste and slow order fulfillment during evening/weekend rush hours',
+        'High delivery app commission leakage without direct WhatsApp/web ordering loyalty',
+        'Limited ergonomic laptop seating, power outlets, and convenient two/four-wheeler parking',
+        'Stale static menu lacking high-margin specialty beverage and pastry pairings',
+      ],
+      indirect_weaknesses: [
+        'Roadside kiosks lacking hygienic seating, ambient air-conditioning, and recipe consistency',
+        'National chain outlets charging high markups with standardized frozen food quality',
+      ],
+      target_customers: [
+        `College students, remote workers, and freelancers in ${city} seeking cozy café seating`,
+        'Families and young couples dining out for weekend casual meals and desserts',
+        `Corporate teams in ${city} ordering daily coffee, lunch combos, and catering boxes`,
+      ],
+      products_or_services: [
+        'Specialty Coffee, Artisanal Teas, Cold Brews & Mocktails',
+        'Freshly Baked Pastries, Gourmet Sandwiches & Signature Mains',
+        'Takeaway Value Combos & Direct Online Food Delivery',
+      ],
+      operational_requirements: [
+        `800–1,800 sq ft high-footfall outlet in ${city} with commercial kitchen exhaust`,
+        'Trained baristas, chefs, FSSAI food-safety compliance, and POS billing',
+        'Commercial refrigeration and daily local fresh produce replenishment',
+        'Statutory registrations: FSSAI License, Trade License, Fire NOC, and GST',
+      ],
+      potential_risks: [
+        'Perishable raw ingredient wastage without strict daily inventory control',
+        'Delivery aggregator commission compression if direct repeat orders lag',
+      ],
+    };
+  }
+
+  if (/salon|beauty|spa|parlour|parlor|grooming|hair|makeup/.test(c)) {
+    return {
+      differentiation_strategies: [
+        `Instant WhatsApp/online slot booking & zero-wait chair guarantee in ${city}`,
+        'Hospital-grade tool sterilization & dermatologically tested international hair/skin lines',
+        'Transparent rate-card pricing with dedicated bridal & private VIP treatment cabins',
+        `Monthly grooming subscription passes & loyalty points for ${city} patrons`,
+      ],
+      direct_weaknesses: [
+        'Unscheduled weekend queue delays due to manual appointment scheduling',
+        'Pushy opaque add-on upselling that reduces repeat client trust',
+        'Inconsistent hygiene sterilization and high senior stylist attrition',
+      ],
+      indirect_weaknesses: [
+        'Basic street barbershops lacking skin diagnostics, keratin therapy, and spa facilities',
+        'Freelance home services unable to match salon wash-stations and laser/steam equipment',
+      ],
+      target_customers: [
+        `Working professionals in ${city} seeking reliable monthly haircare, grooming, and facials`,
+        'Brides, grooms, and families booking pre-bridal studio & event makeup packages',
+        'Students and young adults seeking trendy haircuts, coloring, and skin therapies',
+      ],
+      products_or_services: [
+        'Precision Haircuts, Global Color, Keratin & Scalp Treatments',
+        'Clinical Facials, Hydra-Dermabrasion & Bridal Studio Packages',
+        'Professional Hair & Skin Home-Care Retail Products',
+      ],
+      operational_requirements: [
+        `600–1,400 sq ft well-lit commercial studio in ${city} with shampoo-station plumbing`,
+        'Certified hair stylists, estheticians, and makeup artists with incentive structure',
+        'Statutory compliance: Municipal Trade License, Udyam MSME, GST',
+      ],
+      potential_risks: [
+        'Dependency on key stylists if client relationships are not CRM-owned',
+        'Cosmetic stock expiry tracking across slow-moving treatment kits',
+      ],
+    };
+  }
+
+  if (/clinic|medical|diagnostic|hospital|dental|healthcare|pharmacy|chemist/.test(c)) {
+    return {
+      differentiation_strategies: [
+        `Same-day digital reports & 30-minute doorstep dispatch across ${city}`,
+        'Zero-wait digital token appointments with automated follow-up reminders',
+        `100% genuine batch-verified & 2–8°C cold-chain compliant inventory in ${city}`,
+      ],
+      direct_weaknesses: [
+        'Long unorganized patient queues and slow manual billing processes',
+        'Frequent stockouts on chronic specialty prescriptions or delayed report delivery',
+        'Minimal digital WhatsApp refill reminders and home-collection convenience',
+      ],
+      indirect_weaknesses: [
+        'National e-pharmacies with 24–48 hr delays for urgent acute medications',
+        'Overcrowded general centers lacking privacy and guided patient care',
+      ],
+      target_customers: [
+        `Families, elderly patients, and chronic-care residents across ${city}`,
+        'Working professionals seeking quick evening/weekend medical & diagnostic care',
+      ],
+      products_or_services: [
+        'Genuine Prescription Medicines / Outpatient Clinical Consultations',
+        'Diagnostic Panels, Home Sample Collection & Express Delivery',
+      ],
+      operational_requirements: [
+        `400–1,200 sq ft accessible ground-floor clinic/pharmacy in ${city} with power backup`,
+        'Licensed registered pharmacists / qualified clinicians and cold-chain refrigerators',
+        'Statutory compliance: State Drug License / Clinical Registration, GST, BMW NOC',
+      ],
+      potential_risks: [
+        'Cold-chain & Schedule H audit compliance rigor',
+        'Expiry management on specialty medical stock',
+      ],
+    };
+  }
+
+  if (/supermarket|grocery|kirana|mart|dairy/.test(c)) {
+    return {
+      differentiation_strategies: [
+        `Spacious wide-aisle self-service & 20-minute hyperlocal home delivery in ${city}`,
+        'Direct mandi-sourced fresh staples and competitive everyday bundle pricing',
+        'Fast barcode/UPI billing queues and monthly household grocery cashback rewards',
+      ],
+      direct_weaknesses: [
+        'Narrow cluttered aisles, slow billing counters, and uneven produce freshness',
+        'Out-of-stock gaps on high-velocity staples during weekend shopping peaks',
+      ],
+      indirect_weaknesses: [
+        'Quick-commerce apps charging surge fees with higher per-unit pack costs',
+        'Traditional counter kiranas without transparent shelf pricing or self-selection',
+      ],
+      target_customers: [
+        `Apartment households and families within 2km radius in ${city}`,
+        'Hostels, PGs, and local eateries purchasing bulk weekly pantry staples',
+      ],
+      products_or_services: [
+        'Daily Grains, Pulses, Fresh Produce, Dairy & Bakery',
+        'Packaged FMCG Groceries, Home Care & Personal Essentials',
+      ],
+      operational_requirements: [
+        `1,000–2,500 sq ft commercial retail unit in residential ${city} zone`,
+        'Display gondolas, deep freezers, visi-coolers, and barcode POS counters',
+        'Statutory compliance: FSSAI Retail License, Legal Metrology, GST, Trade License',
+      ],
+      potential_risks: [
+        'Perishable produce & dairy shrinkage without tight FIFO rotation',
+        'Thin retail margins demanding high daily inventory turnover',
+      ],
+    };
+  }
+
+  if (/boutique|fashion|tailor|garment|apparel|cloth|textile|saree/.test(c)) {
+    return {
+      differentiation_strategies: [
+        `Digitized 48-hour express alteration service with doorstep delivery across ${city}`,
+        'Bespoke bridal styling consultation suite with personalized fitting previews',
+        'Direct fabric sourcing from wholesale mills enabling 25–30% margin advantage',
+        `Personalized client loyalty program with complimentary seasonal fitting adjustments in ${city}`,
+      ],
+      direct_weaknesses: [
+        'Slow stitching turnaround time (7–14 days) and missed festive deadlines',
+        'Inconsistent master-tailor fitting precision requiring repeat alteration visits',
+        'Dated ready-to-wear catalogue lacking modern customization',
+      ],
+      indirect_weaknesses: [
+        'Mall retail chains with high price markups and rigid off-the-rack sizing',
+        'Online fast-fashion sites unable to match bespoke fitting quality',
+      ],
+      target_customers: [
+        `Urban professionals & corporate executives in ${city} seeking bespoke formalwear`,
+        'Bridal & festive fashion shoppers requiring custom couture & alterations',
+        `College students & young adults in ${city} seeking trendy seasonal collections`,
+      ],
+      products_or_services: [
+        'Bespoke Custom Tailoring & Designer Alterations',
+        'Bridal Wear, Lehenga & Festive Couture Collection',
+        'Contemporary Western Silhouettes & Daily Pret Wear',
+      ],
+      operational_requirements: [
+        `400–800 sq ft boutique floor in ${city} with fitting rooms and display lighting`,
+        'Skilled master tailors, pattern cutters, and seamstresses',
+        'Statutory registrations: Udyam MSME, Trade License, and GST compliance',
+      ],
+      potential_risks: [
+        'Seasonal demand swings around wedding and festive calendars',
+        'Initial fabric inventory holding costs before brand recall scales',
+      ],
+    };
+  }
+
+  const cleanCat = category || 'Commercial';
+  return {
+    differentiation_strategies: [
+      `Digital booking & real-time order tracking with upfront pricing across ${city}`,
+      `Guaranteed turnaround SLA and quality warranty for ${city} customers`,
+      `Modern automated tooling & certified specialists delivering superior ${cleanCat} quality`,
+      `Dedicated B2B & corporate retainer accounts across ${city}`,
+    ],
+    direct_weaknesses: [
+      'Slow manual turnaround times and inconsistent quality assurance',
+      'Opaque pricing without digital invoicing or post-service warranty tracking',
+      'Outdated equipment limiting daily throughput during peak hours',
+    ],
+    indirect_weaknesses: [
+      'Unorganized local operators lacking formal GST invoicing and service guarantees',
+      'Distant large providers with higher pricing and slow local response',
+    ],
+    target_customers: [
+      `Urban households and working professionals in ${city} seeking dependable ${cleanCat} services`,
+      `Local offices, SMEs, and commercial clients in ${city} needing recurring service retainers`,
+    ],
+    products_or_services: [
+      `Core ${cleanCat} Retail & Specialized Commercial Services`,
+      'Express Priority Fulfillment & Doorstep Service Options',
+      'Annual Maintenance / Subscription Plans & Corporate Contracts',
+    ],
+    operational_requirements: [
+      `Accessible commercial facility in ${city} with dedicated service bays and backup power`,
+      'Trained technical operators, digital POS/CRM billing, and calibrated machinery',
+      'Statutory registrations: Udyam MSME, Trade License, and GST compliance',
+    ],
+    potential_risks: [
+      'Initial 60–90 day local brand awareness ramp-up',
+      'Raw material / spare-parts supply lead times without dual-sourcing',
+    ],
+  };
+}
+
 export function resolveLocationCoordinates(rawLocation = '', category = 'Boutique & Fashion', bizName = 'Enterprise') {
   const clean = (rawLocation || '').trim() || 'Vijayawada, Andhra Pradesh';
   const lower = clean.toLowerCase();
@@ -331,6 +606,7 @@ export function resolveLocationCoordinates(rawLocation = '', category = 'Boutiqu
   const r1 = roads[0] || `Main Market Road, ${city}`;
   const r2 = roads[1] || `Station Road, ${city}`;
   const r3 = roads[2] || `City Center, ${city}`;
+  const catInsights = getCategoryInsightsFrontend(category, city);
 
   const directCompetitors = [
     {
@@ -340,9 +616,10 @@ export function resolveLocationCoordinates(rawLocation = '', category = 'Boutiqu
       estimated_rating: 4.4,
       price_tier: 'Mid-tier',
       estimated_market_share: '28%',
-      weaknesses: 'Slow turnaround time (7-10 days) and limited bespoke design alteration options',
-      strengths: `Established retail showroom presence and steady walk-in customer base in ${city}`,
+      weaknesses: catInsights.direct_weaknesses[0],
+      strengths: `Established retail presence and steady walk-in traffic in ${city}`,
       address: `${r1}, ${city}`,
+      google_maps_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${category} near ${r1} ${city}`)}`,
       lat: Number((lat + 0.0032).toFixed(6)),
       lng: Number((lng - 0.0028).toFixed(6)),
     },
@@ -353,9 +630,10 @@ export function resolveLocationCoordinates(rawLocation = '', category = 'Boutiqu
       estimated_rating: 4.2,
       price_tier: 'Budget',
       estimated_market_share: '18%',
-      weaknesses: 'Mass-produced catalogue without personalized fitting or premium fabrics',
-      strengths: `Low price entry point attracting budget-sensitive segment in ${city}`,
+      weaknesses: catInsights.direct_weaknesses[1 % catInsights.direct_weaknesses.length],
+      strengths: `Budget entry point attracting commuters in ${city}`,
       address: `Commercial Complex, ${r2}, ${city}`,
+      google_maps_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${category} near ${r2} ${city}`)}`,
       lat: Number((lat - 0.0036).toFixed(6)),
       lng: Number((lng + 0.0030).toFixed(6)),
     },
@@ -363,15 +641,16 @@ export function resolveLocationCoordinates(rawLocation = '', category = 'Boutiqu
 
   const indirectCompetitors = [
     {
-      name: `${city} Central Enterprise Mall Hub`,
+      name: `${city} Central Commercial Hub`,
       type: 'Indirect / Alternative',
       distance_meters: 1800,
       estimated_rating: 4.5,
       price_tier: 'Premium',
       estimated_market_share: '22%',
-      weaknesses: 'High retail pricing markups with rigid off-the-rack sizing and no customization',
-      strengths: `Substantial weekend foot traffic and prominent anchor tenant placement in ${city}`,
+      weaknesses: catInsights.indirect_weaknesses[0],
+      strengths: `Substantial weekend foot traffic and prominent anchor location in ${city}`,
       address: `${r3}, ${city}`,
+      google_maps_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${category} in ${city}`)}`,
       lat: Number((lat + 0.0045).toFixed(6)),
       lng: Number((lng + 0.0040).toFixed(6)),
     },
@@ -489,50 +768,57 @@ export const intelligenceService = {
     const bizCategory = localBiz.category || 'Boutique & Fashion';
     const resolvedLoc = resolveLocationCoordinates(localBiz.exact_location, bizCategory, localBiz.business_name);
     const locCity = resolvedLoc.city;
+    const catInsights = getCategoryInsightsFrontend(bizCategory, locCity);
+    const isLocalTimestampId = Number(businessId) >= 1000000000000;
 
-    try {
-      const response = await api.get(`/api/businesses/${businessId}/full-intelligence`, { timeout: 3500 });
-      if (response?.data && response.data.business) {
-        const resData = response.data;
-        // Guard against stale backend caches returning Tenali coordinates for another city
-        const isTenaliFallback =
-          Math.abs((resData.location_analysis?.latitude || 0) - 16.2377) < 0.001 &&
-          Math.abs((resData.location_analysis?.longitude || 0) - 80.6464) < 0.001 &&
-          !String(resData.business.exact_location || '').toLowerCase().includes('tenali');
+    let liveSpatial = null;
 
-        if (!isTenaliFallback && resData.location_analysis?.latitude) {
-          return resData;
+    if (!isLocalTimestampId) {
+      try {
+        const response = await api.get(`/api/businesses/${businessId}/full-intelligence`, { timeout: 18000 });
+        if (response?.data && response.data.business) {
+          const resData = response.data;
+          const totalBackendComps =
+            (resData.competitor_analysis?.direct_competitors?.length || 0) +
+            (resData.competitor_analysis?.indirect_competitors?.length || 0);
+          const isTenaliFallback =
+            Math.abs((resData.location_analysis?.latitude || 0) - 16.2377) < 0.001 &&
+            Math.abs((resData.location_analysis?.longitude || 0) - 80.6464) < 0.001 &&
+            !String(resData.business.exact_location || '').toLowerCase().includes('tenali');
+
+          if (!isTenaliFallback && resData.location_analysis?.latitude && totalBackendComps > 3) {
+            return resData;
+          }
         }
-        // Patch stale coordinates with dynamically resolved city data
-        return {
-          ...resData,
-          location_analysis: {
-            ...resData.location_analysis,
-            latitude: resolvedLoc.lat,
-            longitude: resolvedLoc.lng,
-            formatted_address: resData.business.exact_location || resolvedLoc.formatted_address,
-            spatial_markers: resolvedLoc.spatial_markers,
-          },
-          competitor_analysis: {
-            ...resData.competitor_analysis,
-            direct_competitors: resolvedLoc.direct_competitors,
-            indirect_competitors: resolvedLoc.indirect_competitors,
-          },
-          supplier_analysis: {
-            ...resData.supplier_analysis,
-            vetted_suppliers: resolvedLoc.vetted_suppliers,
-          },
-          equipment_analysis: {
-            ...resData.equipment_analysis,
-            potential_sellers: resolvedLoc.potential_sellers,
-          },
-        };
+      } catch (err) {
+        console.warn(`FullIntelligence API note (${businessId}), querying live spatial engine:`, err?.message);
       }
-    } catch (err) {
-      console.warn(`FullIntelligence API note (${businessId}), generating local twin:`, err?.message);
     }
 
-    // High-Caliber Local Digital Twin Generation
+    // Query stateless live Google Places & Multi-Agent Spatial Intelligence endpoint
+    try {
+      const liveRes = await api.post(
+        '/api/dataset/live-spatial-intelligence',
+        {
+          business_name: localBiz.business_name || 'Business Venture',
+          category: bizCategory,
+          description: localBiz.description || '',
+          exact_location: localBiz.exact_location || resolvedLoc.formatted_address,
+          nearby_places: localBiz.nearby_places || '',
+          budget: Number(localBiz.budget) || 500000,
+          equipment_status: localBiz.equipment_status || 'none',
+          equipment_owned: localBiz.equipment_owned || [],
+        },
+        { timeout: 22000 }
+      );
+      if (liveRes?.data?.success) {
+        liveSpatial = liveRes.data;
+      }
+    } catch (err) {
+      console.warn('Live spatial intelligence note, falling back to local twin:', err?.message);
+    }
+
+    // Build financial, growth, and viability intelligence grounded in live location data
     const msmeIntel = getInstantMSMEEquipment(localBiz.business_name, localBiz.category, localBiz.equipment_owned || []);
     const budgetNum = Number(localBiz.budget) || 500000;
     const capex = Math.round(budgetNum * 0.65);
@@ -559,85 +845,62 @@ export const intelligenceService = {
       };
     });
 
+    const locAnalysis = liveSpatial?.location_analysis || {
+      latitude: resolvedLoc.lat,
+      longitude: resolvedLoc.lng,
+      formatted_address: localBiz.exact_location || resolvedLoc.formatted_address,
+      location_score: 84.5,
+      foot_traffic_level: 'High Commercial Footfall',
+      accessibility_rating: 'Optimal Multi-Modal Access',
+      spatial_markers: resolvedLoc.spatial_markers,
+      data_source: `City Geocoder & Spatial Intelligence (${locCity})`,
+    };
+
+    const compAnalysis = liveSpatial?.competitor_analysis || {
+      total_competitors: resolvedLoc.direct_competitors.length + resolvedLoc.indirect_competitors.length,
+      competition_level: 'Moderate',
+      competitive_density_score: 74,
+      density_index: 74,
+      differentiation_strategies: catInsights.differentiation_strategies,
+      direct_competitors: resolvedLoc.direct_competitors,
+      indirect_competitors: resolvedLoc.indirect_competitors,
+      pricing_landscape: {
+        budget_segment: 'High Price Sensitivity (15-20% below average)',
+        mid_market_segment: 'Dominant Local Volume (Average Market Benchmark)',
+        premium_specialty: 'Underserved niche with 25-40% margin upside',
+      },
+      swot_summary: {
+        strengths: [`Prime proximity to high foot-traffic hubs in ${locCity}`, `Modern specialized ${bizCategory} offering`],
+        weaknesses: ['New brand entry without historical recall'],
+        opportunities: [`Capture target segment within 2km radius in ${locCity}`, 'Direct digital channels'],
+        threats: ['Price discounting from established competitors'],
+      },
+      competitive_intensity: 'Moderate (High differentiation headroom available)',
+      data_source: 'Spatial POI Density Models (ESTIMATED)',
+    };
+
+    const buData = liveSpatial?.business_understanding || {};
+
     return {
       business: localBiz,
       business_understanding: {
         business_category: bizCategory,
         business_subcategory: `${bizCategory} Operations`,
-        business_model: 'Direct Retail & Bespoke Service Delivery',
-        target_customers: [
-          'Urban working professionals & corporate executives seeking bespoke formalwear',
-          'Bridal & festive fashion shoppers requiring premium custom tailoring',
-          'High-net-worth individuals interested in contemporary silhouettes & designer wear',
-          'College students & young adults seeking trendy seasonal collections',
-        ],
-        products_or_services: [
-          'Bespoke Custom Tailoring & Designer Alterations',
-          'Bridal Wear, Lehenga & Festive Couture Collection',
-          'Contemporary Western Silhouettes & Daily Pret Wear',
-          'Fabric Curation, Styling Consultations & Express Fittings',
-        ],
-        required_resources: [
-          'Commercial boutique space with 400-800 sq ft retail floor and fitting rooms',
-          'Skilled master tailors, pattern cutters, and seamstresses',
-          'Inventory procurement agreements with verified textile and fabric mills',
-          'Statutory registrations: Udyam MSME, Trade License, and GST compliance',
-        ],
-        operational_requirements: [
-          'Commercial boutique space with 400-800 sq ft retail floor and fitting rooms',
-          'Skilled master tailors, pattern cutters, and seamstresses',
-          'Inventory procurement agreements with verified textile and fabric mills',
-          'Statutory registrations: Udyam MSME, Trade License, and GST compliance',
-        ],
-        potential_risks: [
-          'Seasonal demand fluctuations around wedding and festive periods',
-          'Lead time delays in procuring specialized fabrics and embroidery materials',
-          'Competition from established regional retail chains and boutique outlets',
-          'Initial inventory holding costs before brand awareness scales',
-        ],
+        business_model: `Direct Commercial ${bizCategory} & Customer Service`,
+        target_customers: buData.target_customers || catInsights.target_customers,
+        products_or_services: buData.products_or_services || catInsights.products_or_services,
+        required_resources: buData.operational_requirements || catInsights.operational_requirements,
+        operational_requirements: buData.operational_requirements || catInsights.operational_requirements,
+        potential_risks: buData.potential_risks || catInsights.potential_risks,
         recommended_analysis: ['Catchment Footfall Analysis', 'Direct Competitor Benchmark', '12-Month Financial Ramp'],
         venture_overview: `A modern ${bizCategory} enterprise strategically engineered for high operational integrity and market capture in ${localBiz.exact_location}.`,
         target_audience: 'Urban demographic, quality-conscious consumers, and commercial clients.',
-        value_proposition: 'Exceptional craftsmanship, rapid service turnaround, and transparent pricing.',
-        revenue_streams: ['Direct Retail & Service Delivery', 'Custom Orders & Premium Packages', 'Corporate / Bulk Contracts'],
+        value_proposition: `High-quality ${bizCategory} execution, transparent pricing, and customer retention.`,
+        revenue_streams: buData.products_or_services || catInsights.products_or_services,
         operational_complexity: 'Moderate to High (Requires specialized equipment & trained technicians)',
       },
-      location_analysis: {
-        latitude: resolvedLoc.lat,
-        longitude: resolvedLoc.lng,
-        formatted_address: localBiz.exact_location || resolvedLoc.formatted_address,
-        location_score: 84.5,
-        foot_traffic_level: 'High Commercial Footfall',
-        accessibility_rating: 'Optimal Multi-Modal Access',
-        spatial_markers: resolvedLoc.spatial_markers,
-        data_source: `City Geocoder & Spatial Intelligence (${locCity})`,
-      },
-      competitor_analysis: {
-        total_competitors: 4,
-        competition_level: 'Moderate',
-        competitive_density_score: 74,
-        density_index: 74,
-        differentiation_strategies: [
-          `Digitized 48-hour express alteration service with doorstep delivery across ${locCity}`,
-          'Bespoke bridal styling consultation suite with personalized fitting previews',
-          'Direct fabric sourcing from wholesale mills enabling 25-30% competitive margin advantage',
-          `Personalized client loyalty program with complimentary seasonal fitting adjustments in ${locCity}`,
-        ],
-        direct_competitors: resolvedLoc.direct_competitors,
-        indirect_competitors: resolvedLoc.indirect_competitors,
-        pricing_landscape: {
-          budget_segment: 'High Price Sensitivity (15-20% below average)',
-          mid_market_segment: 'Dominant Local Volume (Average Market Benchmark)',
-          premium_specialty: 'Underserved niche with 25-40% margin upside',
-        },
-        swot_summary: {
-          strengths: ['Prime proximity to high foot-traffic hubs', 'Modern specialized offering'],
-          weaknesses: ['New brand entry without historical recall'],
-          opportunities: ['Capture student and office crowd within 1km radius', 'Direct digital channels'],
-          threats: ['Price discounting from established competitors'],
-        },
-        competitive_intensity: 'Moderate (High differentiation headroom available)',
-      },
+      location_analysis: locAnalysis,
+      competitor_analysis: compAnalysis,
       financial_analysis: {
         startup_capital_inr: budgetNum,
         initial_investment: budgetNum,
@@ -740,26 +1003,28 @@ export const intelligenceService = {
           color: eq.is_available ? '#22C55E' : '#F59E0B',
           status_label: eq.is_available ? 'In-House Asset' : 'Procurement Required',
         })),
-        potential_sellers: resolvedLoc.potential_sellers.map((seller, idx) => ({
-          ...seller,
-          supplies_missing_items:
-            idx === 0
-              ? msmeIntel.equipment_comparison.all_mapped_equipment.filter((e) => !e.is_available).slice(0, 3).map((e) => e.name)
-              : msmeIntel.equipment_comparison.all_mapped_equipment.slice(0, 2).map((e) => e.name),
-        })),
+        potential_sellers:
+          liveSpatial?.equipment_analysis?.potential_sellers?.length > 0
+            ? liveSpatial.equipment_analysis.potential_sellers
+            : resolvedLoc.potential_sellers.map((seller, idx) => ({
+                ...seller,
+                supplies_missing_items:
+                  idx === 0
+                    ? msmeIntel.equipment_comparison.all_mapped_equipment.filter((e) => !e.is_available).slice(0, 3).map((e) => e.name)
+                    : msmeIntel.equipment_comparison.all_mapped_equipment.slice(0, 2).map((e) => e.name),
+              })),
         maintenance_requirements: [
           { service: 'Quarterly Preventive Servicing & Calibration', frequency: 'Every 90 Days', est_cost: '₹12,500/quarter' },
           { service: 'Annual Warranty & Compliance Inspection', frequency: 'Annual', est_cost: '2.5% of asset value' },
         ],
       },
-      supplier_analysis: {
+      supplier_analysis: liveSpatial?.supplier_analysis || {
         raw_materials: [
-          { item: 'Primary Production Inventory & Designer Fabrics', procurement_frequency: 'Bi-Weekly', shelf_life: '6 Months', cost_impact: 'High' },
-          { item: 'Sewing Threads, Linings, Zippers & Fasteners', procurement_frequency: 'Monthly', shelf_life: '12 Months', cost_impact: 'Medium' },
-          { item: 'Embellishments, Sequins & Custom Embroidery Kits', procurement_frequency: 'Bi-Weekly', shelf_life: '12 Months', cost_impact: 'Medium' },
+          { item: `Core ${bizCategory} Operational Inventory & Consumables`, procurement_frequency: 'Bi-Weekly', shelf_life: '6-12 Months', cost_impact: 'High' },
+          { item: 'Facility Maintenance, Safety & Sanitation Supplies', procurement_frequency: 'Monthly', shelf_life: '12 Months', cost_impact: 'Medium' },
         ],
         packaging_supplies: [
-          { item: 'Custom Branded Garment Bags & Tamper-Evident Boxes', specs: 'Eco-friendly recyclable standard' },
+          { item: `Custom Branded ${bizCategory} Kits & Retail Packaging`, specs: 'Eco-friendly recyclable standard' },
         ],
         vetted_suppliers: resolvedLoc.vetted_suppliers,
         supply_chain_risk: `Low (Dual-sourcing configured in ${locCity})`,
@@ -772,8 +1037,18 @@ export const intelligenceService = {
           { channel: `B2B Institutional & Corporate Retainers in ${locCity}`, revenue_share_target: '15%' },
         ],
         b2b_opportunities: [
-          { target_name: `Commercial Establishments & Boutiques in ${locCity}`, entity_type: 'B2B Corporate', opportunity_rationale: `Bulk retainer contracts and recurring orders across ${locCity}.`, conversion_approach: 'Direct commercial pitch with introductory pricing.' },
-          { target_name: `Event Planners & Bridal Agencies (${locCity})`, entity_type: 'Institutional Partner', opportunity_rationale: `Seasonal wedding packages and group festive attire in ${locCity}.`, conversion_approach: 'Partner commission structure with dedicated VIP fitting slots.' },
+          {
+            target_name: `Corporate Offices & Commercial Parks in ${locCity}`,
+            entity_type: 'B2B Corporate',
+            opportunity_rationale: `Bulk employee/corporate retainer contracts and group packages for ${bizCategory} across ${locCity}.`,
+            conversion_approach: 'Direct B2B commercial pitch with introductory institutional pricing.',
+          },
+          {
+            target_name: `Universities, Residential Townships & Local Associations (${locCity})`,
+            entity_type: 'Institutional Partner',
+            opportunity_rationale: `High-volume recurring community memberships and seasonal group orders in ${locCity}.`,
+            conversion_approach: 'Community partner referral discounts and priority onboarding slots.',
+          },
         ],
       },
       growth_plan: {
@@ -787,27 +1062,27 @@ export const intelligenceService = {
           phase_1: {
             phase_name: 'Phase 1: Facility Setup & Compliance (Month 1-3)',
             milestones: [
-              'Finalize commercial lease agreement and complete shop fitting',
-              'Procure core operational machinery and calibrate tools',
-              'Secure Udyam MSME, GST, and Trade License permits',
-              'Soft-launch with localized marketing and VIP preview bookings',
+              `Finalize commercial lease agreement in ${locCity} and complete interior fit-out`,
+              `Procure core ${bizCategory} equipment and calibrate operational workflows`,
+              'Secure Udyam MSME, GST, and Municipal Trade License permits',
+              `Soft-launch with hyperlocal ${locCity} marketing and early-bird VIP bookings`,
             ],
           },
           phase_2: {
             phase_name: 'Phase 2: Commercial Launch & Breakeven (Month 4-8)',
             milestones: [
-              'Execute digital ad campaigns targeting nearby 5km radius catchment',
-              'Onboard initial 50+ recurring customers and B2B corporate retainers',
+              `Execute Google Maps & Meta ad campaigns targeting 5km radius in ${locCity}`,
+              'Onboard initial 50+ recurring customers and corporate B2B retainers',
               'Achieve monthly operational cashflow break-even by Month 6',
-              'Establish direct sourcing relationships with primary fabric mills',
+              'Optimize wholesale dual-sourcing agreements to expand gross margins',
             ],
           },
           phase_3: {
             phase_name: 'Phase 3: Scale & Expansion (Month 9-18)',
             milestones: [
-              'Scale revenue by 40% through expanded service lines and packages',
-              'Evaluate secondary satellite boutique location or franchise inquiries',
-              'Implement digitized customer loyalty program to drive repeat orders',
+              'Scale revenue by 40% through expanded service tiers and subscription bundles',
+              `Evaluate secondary satellite ${bizCategory} branch across ${locCity}`,
+              'Implement automated CRM loyalty program to maximize customer lifetime value',
             ],
           },
         },
