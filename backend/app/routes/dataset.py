@@ -2,6 +2,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
 from app.services.dataset_service import get_dataset_service
+from app.services.location_resolver import resolve_city_info
 
 router = APIRouter(prefix="/dataset", tags=["Dataset Matching & Equipment"])
 
@@ -91,12 +92,13 @@ def match_equipment_endpoint(req: MatchEquipmentRequest):
         "match_score": 1.0,
     }
 
-    # 3. Find nearby providers and suppliers
+    # 3. Find nearby providers and suppliers grounded dynamically in user location
+    city_info = resolve_city_info(req.location or "Vijayawada, Andhra Pradesh")
     providers_data = ai_prediction_service.search_nearby_providers_and_suppliers(
-        location=req.location or "Commercial Area",
+        location=req.location or city_info["formatted_address"],
         category=biz_meta.get("category", "Commercial"),
-        center_lat=16.2377,
-        center_lng=80.6464,
+        center_lat=city_info["lat"],
+        center_lng=city_info["lng"],
     )
 
     # Format equipment list for comparison schema with dual-compatible keys

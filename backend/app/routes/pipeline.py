@@ -18,6 +18,12 @@ from app.models.report import Report
 
 from app.routes.auth import get_current_active_user
 from app.services.business_service import get_user_business_by_id
+from app.services.location_resolver import (
+    resolve_city_info,
+    get_city_competitors,
+    get_city_suppliers,
+    get_city_equipment_dealers,
+)
 from app.orchestrator.orchestrator import get_orchestrator
 from app.agents.location_competitor import get_location_competitor_agent
 from app.agents.finance import get_financial_analysis_agent
@@ -155,7 +161,13 @@ def get_full_intelligence_endpoint(
 
     category = getattr(business, "category", None) or "Boutique & Fashion"
     budget_val = float(business.budget or 500000.0)
-    loc_city = (business.exact_location or "Local Commercial Hub").split(",")[0].strip()
+    city_info = resolve_city_info(business.exact_location or "Vijayawada, Andhra Pradesh")
+    loc_city = city_info["city"]
+    resolved_lat = loc.latitude if (loc and loc.latitude) else city_info["lat"]
+    resolved_lng = loc.longitude if (loc and loc.longitude) else city_info["lng"]
+    direct_comp_fallback, indirect_comp_fallback = get_city_competitors(loc_city, category, resolved_lat, resolved_lng)
+    supplier_fallback = get_city_suppliers(loc_city, category, resolved_lat, resolved_lng)
+    equip_dealer_fallback = get_city_equipment_dealers(loc_city, category, resolved_lat, resolved_lng)
 
     bu_target_customers = bu.target_customers if (bu and bu.target_customers) else [
         f"Urban working professionals and executives in {loc_city}",
@@ -247,27 +259,26 @@ def get_full_intelligence_endpoint(
             "recommended_analysis": bu.recommended_analysis if bu else ["Location Analysis", "Financial Forecast"],
         },
         "location_analysis": {
-            "latitude": loc.latitude if loc else 16.2377,
-            "longitude": loc.longitude if loc else 80.6464,
-            "formatted_address": loc.formatted_address if loc else business.exact_location,
+            "latitude": resolved_lat,
+            "longitude": resolved_lng,
+            "formatted_address": loc.formatted_address if loc else (business.exact_location or city_info["formatted_address"]),
             "location_score": loc.location_score if loc else 84.5,
             "foot_traffic_estimate": loc.foot_traffic_estimate if loc else "High Commercial Footfall",
             "accessibility_rating": loc.accessibility_rating if loc else "Optimal Multi-Modal Access",
             "nearby_places_breakdown": loc.nearby_places_breakdown if loc else {"malls_markets": 4, "transit_hubs": 2, "offices_tech_parks": 3},
-            "spatial_markers": loc.spatial_markers if loc else [],
+            "spatial_markers": loc.spatial_markers if (loc and loc.spatial_markers) else [
+                {"id": "1", "name": business.business_name, "category": "Business", "lat": resolved_lat, "lng": resolved_lng, "color": "#F97316"},
+                {"id": "2", "name": f"{loc_city} Commercial Transit Junction", "category": "distribution", "lat": round(resolved_lat + 0.0028, 6), "lng": round(resolved_lng + 0.0016, 6), "color": "#3B82F6"},
+                {"id": "3", "name": f"{loc_city} Main Retail Market Corridor", "category": "potential_customer", "lat": round(resolved_lat - 0.0025, 6), "lng": round(resolved_lng - 0.0022, 6), "color": "#06B6D4"},
+            ],
             "confidence_score": loc.confidence_score if loc else 0.92,
-            "data_source": loc.data_source if loc else "Google Maps & Location Intelligence",
+            "data_source": loc.data_source if loc else "Google Maps & City Location Intelligence",
         },
         "competitor_analysis": {
             "competition_level": comp.competition_level if comp else "Moderate",
             "competitive_density_score": comp.competitive_density_score if comp else 74.0,
-            "direct_competitors": comp.direct_competitors if comp else [
-                {"name": f"{loc_city} Premier {category} Center", "type": "Direct Competitor", "distance_meters": 650, "price_tier": "Mid-tier", "weaknesses": "Slower order turnaround and limited bespoke alterations"},
-                {"name": f"Metro {category} Studio {loc_city}", "type": "Direct Competitor", "distance_meters": 1100, "price_tier": "Budget", "weaknesses": "Mass-produced catalogue without personalized fitting"},
-            ],
-            "indirect_competitors": comp.indirect_competitors if comp else [
-                {"name": f"{loc_city} Central Enterprise Mall Hub", "type": "Indirect / Alternative", "distance_meters": 1800, "price_tier": "Premium", "weaknesses": "High price markups and rigid off-the-rack sizing"},
-            ],
+            "direct_competitors": comp.direct_competitors if (comp and comp.direct_competitors) else direct_comp_fallback,
+            "indirect_competitors": comp.indirect_competitors if (comp and comp.indirect_competitors) else indirect_comp_fallback,
             "pricing_landscape": comp.pricing_landscape if comp else {"mid_market": "Dominant Local Volume"},
             "differentiation_strategies": comp_diff,
             "swot_summary": comp.swot_summary if comp else {},
@@ -302,7 +313,7 @@ def get_full_intelligence_endpoint(
             "owned_equipment": equip.owned_equipment if equip else [],
             "missing_equipment": equip.missing_equipment if equip else [],
             "estimated_total_cost": float(equip.estimated_total_cost) if equip else 0.0,
-            "potential_sellers": equip.potential_sellers if equip else [],
+            "potential_sellers": equip.potential_sellers if (equip and equip.potential_sellers) else equip_dealer_fallback,
             "spatial_3d_specs": equip.spatial_3d_specs if (equip and equip.spatial_3d_specs) else [
                 {"id": "spec-1", "label": "Primary Operational Machine", "category": "Essential", "is_owned": True, "zone": "Primary Workstation"},
                 {"id": "spec-2", "label": "Finishing Workstation", "category": "Operational", "is_owned": False, "zone": "Auxiliary"},
@@ -317,20 +328,7 @@ def get_full_intelligence_endpoint(
                 {"item": "Packaging & Maintenance Consumables", "procurement_frequency": "Monthly", "shelf_life": "12 Months", "cost_impact": "Medium"},
             ],
             "packaging_supplies": supp.packaging_supplies if supp else [{"item": "Custom Branded Packaging", "specs": "Eco-friendly recyclable standard"}],
-            "vetted_suppliers": supp.vetted_suppliers if supp else [
-                {
-                    "name": f"{loc_city} Commercial Wholesale Depot",
-                    "category": f"{category} Wholesale Supplier",
-                    "rating": 4.7,
-                    "distance_est": "2.4 km",
-                    "address": f"Main Market Yard, Sector 4, {loc_city}",
-                    "phone": "+91 98402 11920",
-                    "google_maps_url": f"https://www.google.com/maps/search/?api=1&query={loc_city}+Wholesale+Depot",
-                    "pricing_tier": "Mandi Trade Discount (30% off retail)",
-                    "lead_time": "24 Hours",
-                    "verified_status": "VERIFIED_LOCAL_POI (Google Maps)",
-                }
-            ],
+            "vetted_suppliers": supp.vetted_suppliers if (supp and supp.vetted_suppliers) else supplier_fallback,
             "supply_chain_risk": supp.supply_chain_risk if supp else "Low to Moderate",
             "inventory_turnover_strategy": supp.inventory_turnover_strategy if supp else {},
             "confidence_score": supp.confidence_score if supp else 0.86,
@@ -360,7 +358,7 @@ def get_full_intelligence_endpoint(
             },
             "regulatory_compliance": growth.regulatory_compliance if growth else [
                 {"compliance_name": "Udyam MSME Registration", "authority": "Ministry of MSME", "importance": "Mandatory", "details": "Government collateral-free credit and MSME benefits."},
-                {"compliance_name": "Shop & Commercial Establishment Act License", "authority": "Municipal Corporation", "importance": "Mandatory", "details": "Municipal authorization for business hours and premises."},
+                {"compliance_name": "Shop & Commercial Establishment Act License", "authority": f"Municipal Corporation of {loc_city}", "importance": "Mandatory", "details": f"Municipal authorization for business hours and premises in {loc_city}."},
                 {"compliance_name": "Goods and Services Tax (GST) Registration", "authority": "CBIC", "importance": "Mandatory", "details": "Statutory retail invoicing and input tax credit compliance."},
             ],
             "key_kpis": growth.key_kpis if growth else [],

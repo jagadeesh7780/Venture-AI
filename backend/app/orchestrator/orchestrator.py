@@ -219,7 +219,13 @@ class MultiAgentOrchestrator:
         t0 = time.time()
         try:
             equip_agent = get_equipment_analysis_agent()
-            equip_info = equip_agent.analyze(business=business, business_category=category)
+            loc_res = orchestrator_results.get("location_analysis", {})
+            equip_info = equip_agent.analyze(
+                business=business,
+                business_category=category,
+                center_lat=loc_res.get("latitude"),
+                center_lng=loc_res.get("longitude"),
+            )
 
             valid_cols = {c.name for c in EquipmentAnalysis.__table__.columns}
             safe_equip_info = {k: v for k, v in equip_info.items() if k in valid_cols}
@@ -251,7 +257,13 @@ class MultiAgentOrchestrator:
         self._log_agent_run(db, business.id, "supplier_analysis", "running", 0)
         try:
             supp_agent = get_supplier_analysis_agent()
-            supp_info = supp_agent.analyze(business=business, business_category=category)
+            loc_res = orchestrator_results.get("location_analysis", {})
+            supp_info = supp_agent.analyze(
+                business=business,
+                business_category=category,
+                center_lat=loc_res.get("latitude"),
+                center_lng=loc_res.get("longitude"),
+            )
 
             existing_supp = db.query(SupplierAnalysis).filter(SupplierAnalysis.business_id == business.id).first()
             if not existing_supp:

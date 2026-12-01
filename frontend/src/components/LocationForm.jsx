@@ -146,7 +146,7 @@ export const LocationForm = ({ formData, onChange, errors }) => {
             name="exact_location"
             value={formData.exact_location || ''}
             onChange={onChange}
-            placeholder="e.g. Tenali, Guntur District, Andhra Pradesh"
+            placeholder="e.g. Vijayawada, Andhra Pradesh (or Tenali, Guntur, Hyderabad)"
             className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none transition-all font-medium ${
               errors?.exact_location
                 ? 'border-red-500 focus:ring-2 focus:ring-red-500/20'
@@ -158,7 +158,7 @@ export const LocationForm = ({ formData, onChange, errors }) => {
           <p className="text-xs text-red-500 font-bold">{errors.exact_location}</p>
         ) : (
           <p className="text-[11px] text-slate-500">
-            Physical street address, city, town, or specific locality (e.g., Tenali, Indiranagar Bangalore, T. Nagar Chennai).
+            Physical street address, city, town, or specific locality (e.g., Vijayawada, Tenali, Guntur, Hyderabad, Indiranagar Bangalore).
           </p>
         )}
       </div>
