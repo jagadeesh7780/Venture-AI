@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { MapPin, Navigation, Compass, AlertCircle } from 'lucide-react';
 
 const LOCATION_SUGGESTIONS = [
